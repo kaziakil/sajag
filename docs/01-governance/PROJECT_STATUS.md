@@ -29,7 +29,8 @@
 | **ST02-PH01-WP11** | Legal, Regulatory, Privacy, Security & Digital Trust Assessment (Prompt 11) | 14 legal, privacy, threat-model, security, trust & readiness-gate docs (`d38e0cb`). |
 | **ST03-PH01-WP01** | Product Requirements Document (PRD), MVP Scope & Prioritisation (Prompt 12) | 15 PRD & product-definition docs (`ab15b9e`). |
 | **ST03-PH02-WP01** | Complete Functional Specs, User Stories, Rules & Backlog (Prompt 13) | 14 functional-spec, API, screen, DoR, RTM & 22-task backlog docs (`fa7667a`). |
-| **ST03-PH03-WP01** | System Architecture, Component Design, 12 ADRs & Diagrams (Prompt 14) | 20 architecture, ER, security, privacy, deployment & ADR docs in `docs/04-architecture/`. |
+| **ST03-PH03-WP01** | System Architecture, Component Design, 12 ADRs & Diagrams (Prompt 14) | 20 architecture, ER, security, privacy, deployment & ADR docs (`706c0a2`). |
+| **ST03-PH04-WP01** | Database Design, Data Modelling, Drizzle Spec & Lifecycle (Prompt 15) | 21 database, data-classification, ER, retention, Redis, migration & backup docs in `docs/04-architecture/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
