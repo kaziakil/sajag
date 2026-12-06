@@ -65,6 +65,7 @@
 | **ST06-PH04-WP01** | Production Launch Strategy, Public Release Prep & GTM Communications (Prompt 47) | Web-first gradual rollout strategy, approved claims register, competitive positioning, Bangla/English launch drafts, budget, risk register & 20 docs in `docs/38-launch/`. |
 | **ST06-PH05-WP01** | Post-Launch Operations, Monitoring, Incident Management & Support (Prompt 48) | Hardened `src/server/logging/logger.ts`, `src/server/operations/telemetry.ts`, `tests/unit/operations-observability.test.ts` (`106/106` web tests, `5/5` Android tests) & 33 operational docs in `docs/39-operations/`. |
 | **ST06-PH06-WP01** | Threat Intelligence Expansion, Partnerships & Ecosystem Integration (Prompt 49) | `src/server/ecosystem/partner-sandbox.ts` (scoped auth, PII screening, cross-partner isolation), `tests/unit/ecosystem-partner.test.ts` (`107/107` web tests, `5/5` Android tests), ScamCheck/CIRT audit & 25 docs in `docs/40-ecosystem/`. |
+| **ST06-PH07-WP01** | Product Growth Strategy, User Acquisition, Community & Retention (Prompt 50) | Hardened `src/app/robots.ts`, `tests/unit/growth-seo-analytics.test.ts` (`110/110` web tests, `5/5` Android tests), SEO/editorial/ambassador/budget/crisis plans & 25 docs in `docs/41-growth/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
