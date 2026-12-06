@@ -61,6 +61,7 @@
 | **ST05-PH20-WP01** | Security Hardening, Privacy Engineering, Threat Modelling & Compliance Readiness (Prompt 43) | `next.config.ts` strict HTTP security headers & `no-store` routes, `tests/unit/security-hardening.test.ts` (`97/97` web tests, `5/5` Android tests, `12/12` Playwright, controlled backup-restore test), BD legal research & 22 docs in `docs/34-security/`. |
 | **ST06-PH01-WP01** | Production Infrastructure, Vercel Deployment, CI/CD & Release Management (Prompt 44) | `vercel.json` (`sin1`, `maxDuration: 15`), `GET /api/v1/status`, `.github/workflows/release.yml`, `tests/unit/deployment-readiness.test.ts` (`100/100` web tests, `5/5` Android tests, `12/12` Playwright) & 20 docs in `docs/35-deployment/`. |
 | **ST06-PH02-WP01** | Controlled Pilot Programme, Beta Governance & Phase A Alpha Benchmark (Prompt 45) | `tests/unit/pilot-benchmark.test.ts` (Phase A 10-scenario synthetic benchmark + feedback API), Bangla/English recruitment & consent templates, experiment register & 22 docs in `docs/36-pilot/`. |
+| **ST06-PH03-WP01** | Pilot Analysis, Detection Calibration & Release Candidate Validation (Prompt 46) | `v1.0.0-rc.1` record, `tests/unit/release-candidate-benchmark.test.ts` (`10` holdout scenarios, `0` FP), `103/103` web tests, `5/5` Android tests, `12/12` Playwright & 20 docs in `docs/37-refinement/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
