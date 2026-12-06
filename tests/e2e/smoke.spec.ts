@@ -53,6 +53,11 @@ test("public homepage, navigation, language switch, and health endpoint", async 
   expect(res.status()).toBe(200);
   const body = await res.json();
   expect(body.ok).toBe(true);
+
+  const readyRes = await request.get("/api/v1/health/ready");
+  expect([200, 503]).toContain(readyRes.status());
+  const readyBody = await readyRes.json();
+  expect(typeof readyBody.ok).toBe("boolean");
 });
 
 test("report, learn, about, privacy routes pass axe-core", async ({ page }) => {

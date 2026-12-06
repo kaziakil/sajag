@@ -39,6 +39,7 @@
 | **ST04-PH01-WP05** | Interactive UI Prototype, End-to-End Flows & Design Validation (Prompt 21) | Working Next.js UI prototype (`/` , `/report`, `/learn`, `/about`, `/privacy`, `/admin`) with synthetic mocks + 17 docs in `docs/12-prototype/`. |
 | **ST04-PH02-WP01** | Frontend Engineering Foundation, Production Architecture & Design System (Prompt 22) | Typed API client, Zod form schemas, security helpers, `ui/` primitives, `AdminShell`, `robots.ts`/`sitemap.ts`, `15/15` unit tests, `8/8` Playwright+`axe-core` tests & 20 docs in `docs/13-frontend/`. |
 | **ST04-PH03-WP01** | Public Application Shell, Homepage & Core Navigation (Prompt 23) | Structured 8-section bilingual homepage, `SiteHeader` + `Esc` mobile drawer, 4-column `SiteFooter`, `/check/message` & `/check/url` honest entry points, `14/14` unit tests, `8/8` Playwright+`axe-core` tests & 13 docs in `docs/14-public-app/`. |
+| **ST05-PH01-WP01** | Backend Engineering Foundation, DB Schema & API Layer (Prompt 24) | Drizzle schema + `0000_equal_sauron.sql` migration, `AppError`, PII-redacting logger, Upstash REST rate limiter, RBAC `assertRole`, `/api/v1/health/ready`, `18/18` unit tests, `8/8` Playwright tests & 19 docs in `docs/15-backend/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
