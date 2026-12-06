@@ -75,6 +75,7 @@
 | **ST06-PH14-WP01** | Sprint 1: Repository Engineering Foundation, Dev Environment & CI/CD (Prompt 57) | Audited repo baseline, added `.nvmrc`, `prettier` (`format`/`format:check`), CI `format:check` gate, verified all checks & wrote 18 docs in `docs/48-foundation/`. |
 | **ST06-PH15-WP01** | Sprint 2: Frontend Design System, Brand, UI Library & Showcase (Prompt 58) | Audited existing tokens/components, added non-prod `/dev/design-system` showcase + `axe-core` spec (`113/113` tests), wrote 18 docs in `docs/49-design-system/`. |
 | **ST06-PH16-WP01** | Sprint 3: Public Application Shell, Homepage & Informational Routes (Prompt 59) | Audited public app, added `/how-it-works`, `/terms`, `/help` + `sitemap.ts` + `public-routes.test.tsx` (`116/116` tests), wrote 19 docs in `docs/50-public-app/`. |
+| **ST06-PH17-WP01** | Sprint 4: Message Checker Interface, Privacy & Workflow Integration (Prompt 60) | Audited `/check/message`, `MessageCheckerForm`, `pii-redactor` & `/api/v1/analyze/message`, added `message-checker-form.test.tsx` (`118/118` tests), wrote 19 docs in `docs/51-message-checker/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
