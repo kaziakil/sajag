@@ -5,6 +5,7 @@ import { runRuleEngine } from "@/server/detection/engine";
 import type { AggregatedDetectionOutput } from "@/server/detection/types";
 import { AppError } from "@/server/errors/app-error";
 import { logEvent } from "@/server/logging/logger";
+import { classifyWithMlService } from "@/server/ml/service";
 import { preprocessMessage } from "@/server/preprocessing/pipeline";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
 import { saveAnalysisAssessment } from "@/server/repositories/analysis";
@@ -32,6 +33,7 @@ export interface OrchestratedAnalysisResult {
   lifecycleState: AnalysisLifecycleState;
   processingTimeMs: number;
   engineStatus: "rule_verdict_active";
+  mlStatus: "completed" | "disabled" | "unavailable" | "failed";
   detection: AggregatedDetectionOutput;
   assessment: VerdictAssessment;
 }
@@ -66,6 +68,7 @@ export async function orchestrateAnalysis(
   let detection: AggregatedDetectionOutput;
   let detectedLang = "unknown";
   let hasSufficientContext = true;
+  let mlStatus: OrchestratedAnalysisResult["mlStatus"] = "disabled";
 
   if (payload.inputType === "message") {
     const pre = preprocessMessage(payload.text);
@@ -74,6 +77,11 @@ export async function orchestrateAnalysis(
     hasSufficientContext = pre.structuralFeatures.charCount >= 10;
     state = assertValidTransition(state, "processing");
     detection = runRuleEngine({ inputType: "message", preprocessed: pre });
+    const mlRes = await classifyWithMlService({
+      text: pre.redactedText,
+      language: pre.language,
+    });
+    mlStatus = mlRes.status;
     logEvent("info", "Unified orchestrator evaluated message", {
       correlationId,
       inputType: "message",
@@ -133,6 +141,7 @@ export async function orchestrateAnalysis(
     lifecycleState: state,
     processingTimeMs,
     engineStatus: "rule_verdict_active",
+    mlStatus,
     detection,
     assessment,
   };
