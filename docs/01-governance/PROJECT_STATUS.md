@@ -64,6 +64,7 @@
 | **ST06-PH03-WP01** | Pilot Analysis, Detection Calibration & Release Candidate Validation (Prompt 46) | `v1.0.0-rc.1` record, `tests/unit/release-candidate-benchmark.test.ts` (`10` holdout scenarios, `0` FP), `103/103` web tests, `5/5` Android tests, `12/12` Playwright & 20 docs in `docs/37-refinement/`. |
 | **ST06-PH04-WP01** | Production Launch Strategy, Public Release Prep & GTM Communications (Prompt 47) | Web-first gradual rollout strategy, approved claims register, competitive positioning, Bangla/English launch drafts, budget, risk register & 20 docs in `docs/38-launch/`. |
 | **ST06-PH05-WP01** | Post-Launch Operations, Monitoring, Incident Management & Support (Prompt 48) | Hardened `src/server/logging/logger.ts`, `src/server/operations/telemetry.ts`, `tests/unit/operations-observability.test.ts` (`106/106` web tests, `5/5` Android tests) & 33 operational docs in `docs/39-operations/`. |
+| **ST06-PH06-WP01** | Threat Intelligence Expansion, Partnerships & Ecosystem Integration (Prompt 49) | `src/server/ecosystem/partner-sandbox.ts` (scoped auth, PII screening, cross-partner isolation), `tests/unit/ecosystem-partner.test.ts` (`107/107` web tests, `5/5` Android tests), ScamCheck/CIRT audit & 25 docs in `docs/40-ecosystem/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
