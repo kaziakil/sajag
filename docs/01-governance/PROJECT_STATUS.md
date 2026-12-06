@@ -20,7 +20,8 @@
 | **ST01-PH02-WP01..WP02** | Agent Operating Protocol, DoD & Git Workflow | `2661e94` |
 | **ST04-PH01-WP01** | Engineering & Vercel Foundation (Prompt 03) | `7d9ce46` (verified `typecheck`, `lint`, `test`, `build`) |
 | **ST02-PH01-WP01..WP03** | Desk Research: Scam Landscape, Ecosystem & Legal Scoping (Prompt 04) | 6 research deliverables in `docs/02-research-and-validation/` (`a9d2032`). |
-| **ST02-PH01-WP05** | Target User Research, Personas, JTBD & Requirements Catalogue (Prompt 05) | 6 user-research docs + `USER_REQUIREMENTS_CATALOGUE.md` in `docs/03-product-requirements/`. |
+| **ST02-PH01-WP05** | Target User Research, Personas, JTBD & Requirements Catalogue (Prompt 05) | 6 user-research docs + `USER_REQUIREMENTS_CATALOGUE.md` (`167ed52`). |
+| **ST02-PH01-WP06** | Competitor Analysis, Benchmarking & Strategic Positioning (Prompt 06) | 8 competitive-strategy docs in `docs/02-research-and-validation/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |

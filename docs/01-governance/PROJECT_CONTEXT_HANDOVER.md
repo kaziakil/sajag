@@ -43,4 +43,4 @@
 ## 4. Known Gaps & Next Actions
 
 - **External Provisioning Pending (`DEC-012`):** Remote GitHub repo (`kaziakil/SAJAG`), Vercel project link, Neon `DATABASE_URL`, and Upstash Redis credentials are not yet provisioned.
-- **Next Recommended Assignment:** Proceed to **Competitor & Market Positioning Analysis** (Stage 2) and, upon owner sign-off, execute **Field Validation (`ST02-PH02-WP01`)** and **Technical Compatibility Spikes (`ST02-PH01-WP04`)** to clear **Gate G0**.
+- **Next Recommended Assignment:** Proceed to **Stakeholder & Partnership Analysis** (Stage 2) and, upon owner sign-off, execute **Field Validation (`ST02-PH02-WP01`)** and **Technical Compatibility Spikes (`ST02-PH01-WP04`)** to clear **Gate G0**.
