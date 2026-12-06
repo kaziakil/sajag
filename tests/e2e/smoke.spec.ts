@@ -39,9 +39,25 @@ test("public homepage, navigation, language switch, and health endpoint", async 
   await page.getByRole("link", { name: /Check a suspicious message/i }).click();
   await expect(page).toHaveURL(/\/check\/message/);
   await expect(
-    page.getByRole("heading", { name: /Message Check \(Backend Integration Pending\)/i }),
+    page.getByRole("heading", { name: /Check a Suspicious Message/i }),
   ).toBeVisible();
   await runAxe(page);
+
+  // Validate empty message error
+  await page.getByRole("button", { name: /Check Message/i }).click();
+  await expect(
+    page.getByText(/Please enter at least 10 characters/i),
+  ).toBeVisible();
+
+  // Trigger sensitive PII warning and verify honest 501 pending-engine response
+  await page
+    .getByLabel(/Paste or type the suspicious message/i)
+    .fill("My PIN is 4589 and urgent message needs checking.");
+  await expect(page.getByText(/may contain a personal PIN/i)).toBeVisible();
+  await page.getByRole("button", { name: /Check Message/i }).click();
+  await expect(
+    page.getByText(/Message Validated — Detection Engine Pending/i),
+  ).toBeVisible();
 
   await page.goto("/check/url");
   await expect(

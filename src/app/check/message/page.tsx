@@ -1,43 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { Info, MessageSquareText } from "lucide-react";
-import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowLeft } from "lucide-react";
+import { MessageCheckerForm } from "@/features/message-check/message-checker-form";
 import { useLocale } from "@/lib/localization/context";
 
-export default function CheckMessagePlaceholderPage() {
-  const { t } = useLocale();
+export default function CheckMessagePage() {
+  const { locale } = useLocale();
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <Card>
-        <CardContent className="space-y-5 pt-6">
-          <div className="flex items-center gap-2.5 text-primary">
-            <MessageSquareText className="h-6 w-6" aria-hidden="true" />
-            <h1 className="text-xl font-bold sm:text-2xl">
-              {t.checkStub.msgTitle}
-            </h1>
-          </div>
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
+      <Link
+        href="/"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-foreground"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        <span>{locale === "bn" ? "হোমে ফিরে যান" : "Back to Homepage"}</span>
+      </Link>
 
-          <Alert variant="info" role="note">
-            <Info className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-            <p>{t.checkStub.notice}</p>
-          </Alert>
+      <header className="space-y-2">
+        <h1 className="text-2xl font-bold text-primary sm:text-3xl">
+          {locale === "bn"
+            ? "সন্দেহজনক মেসেজ যাচাই করুন"
+            : "Check a Suspicious Message"}
+        </h1>
+        <p className="text-base text-text-secondary">
+          {locale === "bn"
+            ? "সন্দেহজনক SMS, WhatsApp বা সোশ্যাল মিডিয়ার মেসেজ এখানে পেস্ট করুন। কোনো লগইন ছাড়াই বেনামে ব্যবহারযোগ্য।"
+            : "Paste a suspicious SMS, WhatsApp message, or social media text to inspect warning signs anonymously."}
+        </p>
+      </header>
 
-          <p className="text-sm text-text-secondary">{t.checker.privacyNote}</p>
-
-          <div className="flex flex-wrap gap-3">
-            <Button asChild>
-              <Link href="/">{t.checkStub.backHome}</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/learn">{t.checkStub.goLearn}</Link>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      <MessageCheckerForm />
     </div>
   );
 }
