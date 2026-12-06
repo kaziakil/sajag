@@ -92,3 +92,18 @@ test("unknown route renders accessible not-found page", async ({ page }) => {
   ).toBeVisible();
   await runAxe(page);
 });
+
+test("unauthenticated /admin redirects to accessible staff login", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/admin\/login/);
+  await expect(
+    page.getByRole("heading", { name: /SAJAG স্টাফ পোর্টাল লগইন|SAJAG Staff Portal Sign-In/i }),
+  ).toBeVisible();
+  await runAxe(page);
+
+  const authRes = await request.get("/api/auth/get-session");
+  expect([200, 401, 503]).toContain(authRes.status());
+});
