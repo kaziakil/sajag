@@ -1,7 +1,7 @@
 # SAJAG (সজাগ) — Screen & Interaction Specification
 
 **Date:** 2026-12-06  
-*(Behavioural and content specification for Stage 4 UX/UI design — final visual identity deferred to Stage 4.)*
+*(Behavioural summary — see canonical screen-by-screen wireframes and IDs `PUB-001`, `CHK-001/002`, `LOAD-001`, `RES-001`–`004`, `FDB-001`, `RPT-001/002`, `LRN-001/002`, `TRS-001`–`004`, `INT-001/002`, `ADM-001`–`008`, and `ACC-001` in `docs/11-wireframes/`.)*
 
 | # | Screen / View | Initial / Empty State | Loading & Success | Error, Mobile & Accessibility |
 | :---: | :--- | :--- | :--- | :--- |

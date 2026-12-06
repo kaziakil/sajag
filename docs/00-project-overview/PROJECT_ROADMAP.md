@@ -57,7 +57,7 @@ This document is the source of truth for the eight approved project stages and s
   - Mobile-first UX/UI wireframes & interactive prototypes (all states: empty, loading, 4 verdicts, errors, rate limits)
   - Next.js App Router + Tailwind + shadcn/ui + typography foundation
   - Drizzle + Neon migrations pipeline, Upstash Redis setup, GitHub Actions CI, Vercel Dev/Preview environments
-- **Key Deliverables:** Design system & prototype, engineering scaffold, verified CI/CD & preview deployments.
+- **Key Deliverables:** UX specs (`docs/09-ux/`), brand & design system (`docs/10-brand/`), detailed wireframes & prototype blueprint (`docs/11-wireframes/`), engineering scaffold, verified CI/CD & preview deployments.
 - **Approval Gate:** **G2 — Brand, UX/UI and Prototype Approval**.
 
 ### Stage 5: Core Product Implementation
