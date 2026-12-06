@@ -1,0 +1,56 @@
+name: SAJAG Controlled Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_environment:
+        description: "Target deployment environment"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-deploy:
+    name: Verify & Deploy (${{ github.event.inputs.target_environment }})
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.target_environment }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Security & quality gates
+        run: |
+          pnpm typecheck
+          pnpm lint
+          pnpm test
+          pnpm exec vitest run --config android-app/vitest.config.ts
+          pnpm audit --audit-level=high --prod
+
+      - name: Production build check
+        run: pnpm build
+        env:
+          NODE_ENV: production
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
+
+      - name: Deployment gate notice
+        run: |
+          echo "Target environment: ${{ github.event.inputs.target_environment }}"
+          echo "Attach Vercel CLI deployment step once VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID (DEC-012) are provisioned."

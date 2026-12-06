@@ -43,6 +43,9 @@ jobs:
       - name: Android unit & integration tests
         run: pnpm exec vitest run --config android-app/vitest.config.ts
 
+      - name: Production dependency audit
+        run: pnpm audit --audit-level=high --prod
+
       - name: Production build
         run: pnpm build
         env:
