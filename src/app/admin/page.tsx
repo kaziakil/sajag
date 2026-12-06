@@ -1,26 +1,24 @@
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 import { AdminQueueClient } from "@/components/admin/admin-queue-client";
-import { getAuth, isAuthConfigured } from "@/server/auth";
+import { AdminShell } from "@/components/layout/admin-shell";
+import { listAdminNotificationsForRole } from "@/server/admin/notifications";
+import { getAdminOverviewMetrics } from "@/server/admin/operations";
+import { requireAdminPageSession } from "@/server/admin/page-guard";
 
 export const dynamic = "force-dynamic";
 
-/**
- * Server-enforced administrative route guard.
- * Unauthenticated visitors are redirected to /admin/login regardless of client state.
- */
 export default async function AdminProtectedPage() {
-  if (!isAuthConfigured()) {
-    redirect("/admin/login?next=/admin");
-  }
+  const session = await requireAdminPageSession("/admin", "dashboard:view");
+  const metrics = getAdminOverviewMetrics(session);
+  const notifications = listAdminNotificationsForRole(session.role);
 
-  const session = await getAuth().api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session?.user) {
-    redirect("/admin/login?next=/admin");
-  }
-
-  return <AdminQueueClient staffEmail={session.user.email} />;
+  return (
+    <AdminShell title="Operations Overview" role={session.role} roleLabel={session.role}>
+      <AdminQueueClient
+        staffId={session.userId}
+        role={session.role}
+        metrics={metrics}
+        notifications={notifications}
+      />
+    </AdminShell>
+  );
 }

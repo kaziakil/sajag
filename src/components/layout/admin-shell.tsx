@@ -1,22 +1,51 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Shield } from "lucide-react";
+import { hasAdminPermission } from "@/server/admin/permissions";
+import type { SajagRole } from "@/server/security/auth-boundary";
 
 interface AdminShellProps {
   title: string;
   roleLabel?: string;
+  role?: SajagRole;
   children: ReactNode;
 }
 
-/**
- * Reusable administrative layout shell placeholder.
- * Production RBAC + Better Auth MFA middleware will guard /admin routes in Stage 5.
- */
 export function AdminShell({
   title,
-  roleLabel = "Moderator (Placeholder)",
+  roleLabel = "Staff",
+  role = "moderator",
   children,
 }: AdminShellProps) {
+  const navItems = [
+    { href: "/admin", label: "Dashboard Overview", show: true },
+    {
+      href: "/admin/reports",
+      label: "Report Moderation",
+      show: hasAdminPermission(role, "reports:read"),
+    },
+    {
+      href: "/admin/intelligence",
+      label: "Intelligence & Publications",
+      show: hasAdminPermission(role, "intelligence:read"),
+    },
+    {
+      href: "/admin/corrections",
+      label: "Corrections & Appeals",
+      show: hasAdminPermission(role, "corrections:review"),
+    },
+    {
+      href: "/admin/audit-logs",
+      label: "Audit Logs",
+      show: hasAdminPermission(role, "audit:read"),
+    },
+    {
+      href: "/admin/system-health",
+      label: "System Health",
+      show: hasAdminPermission(role, "health:read"),
+    },
+  ];
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
       <div className="grid gap-6 lg:grid-cols-12">
@@ -29,15 +58,20 @@ export function AdminShell({
             </div>
           </div>
           <nav aria-label="Admin Navigation" className="flex flex-col gap-1 text-sm">
-            <Link
-              href="/admin"
-              className="inline-flex min-h-10 items-center rounded-md bg-surface-muted px-3 font-semibold text-primary"
-            >
-              Moderation Queue
-            </Link>
+            {navItems
+              .filter((item) => item.show)
+              .map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-10 items-center rounded-md px-3 font-medium text-foreground hover:bg-surface-muted"
+                >
+                  {item.label}
+                </Link>
+              ))}
             <Link
               href="/"
-              className="inline-flex min-h-10 items-center rounded-md px-3 text-text-secondary hover:bg-surface-muted"
+              className="mt-2 inline-flex min-h-10 items-center rounded-md border-t border-border-muted px-3 pt-2 text-text-secondary hover:bg-surface-muted"
             >
               Return to Public Site
             </Link>
