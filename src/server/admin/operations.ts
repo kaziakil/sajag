@@ -177,6 +177,12 @@ export function getPlatformHealthStatus(session: ServerSessionContext | null) {
     ),
     authConfigured: Boolean(env.DATABASE_URL && env.BETTER_AUTH_SECRET),
     sentryConfigured: Boolean(env.SENTRY_DSN),
+    versions: {
+      rules: "rules-1.0.0",
+      fusionPolicy: "fusion-1.0.0",
+      verdictPolicy: "policy-1.0.0",
+      intelligence: "intel-1.0.0",
+    },
     checkedAt: new Date().toISOString(),
   };
 }

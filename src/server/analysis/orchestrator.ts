@@ -1,11 +1,11 @@
 import "server-only";
 
 import { randomUUID } from "node:crypto";
-import { runRuleEngine } from "@/server/detection/engine";
 import type { AggregatedDetectionOutput } from "@/server/detection/types";
 import { AppError } from "@/server/errors/app-error";
+import { runUnifiedDetectionFusion } from "@/server/fusion/engine";
+import type { UnifiedDetectionResult } from "@/server/fusion/types";
 import { logEvent } from "@/server/logging/logger";
-import { classifyWithMlService } from "@/server/ml/service";
 import { preprocessMessage } from "@/server/preprocessing/pipeline";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
 import { saveAnalysisAssessment } from "@/server/repositories/analysis";
@@ -33,15 +33,17 @@ export interface OrchestratedAnalysisResult {
   lifecycleState: AnalysisLifecycleState;
   processingTimeMs: number;
   engineStatus: "rule_verdict_active";
-  mlStatus: "completed" | "disabled" | "unavailable" | "failed";
+  mlStatus: UnifiedDetectionResult["componentStatus"]["ml"];
+  componentStatus: UnifiedDetectionResult["componentStatus"];
+  versions: UnifiedDetectionResult["versions"];
   detection: AggregatedDetectionOutput;
   assessment: VerdictAssessment;
 }
 
 /**
  * Centralised unified analysis orchestrator.
- * Coordinates rate limiting, preprocessing, rule-based detection, verdict classification,
- * lifecycle transitions, best-effort metadata persistence, and non-PII correlation logging.
+ * Coordinates rate limiting, preprocessing, unified detection fusion (rules + intel + ML),
+ * verdict classification, lifecycle transitions, metadata persistence, and non-PII logging.
  */
 export async function orchestrateAnalysis(
   payload: AnalysisInputPayload,
@@ -65,10 +67,9 @@ export async function orchestrateAnalysis(
   state = assertValidTransition(state, "preprocessing");
 
   let preTimeMs = 0;
-  let detection: AggregatedDetectionOutput;
   let detectedLang = "unknown";
   let hasSufficientContext = true;
-  let mlStatus: OrchestratedAnalysisResult["mlStatus"] = "disabled";
+  let fused: UnifiedDetectionResult;
 
   if (payload.inputType === "message") {
     const pre = preprocessMessage(payload.text);
@@ -76,20 +77,19 @@ export async function orchestrateAnalysis(
     detectedLang = pre.language;
     hasSufficientContext = pre.structuralFeatures.charCount >= 10;
     state = assertValidTransition(state, "processing");
-    detection = runRuleEngine({ inputType: "message", preprocessed: pre });
-    const mlRes = await classifyWithMlService({
-      text: pre.redactedText,
-      language: pre.language,
+    fused = await runUnifiedDetectionFusion({
+      inputType: "message",
+      preprocessed: pre,
     });
-    mlStatus = mlRes.status;
     logEvent("info", "Unified orchestrator evaluated message", {
       correlationId,
       inputType: "message",
       language: pre.language,
       charLength: pre.structuralFeatures.charCount,
       redactedCount: pre.redactedCount,
-      ruleEngineVersion: detection.engineVersion,
-      triggeredRuleCount: detection.triggeredRules.length,
+      ruleEngineVersion: fused.versions.rules,
+      fusionPolicyVersion: fused.versions.fusionPolicy,
+      triggeredRuleCount: fused.fusedDetection.triggeredRules.length,
     });
   } else {
     const pre = preprocessUrl(payload.originalUrl, payload.canonicalUrl);
@@ -97,30 +97,38 @@ export async function orchestrateAnalysis(
     detectedLang = "url";
     hasSufficientContext = pre.hostname.length > 0;
     state = assertValidTransition(state, "processing");
-    detection = runRuleEngine({ inputType: "url", preprocessed: pre });
+    fused = await runUnifiedDetectionFusion({
+      inputType: "url",
+      preprocessed: pre,
+    });
     logEvent("info", "Unified orchestrator evaluated URL", {
       correlationId,
       inputType: "url",
       scheme: pre.features.scheme,
       isKnownShortener: pre.features.isKnownShortener,
       sensitiveParamCount: pre.sensitiveQueryParams.length,
-      ruleEngineVersion: detection.engineVersion,
-      triggeredRuleCount: detection.triggeredRules.length,
+      ruleEngineVersion: fused.versions.rules,
+      fusionPolicyVersion: fused.versions.fusionPolicy,
+      triggeredRuleCount: fused.fusedDetection.triggeredRules.length,
     });
   }
 
   const assessment = assessVerdict({
     assessmentId: analysisId,
-    detection,
+    detection: fused.fusedDetection,
     inputType: payload.inputType,
-    analysisStatus: "completed",
+    analysisStatus: fused.analysisStatus,
     hasSufficientContext,
   });
 
   state = assertValidTransition(state, "completed");
 
   const processingTimeMs = Number(
-    (preTimeMs + detection.processingTimeMs + assessment.processingTimeMs).toFixed(2),
+    (
+      preTimeMs +
+      fused.fusedDetection.processingTimeMs +
+      assessment.processingTimeMs
+    ).toFixed(2),
   );
   assessment.processingTimeMs = processingTimeMs;
 
@@ -141,8 +149,10 @@ export async function orchestrateAnalysis(
     lifecycleState: state,
     processingTimeMs,
     engineStatus: "rule_verdict_active",
-    mlStatus,
-    detection,
+    mlStatus: fused.componentStatus.ml,
+    componentStatus: fused.componentStatus,
+    versions: fused.versions,
+    detection: fused.fusedDetection,
     assessment,
   };
 }
