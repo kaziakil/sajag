@@ -115,6 +115,27 @@ export function revokeSandboxCredential(rawToken: string) {
   }
 }
 
+export function suspendSandboxPartner(partnerId: string) {
+  const org = partnerOrgs.get(partnerId);
+  if (org) {
+    org.status = "suspended";
+  }
+}
+
+export function terminateSandboxPartner(partnerId: string) {
+  suspendSandboxPartner(partnerId);
+  for (const cred of partnerCredsByHash.values()) {
+    if (cred.partnerId === partnerId) {
+      cred.status = "revoked";
+    }
+  }
+  for (const [id, result] of sandboxResults.entries()) {
+    if (result.partnerId === partnerId) {
+      sandboxResults.delete(id);
+    }
+  }
+}
+
 export function rotateSandboxCredential(
   oldRawToken: string,
   newRawToken: string,

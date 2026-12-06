@@ -97,6 +97,7 @@
 | **ST06-PH36-WP01** | Sprint 23: Controlled Expansion & Multi-Cohort Framework (Prompt 79) | Prepared multi-cohort design (`10–20` -> `200–300` -> `500–1,000` proposed), safety/scaling plans & Option C hold decision across 19 docs in `docs/70-controlled-expansion/`. |
 | **ST06-PH37-WP01** | Sprint 24: Post-Pilot Maturity & Institutional Readiness (Prompt 80) | Audited `partner-sandbox.ts` (`1/1`), defined institutional API/feed scope, separate Public (`Conditionally ready`) vs. Institutional (`Not ready`) assessments across 19 docs in `docs/71-institutional-readiness/`. |
 | **ST06-PH38-WP01** | Sprint 25: Institutional Sandbox, Partner API & Developer Portal (Prompt 81) | Hardened `partner-sandbox.ts` (SHA-256 keys, rotation, quotas, metering, IDOR), built 5 `/api/partner/v1/*` routes & `/developers` portal, verified simulated integration (`2/2` tests), wrote 21 docs in `docs/72-partner-sandbox/`. |
+| **ST06-PH39-WP01** | Sprint 26: First Institutional Integration Pilot (Branch B, Prompt 82) | Executed Branch B preparatory package (no authorised real partner yet), added & tested `suspendSandboxPartner`/`terminateSandboxPartner` (`2/2` tests), wrote 17 docs in `docs/73-first-institutional-pilot/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |

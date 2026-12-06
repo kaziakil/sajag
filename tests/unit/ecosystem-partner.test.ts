@@ -17,6 +17,8 @@ import {
   revokeSandboxCredential,
   rotateSandboxCredential,
   submitPartnerContribution,
+  suspendSandboxPartner,
+  terminateSandboxPartner,
 } from "@/server/ecosystem/partner-sandbox";
 
 describe("Ecosystem Partner Sandbox, Isolation & Contribution Pipeline (Prompt 49)", () => {
@@ -251,5 +253,22 @@ describe("Ecosystem Partner Sandbox, Isolation & Contribution Pipeline (Prompt 4
       }),
     );
     expect(overQuotaRes.status).toBe(429);
+
+    // 7. Temporary suspension & permanent termination (Workstream L)
+    suspendSandboxPartner("sajag-demo-financial");
+    const suspendedRes = await getPartnerUsage(
+      new NextRequest("http://localhost:3000/api/partner/v1/usage", {
+        headers: { authorization: `Bearer ${rotatedToken}` },
+      }),
+    );
+    expect(suspendedRes.status).toBe(403);
+
+    terminateSandboxPartner("sajag-demo-financial");
+    const terminatedRes = await getPartnerUsage(
+      new NextRequest("http://localhost:3000/api/partner/v1/usage", {
+        headers: { authorization: `Bearer ${rotatedToken}` },
+      }),
+    );
+    expect(terminatedRes.status).toBe(401);
   });
 });
