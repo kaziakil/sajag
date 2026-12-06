@@ -43,4 +43,4 @@
 ## 4. Known Gaps & Next Actions
 
 - **External Provisioning Pending (`DEC-012`):** Remote GitHub repo (`kaziakil/SAJAG`), Vercel project link, Neon `DATABASE_URL`, and Upstash Redis credentials are not yet provisioned.
-- **Next Recommended Assignment:** Provision **Neon PostgreSQL & Upstash Redis (`DEC-012`)**, grant **Gate G2/G3 Sign-Off** (`DEC-026`–`DEC-044`), run `pnpm db:migrate` against dev Neon, and proceed to **Stage 5 Feature Implementation (Message/URL Detection & Reporting APIs)**.
+- **Next Recommended Assignment:** Provision **Neon PostgreSQL & Upstash Redis (`DEC-012`)**, grant **Gate G2/G3 Sign-Off** (`DEC-026`–`DEC-046`), run `pnpm db:migrate` against dev Neon, and proceed to **Stage 5 Feature Implementation (Message/URL Detection & Reporting APIs)**.
