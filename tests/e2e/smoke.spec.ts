@@ -139,3 +139,34 @@ test("unauthenticated /admin redirects to accessible staff login", async ({
   const authRes = await request.get("/api/auth/get-session");
   expect([200, 401, 503]).toContain(authRes.status());
 });
+
+test("Journey A & B: anonymous message and URL checks render accessible interfaces and return valid verdicts", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/check/message");
+  await expect(page.locator("textarea")).toBeVisible();
+  await runAxe(page);
+
+  await page.goto("/check/url");
+  await expect(page.locator("input")).toBeVisible();
+  await runAxe(page);
+
+  const msgRes = await request.post("/api/v1/analyze/message", {
+    data: { text: "আপনার বিকাশ অ্যাকাউন্ট আজই বন্ধ হবে, পিন ও OTP দিন।" },
+  });
+  expect(msgRes.status()).toBe(200);
+  const msgJson = await msgRes.json();
+  expect(msgJson.ok).toBe(true);
+  expect(["likely_scam", "suspicious"]).toContain(msgJson.data.verdict);
+
+  const urlRes = await request.post("/api/v1/analyze/url", {
+    data: { url: "https://verify-bkash.example.com/login" },
+  });
+  expect(urlRes.status()).toBe(200);
+  const urlJson = await urlRes.json();
+  expect(urlJson.ok).toBe(true);
+  expect(["likely_scam", "suspicious", "no_red_flags_found", "cant_tell"]).toContain(
+    urlJson.data.verdict,
+  );
+});

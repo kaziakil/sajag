@@ -22,12 +22,16 @@ const fallbackBackend: SecureStorageBackend = {
 
 async function getBackend(): Promise<SecureStorageBackend> {
   try {
-    const SecureStore = await import("expo-secure-store");
+    const modName = "expo-secure-store";
+    const SecureStore = (await import(
+      /* @vite-ignore */ modName
+    )) as Partial<SecureStorageBackend>;
     if (
       typeof SecureStore.getItemAsync === "function" &&
-      typeof SecureStore.setItemAsync === "function"
+      typeof SecureStore.setItemAsync === "function" &&
+      typeof SecureStore.deleteItemAsync === "function"
     ) {
-      return SecureStore;
+      return SecureStore as SecureStorageBackend;
     }
   } catch {
     // Running in Node/Vitest or non-native test harness

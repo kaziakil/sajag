@@ -1,6 +1,6 @@
-import { ENV, assertHttpsApiUrl } from "@/core/config/env";
-import type { VerdictCategory } from "@/core/design-system/tokens";
-import { getStoredSessionToken } from "@/core/security/secure-session";
+import { ENV, assertHttpsApiUrl } from "../config/env";
+import type { VerdictCategory } from "../design-system/tokens";
+import { getStoredSessionToken } from "../security/secure-session";
 
 export class MobileApiError extends Error {
   constructor(

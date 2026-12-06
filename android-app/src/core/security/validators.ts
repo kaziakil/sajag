@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ENV } from "@/core/config/env";
+import { ENV } from "../config/env";
 
 export function isPrivateOrLocalHostname(hostname: string): boolean {
   const host = hostname.toLowerCase();

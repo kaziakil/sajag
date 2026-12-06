@@ -40,6 +40,9 @@ jobs:
       - name: Unit & component tests
         run: pnpm test
 
+      - name: Android unit & integration tests
+        run: pnpm exec vitest run --config android-app/vitest.config.ts
+
       - name: Production build
         run: pnpm build
         env:
