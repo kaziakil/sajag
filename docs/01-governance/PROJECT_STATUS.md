@@ -77,6 +77,7 @@
 | **ST06-PH16-WP01** | Sprint 3: Public Application Shell, Homepage & Informational Routes (Prompt 59) | Audited public app, added `/how-it-works`, `/terms`, `/help` + `sitemap.ts` + `public-routes.test.tsx` (`116/116` tests), wrote 19 docs in `docs/50-public-app/`. |
 | **ST06-PH17-WP01** | Sprint 4: Message Checker Interface, Privacy & Workflow Integration (Prompt 60) | Audited `/check/message`, `MessageCheckerForm`, `pii-redactor` & `/api/v1/analyze/message`, added `message-checker-form.test.tsx` (`118/118` tests), wrote 19 docs in `docs/51-message-checker/`. |
 | **ST06-PH18-WP01** | Sprint 5: URL Checker, Normalisation & Secure Analysis Workflow (Prompt 61) | Audited `/check/url`, `preprocessUrl()`, SSRF guard & `/api/v1/analyze/url`, added `url-checker-form.test.tsx` (`120/120` tests), wrote 21 docs in `docs/52-url-checker/`. |
+| **ST06-PH19-WP01** | Sprint 6: Unified Analysis Backend, Lifecycle & Result Retrieval (Prompt 62) | Audited `orchestrateAnalysis()`, lifecycle, repositories, `/results/[id]` & `/analysis/[id]/status`, verified `120/120` tests & build, wrote 20 docs in `docs/53-unified-analysis/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
