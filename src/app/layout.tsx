@@ -4,6 +4,7 @@ import { MotionConfig } from "motion/react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { APP_NAME, APP_NAME_BN, APP_TAGLINE } from "@/lib/constants/app";
+import { LocaleProvider } from "@/lib/localization/context";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,13 +47,15 @@ export default function RootLayout({
       lang="bn"
       className={`${inter.variable} ${notoSansBengali.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-background text-foreground">
+      <body className="flex min-h-screen flex-col bg-background text-foreground">
         <MotionConfig reducedMotion="user">
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
+          <LocaleProvider>
+            <SiteHeader />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+          </LocaleProvider>
         </MotionConfig>
       </body>
     </html>

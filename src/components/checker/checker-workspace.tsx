@@ -1,0 +1,430 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { ClipboardPaste, Eraser, Lock, Loader2, AlertCircle } from "lucide-react";
+import { VerdictCard } from "@/components/results/verdict-card";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { useLocale } from "@/lib/localization/context";
+import {
+  SYNTHETIC_MESSAGE_SAMPLES,
+  SYNTHETIC_URL_SAMPLES,
+} from "@/lib/mock-data/synthetic-samples";
+import {
+  detectSensitivePiiWarning,
+  runMockMessageAnalysis,
+  runMockUrlAnalysis,
+} from "@/lib/mock-services/mock-analyzer";
+import { cn } from "@/lib/utils/cn";
+import type { MockAnalysisResult } from "@/types/prototype";
+
+export function CheckerWorkspace() {
+  const { locale, t } = useLocale();
+  const [mode, setMode] = useState<"message" | "url">("message");
+  const [messageText, setMessageText] = useState("");
+  const [urlText, setUrlText] = useState("");
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [suggestSwitchToMessage, setSuggestSwitchToMessage] = useState(false);
+  const [pasteHint, setPasteHint] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [slowLoading, setSlowLoading] = useState(false);
+  const [networkError, setNetworkError] = useState<string | null>(null);
+  const [result, setResult] = useState<MockAnalysisResult | null>(null);
+
+  const abortRef = useRef<AbortController | null>(null);
+
+  const activeText = mode === "message" ? messageText : urlText;
+  const hasPiiHint =
+    mode === "message" && detectSensitivePiiWarning(messageText);
+
+  async function handlePaste() {
+    setPasteHint(null);
+    try {
+      const clip = await navigator.clipboard.readText();
+      if (clip) {
+        if (mode === "message") {
+          setMessageText(clip);
+        } else {
+          setUrlText(clip.trim());
+        }
+        setValidationError(null);
+      }
+    } catch {
+      setPasteHint(t.checker.pasteFallback);
+    }
+  }
+
+  function handleClear() {
+    if (mode === "message") {
+      setMessageText("");
+    } else {
+      setUrlText("");
+    }
+    setValidationError(null);
+    setSuggestSwitchToMessage(false);
+    setNetworkError(null);
+    setResult(null);
+  }
+
+  function validateInput(): string | null {
+    setSuggestSwitchToMessage(false);
+    if (mode === "message") {
+      const trimmed = messageText.trim();
+      if (trimmed.length < 10) return t.checker.errEmptyMsg;
+      if (trimmed.length > 2000) return t.checker.errMaxMsg;
+      return null;
+    }
+
+    const trimmedUrl = urlText.trim();
+    if (!trimmedUrl) return t.checker.errEmptyUrl;
+    if (trimmedUrl.includes(" ") && !trimmedUrl.startsWith("http")) {
+      setSuggestSwitchToMessage(true);
+      return t.checker.errInvalidUrl;
+    }
+    if (/^(javascript|file|ftp|data):/i.test(trimmedUrl)) {
+      return t.checker.errSchemeUrl;
+    }
+    const candidate = /^https?:\/\//i.test(trimmedUrl)
+      ? trimmedUrl
+      : `https://${trimmedUrl}`;
+    try {
+      const parsed = new URL(candidate);
+      if (
+        parsed.hostname === "localhost" ||
+        parsed.hostname.startsWith("127.") ||
+        parsed.hostname.startsWith("192.168.") ||
+        parsed.hostname.startsWith("10.")
+      ) {
+        return t.checker.errPrivateUrl;
+      }
+      if (!parsed.hostname.includes(".")) {
+        return t.checker.errInvalidUrl;
+      }
+      if (candidate.length > 2048) {
+        return t.checker.errInvalidUrl;
+      }
+      return null;
+    } catch {
+      return t.checker.errInvalidUrl;
+    }
+  }
+
+  async function handleSubmit(e?: React.FormEvent) {
+    e?.preventDefault();
+    setNetworkError(null);
+    const err = validateInput();
+    if (err) {
+      setValidationError(err);
+      return;
+    }
+    setValidationError(null);
+    setResult(null);
+    setLoading(true);
+    setSlowLoading(false);
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const slowTimer = setTimeout(() => setSlowLoading(true), 1200);
+
+    try {
+      const res =
+        mode === "message"
+          ? await runMockMessageAnalysis(messageText, controller.signal)
+          : await runMockUrlAnalysis(
+              /^https?:\/\//i.test(urlText.trim())
+                ? urlText.trim()
+                : `https://${urlText.trim()}`,
+              controller.signal,
+            );
+      setResult(res);
+    } catch (error) {
+      if ((error as Error).name === "AbortError") {
+        // User cancelled cleanly
+      } else if ((error as Error).message === "SIMULATED_TIMEOUT") {
+        setNetworkError(t.checker.errTimeout);
+      } else {
+        setNetworkError(t.checker.errNetwork);
+      }
+    } finally {
+      clearTimeout(slowTimer);
+      setLoading(false);
+      setSlowLoading(false);
+      abortRef.current = null;
+    }
+  }
+
+  function handleCancel() {
+    abortRef.current?.abort();
+  }
+
+  return (
+    <div className="space-y-6">
+      <Card className="border-border shadow-sm">
+        <CardContent className="p-4 pt-4 sm:p-6 sm:pt-6">
+          {/* Mode Switcher */}
+          <div
+            role="tablist"
+            aria-label={locale === "bn" ? "যাচাইয়ের ধরন" : "Check mode"}
+            className="mb-4 grid grid-cols-2 gap-1.5 rounded-lg border border-border-muted bg-surface-muted p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "message"}
+              onClick={() => {
+                setMode("message");
+                setValidationError(null);
+                setSuggestSwitchToMessage(false);
+              }}
+              className={cn(
+                "min-h-11 rounded-md px-3 text-sm font-semibold transition-colors",
+                mode === "message"
+                  ? "bg-surface text-primary shadow-xs"
+                  : "text-text-secondary hover:text-foreground",
+              )}
+            >
+              {t.checker.tabMessage}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "url"}
+              onClick={() => {
+                setMode("url");
+                setValidationError(null);
+                setSuggestSwitchToMessage(false);
+              }}
+              className={cn(
+                "min-h-11 rounded-md px-3 text-sm font-semibold transition-colors",
+                mode === "url"
+                  ? "bg-surface text-primary shadow-xs"
+                  : "text-text-secondary hover:text-foreground",
+              )}
+            >
+              {t.checker.tabUrl}
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-3">
+            <div>
+              <label
+                htmlFor="checker-input"
+                className="mb-1.5 block text-sm font-semibold text-foreground"
+              >
+                {mode === "message"
+                  ? t.checker.messageLabel
+                  : t.checker.urlLabel}
+              </label>
+
+              {mode === "message" ? (
+                <textarea
+                  id="checker-input"
+                  rows={5}
+                  value={messageText}
+                  onChange={(e) => {
+                    setMessageText(e.target.value);
+                    if (validationError) setValidationError(null);
+                  }}
+                  placeholder={t.checker.messagePlaceholder}
+                  aria-invalid={Boolean(validationError)}
+                  aria-describedby={
+                    validationError ? "checker-error" : "checker-privacy"
+                  }
+                  className="w-full rounded-lg border border-border bg-surface p-3.5 text-base text-foreground placeholder:text-muted-foreground"
+                />
+              ) : (
+                <input
+                  id="checker-input"
+                  type="text"
+                  value={urlText}
+                  onChange={(e) => {
+                    setUrlText(e.target.value);
+                    if (validationError) setValidationError(null);
+                  }}
+                  placeholder={t.checker.urlPlaceholder}
+                  aria-invalid={Boolean(validationError)}
+                  aria-describedby={
+                    validationError ? "checker-error" : "checker-privacy"
+                  }
+                  className="h-12 w-full rounded-lg border border-border bg-surface px-3.5 font-mono text-sm text-foreground placeholder:font-sans placeholder:text-muted-foreground"
+                />
+              )}
+
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={handlePaste}
+                    className="min-h-11 sm:min-h-9"
+                  >
+                    <ClipboardPaste className="h-4 w-4" aria-hidden="true" />
+                    {t.checker.pasteBtn}
+                  </Button>
+                  {activeText.length > 0 && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleClear}
+                      className="min-h-11 sm:min-h-9"
+                    >
+                      <Eraser className="h-4 w-4" aria-hidden="true" />
+                      {t.checker.clearBtn}
+                    </Button>
+                  )}
+                </div>
+
+                {mode === "message" && messageText.length >= 1600 && (
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {messageText.length} / 2000
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {pasteHint && (
+              <p className="text-xs text-muted-foreground">{pasteHint}</p>
+            )}
+
+            {hasPiiHint && (
+              <Alert variant="warning" role="alert">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t.checker.piiWarning}</span>
+              </Alert>
+            )}
+
+            {validationError && (
+              <Alert id="checker-error" variant="danger" role="alert">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <div className="space-y-2">
+                  <p>{validationError}</p>
+                  {suggestSwitchToMessage && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setMessageText(urlText);
+                        setMode("message");
+                        setValidationError(null);
+                        setSuggestSwitchToMessage(false);
+                      }}
+                    >
+                      {t.checker.switchToMsgBtn}
+                    </Button>
+                  )}
+                </div>
+              </Alert>
+            )}
+
+            <p
+              id="checker-privacy"
+              className="flex items-center gap-1.5 text-xs text-muted-foreground"
+            >
+              <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{t.checker.privacyNote}</span>
+            </p>
+
+            <div className="pt-1">
+              <Button
+                type="submit"
+                size="lg"
+                disabled={loading}
+                aria-busy={loading}
+                className="w-full"
+              >
+                {loading && (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                )}
+                {loading
+                  ? t.checker.checking
+                  : mode === "message"
+                    ? t.checker.submitMsg
+                    : t.checker.submitUrl}
+              </Button>
+            </div>
+          </form>
+
+          {/* Synthetic Sample Chips */}
+          <div className="mt-4 border-t border-border-muted pt-3.5">
+            <p className="mb-2 text-xs font-medium text-muted-foreground">
+              {t.checker.sampleLabel}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {mode === "message"
+                ? SYNTHETIC_MESSAGE_SAMPLES.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => {
+                        setMessageText(s.text);
+                        setValidationError(null);
+                        setResult(null);
+                      }}
+                      className="min-h-11 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-text-secondary hover:bg-surface-muted sm:min-h-9"
+                    >
+                      {locale === "bn" ? s.labelBn : s.labelEn}
+                    </button>
+                  ))
+                : SYNTHETIC_URL_SAMPLES.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => {
+                        setUrlText(s.url);
+                        setValidationError(null);
+                        setResult(null);
+                      }}
+                      className="min-h-11 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-text-secondary hover:bg-surface-muted sm:min-h-9"
+                    >
+                      {locale === "bn" ? s.labelBn : s.labelEn}
+                    </button>
+                  ))}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Loading State (LOAD-001) */}
+      {loading && (
+        <Card role="status" aria-live="polite" className="border-border-muted">
+          <CardContent className="space-y-3 pt-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-sm font-medium text-foreground">
+                {slowLoading ? t.checker.slowChecking : t.checker.checking}
+              </p>
+              <Button type="button" size="sm" variant="ghost" onClick={handleCancel}>
+                {t.checker.cancelBtn}
+              </Button>
+            </div>
+            <div className="space-y-2">
+              <div className="h-4 w-2/3 rounded bg-surface-muted" />
+              <div className="h-4 w-full rounded bg-surface-muted" />
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Network / Timeout Error State */}
+      {networkError && !loading && (
+        <Alert variant="danger" role="alert">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <div className="space-y-2">
+            <p>{networkError}</p>
+            <Button type="button" size="sm" variant="outline" onClick={() => handleSubmit()}>
+              {t.checker.retryBtn}
+            </Button>
+          </div>
+        </Alert>
+      )}
+
+      {/* Verdict Card (RES-001..RES-004) */}
+      {result && !loading && (
+        <VerdictCard result={result} onReset={handleClear} />
+      )}
+    </div>
+  );
+}
