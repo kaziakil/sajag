@@ -43,4 +43,4 @@
 ## 4. Known Gaps & Next Actions
 
 - **External Provisioning Pending (`DEC-012`):** Remote GitHub repo (`kaziakil/SAJAG`), Vercel project link, Neon `DATABASE_URL`, and Upstash Redis credentials are not yet provisioned.
-- **Next Recommended Assignment:** Proceed to **Stage A Rule-Based Detection Engine & URL Checker Integration** using `preprocessMessage()` (`src/server/preprocessing/`), while provisioning **Neon PostgreSQL & Upstash Redis (`DEC-012`)** and granting **Gate G2/G3 Sign-Off**.
+- **Next Recommended Assignment:** Implement **Stage A Rule-Based Scam Detection Engine & Verdict Generator** connecting `preprocessMessage()` and `preprocessUrl()` to real 4-tier verdicts (`Likely scam`, `Suspicious`, `No red flags found`, `Can't tell`) on `/api/v1/analyze/*`, while provisioning **Neon PostgreSQL & Upstash Redis (`DEC-012`)**.

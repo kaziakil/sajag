@@ -61,9 +61,20 @@ test("public homepage, navigation, language switch, and health endpoint", async 
 
   await page.goto("/check/url");
   await expect(
-    page.getByRole("heading", { name: /Link \/ URL Check \(Backend Integration Pending\)/i }),
+    page.getByRole("heading", { name: /Check a Suspicious Link/i }),
   ).toBeVisible();
   await runAxe(page);
+
+  await page
+    .getByLabel(/Enter the suspicious web link/i)
+    .fill("https://example.com/login?token=abc123");
+  await expect(
+    page.getByText(/may contain personal or token query parameters/i),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /Check Link/i }).click();
+  await expect(
+    page.getByText(/Link Format Validated — Detection Engine Pending/i),
+  ).toBeVisible();
 
   const res = await request.get("/api/v1/health");
   expect(res.status()).toBe(200);
