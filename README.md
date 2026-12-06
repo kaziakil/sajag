@@ -19,13 +19,13 @@ See [PROJECT_STATUS.md](docs/01-governance/PROJECT_STATUS.md) for live progress,
 | Directory | Purpose | Key Documents |
 | :--- | :--- | :--- |
 | `docs/00-project-overview/` | Product vision, scope, and master roadmap | [PROJECT_OVERVIEW.md](docs/00-project-overview/PROJECT_OVERVIEW.md), [PROJECT_ROADMAP.md](docs/00-project-overview/PROJECT_ROADMAP.md) |
-| `docs/01-governance/` | Governance, decisions, risks, and status tracking | [AGENT_GOVERNANCE.md](docs/01-governance/AGENT_GOVERNANCE.md), [DECISION_LOG.md](docs/01-governance/DECISION_LOG.md), [RISK_REGISTER.md](docs/01-governance/RISK_REGISTER.md), [PROJECT_STATUS.md](docs/01-governance/PROJECT_STATUS.md) |
+| `docs/01-governance/` | Governance, operating rules, decisions, risks, and status | [AGENT_GOVERNANCE.md](docs/01-governance/AGENT_GOVERNANCE.md), [AGENT_OPERATING_PROTOCOL.md](docs/01-governance/AGENT_OPERATING_PROTOCOL.md), [WORK_PACKAGE_REGISTER.md](docs/01-governance/WORK_PACKAGE_REGISTER.md), [DECISION_LOG.md](docs/01-governance/DECISION_LOG.md), [RISK_REGISTER.md](docs/01-governance/RISK_REGISTER.md), [PROJECT_STATUS.md](docs/01-governance/PROJECT_STATUS.md), [PROJECT_CONTEXT_HANDOVER.md](docs/01-governance/PROJECT_CONTEXT_HANDOVER.md) |
 | `docs/02-research-and-validation/` | Scam taxonomy, user research, legal/regulatory findings | *(Stage 2)* |
 | `docs/03-product-requirements/` | PRD, user journeys, verdict policies | *(Stage 3)* |
 | `docs/04-architecture/` | System design, approved stack, API & data contracts | [TECHNOLOGY_STACK.md](docs/04-architecture/TECHNOLOGY_STACK.md) |
 | `docs/05-brand-and-design/` | Visual identity, Bangla/Latin typography, UX/UI specs | *(Stage 4)* |
-| `docs/06-development/` | Coding standards, conventions, testing rules | [DEVELOPMENT_GUIDELINES.md](docs/06-development/DEVELOPMENT_GUIDELINES.md) |
-| `docs/07-testing-and-quality/` | Test plans, accessibility & performance audits | *(Stage 6)* |
+| `docs/06-development/` | Coding standards, Git workflow, and conventions | [DEVELOPMENT_GUIDELINES.md](docs/06-development/DEVELOPMENT_GUIDELINES.md), [GIT_AND_RELEASE_WORKFLOW.md](docs/06-development/GIT_AND_RELEASE_WORKFLOW.md) |
+| `docs/07-testing-and-quality/` | Definition of Done, test plans, a11y & perf audits | [DEFINITION_OF_DONE.md](docs/07-testing-and-quality/DEFINITION_OF_DONE.md) |
 | `docs/08-security-and-privacy/` | Threat model, SSRF controls, data retention & privacy | *(Stage 3 / 6)* |
 | `docs/09-deployment-and-infrastructure/` | Vercel environments, CI/CD, migrations, rollback | [VERCEL_DEPLOYMENT_STRATEGY.md](docs/09-deployment-and-infrastructure/VERCEL_DEPLOYMENT_STRATEGY.md) |
 | `docs/10-operations-and-maintenance/` | Runbooks, moderation SOPs, incident response | *(Stage 7 / 8)* |

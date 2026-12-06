@@ -1,0 +1,33 @@
+# SAJAG (সজাগ) — Work Package Register
+
+Central register of all SAJAG work packages using the `ST<Stage>-PH<Phase>-WP<Number>` naming convention.
+
+---
+
+## Standard Statuses
+
+`Not Started` | `Ready` | `In Progress` | `Blocked` | `In Review` | `Changes Requested` | `Completed` | `Deferred` | `Cancelled`
+
+> **Rule:** Never mark a work package `Completed` while critical acceptance criteria remain unsatisfied. Never start a dependent task while its prerequisites are incomplete.
+
+---
+
+## Stage 1 — Project Initiation and Governance
+
+| WP ID | Stage | Phase | Task Name | Objective | Dependencies | Priority | Status | Deliverables | Acceptance Criteria | Owner | Approval Required |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **ST01-PH01-WP01** | Stage 1 | Phase 1 | Environment Inspection & Assessment | Inspect workspace, repo, Git, and tooling before structural changes. | None | Critical | **Completed** | Environment assessment in Prompt 01 report & `PROJECT_STATUS.md` | Workspace, Git, CLI tools, and gaps accurately documented. | AI Agent | No |
+| **ST01-PH01-WP02** | Stage 1 | Phase 1 | Documentation Architecture & Core Foundation | Establish `docs/` hierarchy and 8 core foundation docs + Vercel strategy. | `ST01-PH01-WP01` | Critical | **Completed** | `docs/` tree, 8 core docs, `VERCEL_DEPLOYMENT_STRATEGY.md`, `README.md`, `.gitignore` | All required dirs/docs exist, roadmap & stack intact, Git committed (`5c8a284`). | AI Agent | Yes (Stage 1 Review) |
+| **ST01-PH02-WP01** | Stage 1 | Phase 2 | Foundation Review | Inspect Prompt 01 outputs and identify gaps/inconsistencies. | `ST01-PH01-WP02` | Critical | **Completed** | `FOUNDATION_REVIEW.md` | All Prompt 01 docs and repo state reviewed honestly. | AI Agent | No |
+| **ST01-PH02-WP02** | Stage 1 | Phase 2 | Agent Operating & Governance Protocols | Establish operating protocol, WP register, reporting, change mgmt, DoD, Git workflow, and context handover. | `ST01-PH02-WP01` | Critical | **Completed** | `AGENT_OPERATING_PROTOCOL.md`, `WORK_PACKAGE_REGISTER.md`, `PROGRESS_REPORTING_PROTOCOL.md`, `CHANGE_MANAGEMENT_PROTOCOL.md`, `DEFINITION_OF_DONE.md`, `GIT_AND_RELEASE_WORKFLOW.md`, `PROJECT_CONTEXT_HANDOVER.md` | All governance, QA, Git, and continuity protocols documented and synced with existing records. | AI Agent | Yes (Stage 1 Review) |
+
+---
+
+## Stage 2 — Research and Validation (Pending Stage 1 Approval)
+
+| WP ID | Stage | Phase | Task Name | Objective | Dependencies | Priority | Status | Deliverables | Acceptance Criteria | Owner | Approval Required |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **ST02-PH01-WP01** | Stage 2 | Phase 1 | Bangladesh Scam Taxonomy & Corpus Research | Validate local scam categories and Bangla/Banglish/English patterns. | Stage 1 Approval | Critical | **Not Started** | Validated threat taxonomy v1 & linguistic notes in `docs/02-research-and-validation/` | Taxonomy covers core BD scams with concrete indicator patterns. | AI Agent / Owner | Yes (Gate G0) |
+| **ST02-PH01-WP02** | Stage 2 | Phase 1 | User Workflow & Decision Validation | Validate moment-of-decision user journeys and reporting expectations. | Stage 1 Approval | High | **Not Started** | User journey & validation findings | Core check + report flows validated against user needs. | AI Agent / Owner | Yes (Gate G0) |
+| **ST02-PH01-WP03** | Stage 2 | Phase 1 | Legal, Regulatory & Privacy Scoping | Scope Bangladesh legal/privacy constraints and counsel review plan. | Stage 1 Approval | Critical | **Not Started** | Legal & privacy scoping brief in `docs/08-security-and-privacy/` | Key legal questions & consent/retention constraints documented for counsel. | Owner / AI Agent | Yes (Gate G0) |
+| **ST02-PH01-WP04** | Stage 2 | Phase 1 | Technical Compatibility Spikes | Verify Better Auth + Drizzle + Neon, cloud region latency, and ML/URL-isolation hosting options. | Stage 1 Approval | High | **Not Started** | Compatibility spike report & `DECISION_LOG.md` updates (`DEC-006`, `DEC-008`, `DEC-011`) | Concrete evidence and recommendations for unresolved stack decisions. | AI Agent | Yes (Gate G0) |
