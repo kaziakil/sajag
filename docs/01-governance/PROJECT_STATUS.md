@@ -93,6 +93,7 @@
 | **ST06-PH32-WP01** | Sprint 19: Controlled Pilot Readiness & Pre-Launch Validation (Prompt 75) | Audited pilot readiness, verified `10/10` benchmark/QA/analytics tests, drafted BN/EN onboarding & 5-gate Go/No-Go checklist in `docs/66-pilot-readiness/`. |
 | **ST06-PH33-WP01** | Sprint 20: Controlled Pilot Execution & Evidence Framework (Prompt 76) | Verified pre-execution gates (Stages B–D blocked on `DEC-012`/`EX-04`/`EX-05`/Gate E); wrote 18 execution, monitoring & reporting docs in `docs/67-pilot-execution/`. |
 | **ST06-PH34-WP01** | Sprint 21: Pilot Evaluation & Expansion Decision (Prompt 77) | Conducted honest evidence gap audit, verified `31/31` detection/verdict baseline (`rules-1.0.0`/`fusion-1.0.0`), recommended Option C (Hold before expansion); wrote 21 docs in `docs/68-pilot-evaluation/`. |
+| **ST06-PH35-WP01** | Sprint 22: Release Hardening & Controlled Expansion Prep (Prompt 78) | Verified full RC1 regression (`120/120` web, `5/5` Android, `0` prod vulns, clean build), prepared 8 runbooks, release manifest & Stage B expansion plan in `docs/69-release-hardening/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
