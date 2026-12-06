@@ -90,7 +90,7 @@ test("public homepage, navigation, language switch, and health endpoint", async 
 });
 
 test("report, learn, about, privacy routes pass axe-core", async ({ page }) => {
-  for (const route of ["/report", "/learn", "/about", "/privacy", "/intelligence", "/intelligence/intel-mfs-otp-001", "/intelligence/correction"]) {
+  for (const route of ["/report", "/learn", "/learn/what-to-do", "/learn/quizzes", "/learn/glossary", "/learn/faq", "/about", "/privacy", "/intelligence", "/intelligence/intel-mfs-otp-001", "/intelligence/correction"]) {
     await page.goto(route);
     await expect(page.locator("h1").first()).toBeVisible();
     await runAxe(page);

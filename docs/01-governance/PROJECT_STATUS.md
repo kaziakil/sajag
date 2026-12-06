@@ -54,6 +54,7 @@
 | **ST05-PH13-WP01** | Admin Dashboard, Moderation Workspace, RBAC & Audit Logs (Prompt 36) | `src/server/admin/` (permissions, audit, notifications, operations, session/page-guard), protected `/admin/*` & `/api/v1/admin/*`, `AdminShell`, `74/74` unit tests, `10/10` Playwright tests & 22 docs in `docs/27-admin/`. |
 | **ST05-PH14-WP01** | ML Classification Pipeline, Dataset Validation & Model Registry (Prompt 37) | `ml/` (`synthetic_scam_corpus.jsonl`, `validate_dataset.py`, `train_and_evaluate.py`, `eda_summary.json`, `evaluation_results.json`), `src/server/ml/` (`registry.ts`, `service.ts`), `/api/internal/ml/classify`, `78/78` unit tests, `10/10` Playwright tests & 24 docs in `docs/28-ml/`. |
 | **ST05-PH15-WP01** | Unified Detection Intelligence Fusion & Final Verdict Orchestration (Prompt 38) | `src/server/fusion/` (`fusion-1.0.0`, rules + verified intel + fail-safe ML), unified `orchestrateAnalysis` (`componentStatus`, `versions`), admin version visibility, `83/83` unit tests, `10/10` Playwright tests & 22 docs in `docs/29-unified-detection/`. |
+| **ST05-PH16-WP01** | Awareness & Education Centre, Guides, Quizzes, Glossary & FAQ (Prompt 39) | `src/server/awareness/` (published-only filtering, RBAC publishing), `/learn`, `/learn/[slug]`, `/learn/what-to-do`, `/learn/quizzes`, `/learn/glossary`, `/learn/faq`, `sitemap.ts`, `86/86` unit tests, `10/10` Playwright+`axe-core` tests & 23 docs in `docs/30-awareness/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
