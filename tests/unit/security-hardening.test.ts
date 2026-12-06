@@ -106,4 +106,28 @@ describe("Security Hardening, Headers, RBAC & Recovery (Prompt 43)", () => {
     expect(restored).toHaveLength(1);
     expect(restored[0]?.slugOrId).toBe(publishedSlug);
   });
+
+  it("enforces MFA verification for admin/moderator in assertAdminPermission", () => {
+    expect(() =>
+      assertAdminPermission(
+        {
+          userId: "admin-no-mfa",
+          role: "admin",
+          mfaVerified: false,
+        },
+        "dashboard:view",
+      ),
+    ).toThrow(/Multi-factor authentication/i);
+
+    expect(() =>
+      assertAdminPermission(
+        {
+          userId: "mod-no-mfa",
+          role: "moderator",
+          mfaVerified: false,
+        },
+        "reports:read",
+      ),
+    ).toThrow(/Multi-factor authentication/i);
+  });
 });

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { redirect } from "next/navigation";
-import { hasAdminPermission, type AdminPermission } from "./permissions";
+import { assertAdminPermission, type AdminPermission } from "./permissions";
 import { getAdminSessionContext } from "./session";
 
 export async function requireAdminPageSession(
@@ -12,8 +12,15 @@ export async function requireAdminPageSession(
   if (!session) {
     redirect(`/admin/login?next=${encodeURIComponent(nextPath)}`);
   }
-  if (!hasAdminPermission(session.role, permission)) {
+  try {
+    return assertAdminPermission(session, permission);
+  } catch {
+    if (
+      (session.role === "moderator" || session.role === "admin") &&
+      !session.mfaVerified
+    ) {
+      redirect("/admin/login?error=mfa_required");
+    }
     redirect("/admin/login?error=forbidden");
   }
-  return session;
 }
