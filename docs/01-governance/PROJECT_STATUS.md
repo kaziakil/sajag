@@ -95,6 +95,7 @@
 | **ST06-PH34-WP01** | Sprint 21: Pilot Evaluation & Expansion Decision (Prompt 77) | Conducted honest evidence gap audit, verified `31/31` detection/verdict baseline (`rules-1.0.0`/`fusion-1.0.0`), recommended Option C (Hold before expansion); wrote 21 docs in `docs/68-pilot-evaluation/`. |
 | **ST06-PH35-WP01** | Sprint 22: Release Hardening & Controlled Expansion Prep (Prompt 78) | Verified full RC1 regression (`120/120` web, `5/5` Android, `0` prod vulns, clean build), prepared 8 runbooks, release manifest & Stage B expansion plan in `docs/69-release-hardening/`. |
 | **ST06-PH36-WP01** | Sprint 23: Controlled Expansion & Multi-Cohort Framework (Prompt 79) | Prepared multi-cohort design (`10–20` -> `200–300` -> `500–1,000` proposed), safety/scaling plans & Option C hold decision across 19 docs in `docs/70-controlled-expansion/`. |
+| **ST06-PH37-WP01** | Sprint 24: Post-Pilot Maturity & Institutional Readiness (Prompt 80) | Audited `partner-sandbox.ts` (`1/1`), defined institutional API/feed scope, separate Public (`Conditionally ready`) vs. Institutional (`Not ready`) assessments across 19 docs in `docs/71-institutional-readiness/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
