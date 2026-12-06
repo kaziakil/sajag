@@ -71,6 +71,7 @@
 | **ST06-PH10-WP01** | Impact Measurement, M&E, Social Impact & Evidence Reporting (Prompt 53) | `src/server/impact/metrics.ts`, `tests/unit/impact-measurement.test.ts` (`111/111` web tests, `5/5` Android tests), Theory of Change, Indicator Dictionary & 24 docs in `docs/44-impact/`. |
 | **ST06-PH11-WP01** | Product Expansion Strategy, Scalability & Long-Term Roadmap (Prompt 54) | Maturity audit, 4-layer vision, Bangla/Banglish AI & OCR strategy, scalability architecture, 1k–1M MAU capacity model, 7-gate governance & 24 docs in `docs/45-expansion/`. |
 | **ST06-PH12-WP01** | Project Consolidation, Audit, Roadmap Reconciliation & Master Blueprint (Prompt 55) | Audited `51` doc dirs (`987` files) & `v1.0.0-rc.1` repo, reconciled conflicts/traceability/registers, created Master Execution Blueprint & 29 docs in `docs/46-consolidation/`. |
+| **ST06-PH13-WP01** | Final MVP Scope Lock, Development Sprint Planning & Controlled Execution (Prompt 56) | Locked MVP scope at `v1.0.0-rc.1`, mapped `EX-01`–`EX-07` into Sprints 7–10 with Gates `G1`–`G4`, DoR/DoD & Sprint 7 Brief across 16 docs in `docs/47-execution/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
