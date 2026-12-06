@@ -98,6 +98,7 @@
 | **ST06-PH37-WP01** | Sprint 24: Post-Pilot Maturity & Institutional Readiness (Prompt 80) | Audited `partner-sandbox.ts` (`1/1`), defined institutional API/feed scope, separate Public (`Conditionally ready`) vs. Institutional (`Not ready`) assessments across 19 docs in `docs/71-institutional-readiness/`. |
 | **ST06-PH38-WP01** | Sprint 25: Institutional Sandbox, Partner API & Developer Portal (Prompt 81) | Hardened `partner-sandbox.ts` (SHA-256 keys, rotation, quotas, metering, IDOR), built 5 `/api/partner/v1/*` routes & `/developers` portal, verified simulated integration (`2/2` tests), wrote 21 docs in `docs/72-partner-sandbox/`. |
 | **ST06-PH39-WP01** | Sprint 26: First Institutional Integration Pilot (Branch B, Prompt 82) | Executed Branch B preparatory package (no authorised real partner yet), added & tested `suspendSandboxPartner`/`terminateSandboxPartner` (`2/2` tests), wrote 17 docs in `docs/73-first-institutional-pilot/`. |
+| **ST06-PH40-WP01** | Sprint 27: Institutional Refinement & Commercial Readiness (Prompt 83) | Completed retrospective, 5-dimension commercial readiness assessment (Option C — validate demand & close `DEC-012`/`EX-04`/`EX-05` first), owner decision register & 17 docs in `docs/74-institutional-refinement/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
