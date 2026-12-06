@@ -58,6 +58,7 @@
 | **ST05-PH17-WP01** | User Accounts, Personal Dashboard, History, Saved Resources, Notifications & Privacy Controls (Prompt 40) | `src/server/dashboard/` (strict `ownerUserId` IDOR checks), 10 `/dashboard/*` pages, 6 `/api/v1/dashboard/*` endpoints (`401` unauth, `Cache-Control: no-store`), data export/deletion, `90/90` unit tests, `10/10` Playwright tests & 20 docs in `docs/31-user-dashboard/`. |
 | **ST05-PH18-WP01** | Android Application, Share-to-Check & Mobile-First Experience (Prompt 41) | `android-app/` (Expo React Native + `withSajagShareIntent.js` for `ACTION_SEND`/`ACTION_SEND_MULTIPLE`), `GET /api/v1/awareness`, `5/5` Android Vitest tests, `90/90` web tests & 22 docs in `docs/32-android/`. |
 | **ST05-PH19-WP01** | System-Wide Integration Testing, Cross-Platform Validation & QA (Prompt 42) | `tests/unit/system-qa-integration.test.ts`, expanded `tests/e2e/smoke.spec.ts` (`12/12` Playwright+`axe-core`), `.github/workflows/ci.yml` Android gate, `93/93` web tests, `5/5` Android tests, `0` prod audit vulnerabilities & 21 docs in `docs/33-quality-assurance/`. |
+| **ST05-PH20-WP01** | Security Hardening, Privacy Engineering, Threat Modelling & Compliance Readiness (Prompt 43) | `next.config.ts` strict HTTP security headers & `no-store` routes, `tests/unit/security-hardening.test.ts` (`97/97` web tests, `5/5` Android tests, `12/12` Playwright, controlled backup-restore test), BD legal research & 22 docs in `docs/34-security/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
