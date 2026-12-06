@@ -68,6 +68,7 @@
 | **ST06-PH07-WP01** | Product Growth Strategy, User Acquisition, Community & Retention (Prompt 50) | Hardened `src/app/robots.ts`, `tests/unit/growth-seo-analytics.test.ts` (`110/110` web tests, `5/5` Android tests), SEO/editorial/ambassador/budget/crisis plans & 25 docs in `docs/41-growth/`. |
 | **ST06-PH08-WP01** | Funding Strategy, Grant Research, Financial Modelling & Sustainability (Prompt 51) | 11-sheet formula-linked `docs/42-funding/SAJAG-FINANCIAL-MODEL.xlsx`, `iDEA`/`Startup BD`/`ISOC`/`Mozilla` grant research, grant/pitch packages & 23 docs in `docs/42-funding/`. |
 | **ST06-PH09-WP01** | Legal Structure, Organisational Governance, IP & Compliance Readiness (Prompt 52) | Legal readiness audit, Companies Act 1994 / Copyright Act 2023 / Trademarks Act 2009 / 2025 Ordinances research, draft legal notices, compliance register & 21 docs in `docs/43-legal-governance/`. |
+| **ST06-PH10-WP01** | Impact Measurement, M&E, Social Impact & Evidence Reporting (Prompt 53) | `src/server/impact/metrics.ts`, `tests/unit/impact-measurement.test.ts` (`111/111` web tests, `5/5` Android tests), Theory of Change, Indicator Dictionary & 24 docs in `docs/44-impact/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
