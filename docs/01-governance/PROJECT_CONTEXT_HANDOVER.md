@@ -43,5 +43,5 @@
 ## 4. Known Gaps & Next Actions
 
 - **External Provisioning Pending (`DEC-012`):** Remote GitHub repo (`kaziakil/SAJAG`), Vercel project link, Neon `DATABASE_URL`, and Upstash Redis credentials are not yet provisioned.
-- **Latest Completed Work Package:** `ST06-PH19-WP01` (Prompt 62 — Unified Analysis Backend, Lifecycle, Result/Status APIs & Sprint 6 Report in `docs/53-unified-analysis/`).
+- **Latest Completed Work Package:** `ST06-PH20-WP01` (Prompt 63 — Rule-Based Detection Engine, Bangladesh Patterns, Multilingual Signals & Sprint 7 Report in `docs/54-rule-engine/`).
 - **Next Recommended Assignment:** Provision **Neon PostgreSQL, Upstash Redis & `BETTER_AUTH_SECRET` (`DEC-012`)** and run Stage 6 Production Readiness, Security Hardening & Vercel Preview Deployment.
