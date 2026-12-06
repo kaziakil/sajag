@@ -73,6 +73,7 @@
 | **ST06-PH12-WP01** | Project Consolidation, Audit, Roadmap Reconciliation & Master Blueprint (Prompt 55) | Audited `51` doc dirs (`987` files) & `v1.0.0-rc.1` repo, reconciled conflicts/traceability/registers, created Master Execution Blueprint & 29 docs in `docs/46-consolidation/`. |
 | **ST06-PH13-WP01** | Final MVP Scope Lock, Development Sprint Planning & Controlled Execution (Prompt 56) | Locked MVP scope at `v1.0.0-rc.1`, mapped `EX-01`–`EX-07` into Sprints 7–10 with Gates `G1`–`G4`, DoR/DoD & Sprint 7 Brief across 16 docs in `docs/47-execution/`. |
 | **ST06-PH14-WP01** | Sprint 1: Repository Engineering Foundation, Dev Environment & CI/CD (Prompt 57) | Audited repo baseline, added `.nvmrc`, `prettier` (`format`/`format:check`), CI `format:check` gate, verified all checks & wrote 18 docs in `docs/48-foundation/`. |
+| **ST06-PH15-WP01** | Sprint 2: Frontend Design System, Brand, UI Library & Showcase (Prompt 58) | Audited existing tokens/components, added non-prod `/dev/design-system` showcase + `axe-core` spec (`113/113` tests), wrote 18 docs in `docs/49-design-system/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
