@@ -43,5 +43,5 @@
 ## 4. Known Gaps & Next Actions
 
 - **External Provisioning Pending (`DEC-012`):** Remote GitHub repo (`kaziakil/SAJAG`), Vercel project link, Neon `DATABASE_URL`, and Upstash Redis credentials are not yet provisioned.
-- **Latest Completed Work Package:** `ST05-PH07-WP01` (Prompt 30 — Unified Analysis Backend, Lifecycle State Machine & Retrieval API).
-- **Next Recommended Assignment:** Implement **Stage A Rule-Based Scam Detection Engine & Verdict Generator** connecting `orchestrateAnalysis()` (`preprocessMessage()` and `preprocessUrl()`) to real 4-tier verdicts (`Likely scam`, `Suspicious`, `No red flags found`, `Can't tell`) on `/api/v1/analyze/*` and persisting to `analysis_records`, while provisioning **Neon PostgreSQL & Upstash Redis (`DEC-012`)**.
+- **Latest Completed Work Package:** `ST05-PH08-WP01` (Prompt 31 — Rule-Based Scam Detection Engine, Risk Signals & Explainable Evidence Generation).
+- **Next Recommended Assignment:** Implement **Stage A Verdict Engine, Bilingual Explanation Builder & Persistence** (`ST05-PH09-WP01`) mapping `AggregatedDetectionOutput` from `orchestrateAnalysis()` to SAJAG's 4-tier verdicts (`Likely scam`, `Suspicious`, `No red flags found`, `Can't tell`) on `/api/v1/analyze/*` and persisting to `analysis_records`, while provisioning **Neon PostgreSQL & Upstash Redis (`DEC-012`)**.

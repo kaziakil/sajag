@@ -50,6 +50,8 @@ export async function POST(req: NextRequest) {
         analysisId: orchestrated.analysisId,
         correlationId: orchestrated.correlationId,
         lifecycleState: orchestrated.lifecycleState,
+        ruleEngineVersion: orchestrated.detection.engineVersion,
+        triggeredRuleCount: orchestrated.detection.triggeredRules.length,
       },
     );
   } catch (err) {

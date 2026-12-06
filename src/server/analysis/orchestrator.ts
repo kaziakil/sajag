@@ -1,6 +1,8 @@
 import "server-only";
 
 import { randomUUID } from "node:crypto";
+import { runRuleEngine } from "@/server/detection/engine";
+import type { AggregatedDetectionOutput } from "@/server/detection/types";
 import { AppError } from "@/server/errors/app-error";
 import { logEvent } from "@/server/logging/logger";
 import { preprocessMessage } from "@/server/preprocessing/pipeline";
@@ -27,6 +29,7 @@ export interface OrchestratedAnalysisResult {
   lifecycleState: AnalysisLifecycleState;
   processingTimeMs: number;
   engineStatus: "pending_integration";
+  detection: AggregatedDetectionOutput;
 }
 
 /**
@@ -56,31 +59,42 @@ export async function orchestrateAnalysis(
   state = assertValidTransition(state, "preprocessing");
 
   let processingTimeMs = 0;
+  let detection: AggregatedDetectionOutput;
   if (payload.inputType === "message") {
     const pre = preprocessMessage(payload.text);
-    processingTimeMs = pre.processingTimeMs;
-    logEvent("info", "Unified orchestrator preprocessed message", {
+    detection = runRuleEngine({ inputType: "message", preprocessed: pre });
+    processingTimeMs = Number(
+      (pre.processingTimeMs + detection.processingTimeMs).toFixed(2),
+    );
+    logEvent("info", "Unified orchestrator preprocessed message and evaluated rules", {
       correlationId,
       inputType: "message",
       language: pre.language,
       charLength: pre.structuralFeatures.charCount,
       redactedCount: pre.redactedCount,
+      ruleEngineVersion: detection.engineVersion,
+      triggeredRuleCount: detection.triggeredRules.length,
       processingTimeMs,
     });
   } else {
     const pre = preprocessUrl(payload.originalUrl, payload.canonicalUrl);
-    processingTimeMs = pre.processingTimeMs;
-    logEvent("info", "Unified orchestrator preprocessed URL", {
+    detection = runRuleEngine({ inputType: "url", preprocessed: pre });
+    processingTimeMs = Number(
+      (pre.processingTimeMs + detection.processingTimeMs).toFixed(2),
+    );
+    logEvent("info", "Unified orchestrator preprocessed URL and evaluated rules", {
       correlationId,
       inputType: "url",
       scheme: pre.features.scheme,
       isKnownShortener: pre.features.isKnownShortener,
       sensitiveParamCount: pre.sensitiveQueryParams.length,
+      ruleEngineVersion: detection.engineVersion,
+      triggeredRuleCount: detection.triggeredRules.length,
       processingTimeMs,
     });
   }
 
-  // Detection engine is not yet connected — transition honestly to awaiting_engine
+  // Final Verdict Engine is not yet connected — transition honestly to awaiting_engine
   state = assertValidTransition(state, "awaiting_engine");
 
   return {
@@ -90,5 +104,6 @@ export async function orchestrateAnalysis(
     lifecycleState: state,
     processingTimeMs,
     engineStatus: "pending_integration",
+    detection,
   };
 }
