@@ -22,7 +22,8 @@
 | **ST02-PH01-WP01..WP03** | Desk Research: Scam Landscape, Ecosystem & Legal Scoping (Prompt 04) | 6 research deliverables in `docs/02-research-and-validation/` (`a9d2032`). |
 | **ST02-PH01-WP05** | Target User Research, Personas, JTBD & Requirements Catalogue (Prompt 05) | 6 user-research docs + `USER_REQUIREMENTS_CATALOGUE.md` (`167ed52`). |
 | **ST02-PH01-WP06** | Competitor Analysis, Benchmarking & Strategic Positioning (Prompt 06) | 8 competitive-strategy docs (`f96c82a`). |
-| **ST02-PH01-WP07** | Stakeholder Mapping, Ecosystem & Partnership Strategy (Prompt 07) | 10 stakeholder/partnership docs in `docs/02-research-and-validation/`. |
+| **ST02-PH01-WP07** | Stakeholder Mapping, Ecosystem & Partnership Strategy (Prompt 07) | 10 stakeholder/partnership docs (`9a60180`). |
+| **ST02-PH01-WP08** | Market Analysis, TAM/SAM/SOM, Business Validation & GTM (Prompt 08) | 9 market, business-model, GTM, and financial docs across `docs/02-research-and-validation/` & `docs/03-product-requirements/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
