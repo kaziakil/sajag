@@ -43,4 +43,4 @@
 ## 4. Known Gaps & Next Actions
 
 - **External Provisioning Pending (`DEC-012`):** Remote GitHub repo (`kaziakil/SAJAG`), Vercel project link, Neon `DATABASE_URL`, and Upstash Redis credentials are not yet provisioned.
-- **Next Recommended Assignment:** Obtain **Gate G1 Sign-Off** across Stage 3 deliverables (`DEC-021`–`DEC-024`), execute **Compatibility Spikes (`ST02-PH01-WP04`: `DEC-006` Better Auth, `DEC-011` Neon region)** & **GitHub/Vercel setup (`DEC-012`)**, and proceed to **Stage 4 — Brand, UX/UI Prototype & Core Engineering Implementation (`Gate G2`)**.
+- **Next Recommended Assignment:** Obtain **Gate G1 Sign-Off** across Stage 3 deliverables (`DEC-021`–`DEC-025`), execute **Compatibility Spikes (`ST02-PH01-WP04`: `DEC-006` Better Auth, `DEC-011` Neon region)** & **GitHub/Vercel setup (`DEC-012`)**, and proceed to **Stage 4 — Brand, UX/UI Prototype & Security-Hardened Core Implementation (`Gate G2`)**.

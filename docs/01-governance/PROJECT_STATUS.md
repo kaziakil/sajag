@@ -31,7 +31,8 @@
 | **ST03-PH02-WP01** | Complete Functional Specs, User Stories, Rules & Backlog (Prompt 13) | 14 functional-spec, API, screen, DoR, RTM & 22-task backlog docs (`fa7667a`). |
 | **ST03-PH03-WP01** | System Architecture, Component Design, 12 ADRs & Diagrams (Prompt 14) | 20 architecture, ER, security, privacy, deployment & ADR docs (`706c0a2`). |
 | **ST03-PH04-WP01** | Database Design, Data Modelling, Drizzle Spec & Lifecycle (Prompt 15) | 21 database, data-classification, ER, retention, Redis, migration & backup docs (`72d6a33`). |
-| **ST03-PH05-WP01** | AI/ML Detection Engine, Threat Intel & Model Governance (Prompt 16) | 18 AI/ML, Bangla/Banglish, rule-engine, URL intel, evaluation & drift docs in `docs/05-ai-ml/`. |
+| **ST03-PH05-WP01** | AI/ML Detection Engine, Threat Intel & Model Governance (Prompt 16) | 18 AI/ML, Bangla/Banglish, rule-engine, URL intel, evaluation & drift docs (`d9c2162`). |
+| **ST03-PH06-WP01** | Security Engineering, Privacy Controls & AppSec Blueprint (Prompt 17) | 20 security, STRIDE, CSP/headers, RBAC/MFA, SSRF, SDLC, IR & `SEC-TASK-*` backlog docs in `docs/08-security-and-privacy/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |

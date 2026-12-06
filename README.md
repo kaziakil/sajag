@@ -26,7 +26,7 @@ See [PROJECT_STATUS.md](docs/01-governance/PROJECT_STATUS.md) for live progress,
 | `docs/05-brand-and-design/` | Visual identity, Bangla/Latin typography, UX/UI specs | *(Stage 4)* |
 | `docs/06-development/` | Coding standards, Git workflow, and conventions | [DEVELOPMENT_GUIDELINES.md](docs/06-development/DEVELOPMENT_GUIDELINES.md), [GIT_AND_RELEASE_WORKFLOW.md](docs/06-development/GIT_AND_RELEASE_WORKFLOW.md) |
 | `docs/07-testing-and-quality/` | Definition of Done, test plans, a11y & perf audits | [DEFINITION_OF_DONE.md](docs/07-testing-and-quality/DEFINITION_OF_DONE.md) |
-| `docs/08-security-and-privacy/` | Threat model, SSRF controls, data retention & privacy | *(Stage 3 / 6)* |
+| `docs/08-security-and-privacy/` | Threat model, AppSec, SSRF, privacy, IR & security backlog | [COMPLETE_APPLICATION_THREAT_MODEL.md](docs/08-security-and-privacy/COMPLETE_APPLICATION_THREAT_MODEL.md), [SECURITY_IMPLEMENTATION_BACKLOG.md](docs/08-security-and-privacy/SECURITY_IMPLEMENTATION_BACKLOG.md), [SECURITY_AND_PRIVACY_DECISION_BRIEF.md](docs/08-security-and-privacy/SECURITY_AND_PRIVACY_DECISION_BRIEF.md) |
 | `docs/09-deployment-and-infrastructure/` | Vercel environments, CI/CD, migrations, rollback | [VERCEL_DEPLOYMENT_STRATEGY.md](docs/09-deployment-and-infrastructure/VERCEL_DEPLOYMENT_STRATEGY.md) |
 | `docs/10-operations-and-maintenance/` | Runbooks, moderation SOPs, incident response | *(Stage 7 / 8)* |
 | `docs/11-business-and-growth/` | Institutional partnerships, adoption, growth | *(Stage 8)* |
