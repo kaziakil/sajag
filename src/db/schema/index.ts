@@ -6,3 +6,4 @@ export * from "./reports";
 export * from "./intelligence";
 export * from "./moderation";
 export * from "./audit";
+export * from "./partners";
