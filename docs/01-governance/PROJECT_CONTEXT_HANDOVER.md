@@ -43,5 +43,5 @@
 ## 4. Known Gaps & Next Actions
 
 - **External Provisioning Pending (`DEC-012`):** Remote GitHub repo (`kaziakil/SAJAG`), Vercel project link, Neon `DATABASE_URL`, and Upstash Redis credentials are not yet provisioned.
-- **Latest Completed Work Package:** `ST06-PH37-WP01` (Prompt 80 — Post-Pilot Maturity, Institutional API/Sandbox Spec, Governance & Dual Readiness Assessments in `docs/71-institutional-readiness/`).
+- **Latest Completed Work Package:** `ST06-PH38-WP01` (Prompt 81 — Institutional Sandbox APIs `/api/partner/v1/*`, `/developers` Portal, SHA-256 Auth/Quotas & Simulated Integration in `docs/72-partner-sandbox/`).
 - **Next Recommended Assignment:** Provision **Neon PostgreSQL, Upstash Redis & `BETTER_AUTH_SECRET` (`DEC-012`)** and run Stage 6 Production Readiness, Security Hardening & Vercel Preview Deployment.
