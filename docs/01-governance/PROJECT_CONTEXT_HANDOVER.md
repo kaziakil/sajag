@@ -43,5 +43,5 @@
 ## 4. Known Gaps & Next Actions
 
 - **External Provisioning Pending (`DEC-012`):** Remote GitHub repo (`kaziakil/SAJAG`), Vercel project link, Neon `DATABASE_URL`, and Upstash Redis credentials are not yet provisioned.
-- **Latest Completed Work Package:** `ST05-PH11-WP01` (Prompt 34 — Scam Reporting System, Taxonomy, Redaction & Lifecycle API).
-- **Next Recommended Assignment:** Provision **Neon PostgreSQL & Upstash Redis (`DEC-012`)** and implement **Admin Moderation Queue, Report Triage & Threat-Intelligence Candidate Workflow**.
+- **Latest Completed Work Package:** `ST05-PH12-WP01` (Prompt 35 — Threat Intelligence Directory, Public Alerts & Indicator Verification).
+- **Next Recommended Assignment:** Provision **Neon PostgreSQL & Upstash Redis (`DEC-012`)** and implement **Admin Moderation Dashboard, Report Triage & Intelligence Review UI**.
