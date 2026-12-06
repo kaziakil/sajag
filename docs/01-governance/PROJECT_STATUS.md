@@ -27,7 +27,8 @@
 | **ST02-PH01-WP09** | Data Availability, Acquisition, Governance & Annotation Framework (Prompt 09) | 10 data-strategy, taxonomy, privacy, schema, and readiness docs (`85d95ca`). |
 | **ST02-PH01-WP10** | Technical & AI Feasibility, Detection Pipeline & Model Evaluation (Prompt 10) | 13 architecture, detection, evaluation, deployment & strategy docs (`8d87c05`). |
 | **ST02-PH01-WP11** | Legal, Regulatory, Privacy, Security & Digital Trust Assessment (Prompt 11) | 14 legal, privacy, threat-model, security, trust & readiness-gate docs (`d38e0cb`). |
-| **ST03-PH01-WP01** | Product Requirements Document (PRD), MVP Scope & Prioritisation (Prompt 12) | 15 PRD, scope, journey, FR/NFR, UX, API, auth, backlog, analytics, release & RTM docs in `docs/03-product-requirements/`. |
+| **ST03-PH01-WP01** | Product Requirements Document (PRD), MVP Scope & Prioritisation (Prompt 12) | 15 PRD & product-definition docs (`ab15b9e`). |
+| **ST03-PH02-WP01** | Complete Functional Specs, User Stories, Rules & Backlog (Prompt 13) | 14 functional-spec, API, screen, DoR, RTM & 22-task backlog docs. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
