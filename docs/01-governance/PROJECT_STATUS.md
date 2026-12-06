@@ -79,6 +79,7 @@
 | **ST06-PH18-WP01** | Sprint 5: URL Checker, Normalisation & Secure Analysis Workflow (Prompt 61) | Audited `/check/url`, `preprocessUrl()`, SSRF guard & `/api/v1/analyze/url`, added `url-checker-form.test.tsx` (`120/120` tests), wrote 21 docs in `docs/52-url-checker/`. |
 | **ST06-PH19-WP01** | Sprint 6: Unified Analysis Backend, Lifecycle & Result Retrieval (Prompt 62) | Audited `orchestrateAnalysis()`, lifecycle, repositories, `/results/[id]` & `/analysis/[id]/status`, verified `120/120` tests & build, wrote 20 docs in `docs/53-unified-analysis/`. |
 | **ST06-PH20-WP01** | Sprint 7: Rule-Based Detection Engine, BD Patterns & Evidence (Prompt 63) | Audited `src/server/detection/` (`rules-message`, `rules-url`, `signals`, `aggregator`, `registry`, `corpus`), verified `120/120` tests & build, wrote 19 docs in `docs/54-rule-engine/`. |
+| **ST06-PH21-WP01** | Sprint 8: ML Classification Pipeline, Dataset Governance & Safe Integration (Prompt 64) | Audited `ml/`, `src/server/ml/`, `/api/internal/ml/classify` & `ml-pipeline.test.ts` (`4/4` tests), verified `120/120` suite & build, wrote 24 docs in `docs/55-ml-classification/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
