@@ -37,6 +37,9 @@ const GOV_AUTHORITY_RE =
 const INVESTMENT_PROMISE_RE =
   /(?:guaranteed\s*return|double\s*your\s*money|daily\s*profit|100%\s*profit|risk[\s-]?free\s*profit|নিশ্চিত\s*লাভ|দ্বিগুণ\s*টাকা|দৈনিক\s*আয়|ইনভেস্ট|invest\s*korle)/i;
 
+const UNOFFICIAL_CHANNEL_RE =
+  /(?:whatsapp|telegram|imo|হোয়াটসঅ্যাপ|টেলিগ্রাম|ইমো|personal\s*number|পার্সোনাল\s*নাম্বার|inbox\s*me|ইনবক্স\s*করুন)/i;
+
 export const MESSAGE_RULES: DetectionRule[] = [
   {
     id: "MSG-CRED-001",
@@ -436,6 +439,53 @@ export const MESSAGE_RULES: DetectionRule[] = [
             "যেকোনো বিনিয়োগের আগে অনুমোদিত নিয়ন্ত্রক সংস্থার নিবন্ধন যাচাই করা প্রয়োজন।",
           limitationEn:
             "Verify regulatory registration before committing funds to any investment offer.",
+        };
+      }
+      return null;
+    },
+  },
+  {
+    id: "MSG-SUP-OFFCHANNEL-001",
+    name: "Financial/Support Claim Moving to Unofficial Channel",
+    description:
+      "Detects messages claiming MFS or bank support that direct users to personal WhatsApp/Telegram/Imo numbers.",
+    category: "social_engineering",
+    inputType: "message",
+    languages: ["bangla", "banglish", "english", "mixed"],
+    requiredFeatures: ["redactedText"],
+    severity: "moderate",
+    reliability: "high",
+    version: "1.0.0",
+    active: true,
+    reviewed: true,
+    activatedAt: "2026-12-07",
+    falsePositiveConsiderations:
+      "Legitimate support notifications do not ask customers to contact personal messaging accounts.",
+    evaluate(ctx) {
+      if (ctx.inputType !== "message") return null;
+      const text = ctx.preprocessed.redactedText;
+      if (
+        (MFS_BRANDS_RE.test(text) || BANK_TERMS_RE.test(text)) &&
+        UNOFFICIAL_CHANNEL_RE.test(text)
+      ) {
+        return {
+          signalId: "SIG-OFFCHANNEL-SUPPORT",
+          matchedPatternCategory: "unofficial_channel_redirect",
+          nonSensitiveContext:
+            "Financial/MFS claim directs recipient to an unofficial messaging channel.",
+          dedupKey: "SIG-OFFCHANNEL-SUPPORT",
+          explanationBn:
+            "বার্তাটিতে আর্থিক বা এমএফএস সেবার নামে ব্যক্তিগত হোয়াটসঅ্যাপ, টেলিগ্রাম বা ইমোতে যোগাযোগ করতে বলা হয়েছে।",
+          explanationEn:
+            "The message references a financial or MFS service and directs you to an unofficial messaging channel (WhatsApp/Telegram/Imo).",
+          whyItMattersBn:
+            "প্রকৃত ব্যাংক বা এমএফএস প্রতিষ্ঠান ব্যক্তিগত মেসেজিং অ্যাপে গোপন তথ্য বা সমাধান দেয় না।",
+          whyItMattersEn:
+            "Official banks and MFS providers do not conduct account verification via personal messaging apps.",
+          limitationBn:
+            "কোনো এজেন্ট বা পরিচিত ব্যক্তি নিজে থেকে যোগাযোগ করলে অফিসিয়াল অ্যাপ বা হেল্পলাইনে যাচাই করুন।",
+          limitationEn:
+            "Verify directly through official in-app support or published helplines before responding.",
         };
       }
       return null;
