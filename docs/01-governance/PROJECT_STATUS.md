@@ -83,6 +83,7 @@
 | **ST06-PH22-WP01** | Sprint 9: Verified Threat Intelligence Integration & Provenance (Prompt 65) | Audited `src/server/intelligence/`, normalisation, lifecycle & external licensing, verified `4/4` intel + `120/120` suite & build, wrote 21 docs in `docs/56-threat-intelligence-integration/`. |
 | **ST06-PH23-WP01** | Sprint 10: Evidence Fusion, Explanation Engine & Verdict Orchestration (Prompt 66) | Audited `src/server/fusion/`, `src/server/verdict/`, `explanations.ts` & `policy.ts`, verified `120/120` suite & build, wrote 20 docs in `docs/57-evidence-fusion/`. |
 | **ST06-PH24-WP01** | Sprint 11: Production Results Experience, Evidence UI & Feedback (Prompt 67) | Audited `/results/[id]`, `ResultDashboard`, `ResultPageClient` & `ResultFeedbackSection`, verified `120/120` suite & build, wrote 22 docs in `docs/58-production-results/`. |
+| **ST06-PH25-WP01** | Sprint 12: Scam Reporting, Lifecycle, Privacy & Moderation Integration (Prompt 68) | Audited `/report`, `src/server/reporting/`, `/api/v1/reports/*` & `/admin/reports`, verified `120/120` suite & build, wrote 17 docs in `docs/59-reporting-and-moderation/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
