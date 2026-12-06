@@ -85,6 +85,7 @@
 | **ST06-PH24-WP01** | Sprint 11: Production Results Experience, Evidence UI & Feedback (Prompt 67) | Audited `/results/[id]`, `ResultDashboard`, `ResultPageClient` & `ResultFeedbackSection`, verified `120/120` suite & build, wrote 22 docs in `docs/58-production-results/`. |
 | **ST06-PH25-WP01** | Sprint 12: Scam Reporting, Lifecycle, Privacy & Moderation Integration (Prompt 68) | Audited `/report`, `src/server/reporting/`, `/api/v1/reports/*` & `/admin/reports`, verified `120/120` suite & build, wrote 17 docs in `docs/59-reporting-and-moderation/`. |
 | **ST06-PH26-WP01** | Sprint 13: User Feedback, Corrections, Trust Signals & Notifications (Prompt 69) | Audited `/api/v1/feedback`, `/api/v1/dashboard/{notifications,settings}`, `ResultFeedbackSection` & IDOR guards, verified `120/120` suite & build, wrote 16 docs in `docs/60-feedback-and-trust/`. |
+| **ST06-PH27-WP01** | Sprint 14: Awareness Centre, Scam Alerts & Editorial Governance (Prompt 70) | Audited `/learn/*`, `src/server/awareness/`, `/api/v1/awareness`, draft exclusion & RBAC publishing, verified `120/120` suite & build, wrote 16 docs in `docs/61-awareness-and-content/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
