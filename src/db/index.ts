@@ -23,7 +23,12 @@ export function getDb() {
   if (!cachedPool || cachedPool.url !== DATABASE_URL) {
     cachedPool = {
       url: DATABASE_URL,
-      pool: new Pool({ connectionString: DATABASE_URL }),
+      pool: new Pool({
+        connectionString: DATABASE_URL,
+        max: 10,
+        connectionTimeoutMillis: 5000,
+        idleTimeoutMillis: 10000,
+      }),
     };
   }
 

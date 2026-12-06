@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: release-${{ github.event.inputs.target_environment }}
+  cancel-in-progress: false
+
 jobs:
   verify-and-deploy:
     name: Verify & Deploy (${{ github.event.inputs.target_environment }})
@@ -38,6 +42,8 @@ jobs:
 
       - name: Security & quality gates
         run: |
+          pnpm format:check
+          pnpm exec drizzle-kit check
           pnpm typecheck
           pnpm lint
           pnpm test
@@ -48,6 +54,7 @@ jobs:
         run: pnpm build
         env:
           NODE_ENV: production
+          APP_ENV: ${{ github.event.inputs.target_environment }}
           NEXT_PUBLIC_APP_URL: http://localhost:3000
 
       - name: Deployment gate notice

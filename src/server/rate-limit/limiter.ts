@@ -4,7 +4,7 @@ import { parseServerEnv } from "@/config/env";
 import { logEvent } from "@/server/logging/logger";
 
 export type RateLimitPolicyKey =
-  "analyze_message" | "analyze_url" | "reports" | "feedback" | "admin";
+  "analyze_message" | "analyze_url" | "reports" | "feedback" | "admin" | "auth";
 
 export interface RateLimitPolicy {
   limit: number;
@@ -18,6 +18,7 @@ export const RATE_LIMIT_POLICIES: Record<RateLimitPolicyKey, RateLimitPolicy> =
     reports: { limit: 5, windowSeconds: 300 },
     feedback: { limit: 15, windowSeconds: 60 },
     admin: { limit: 60, windowSeconds: 60 },
+    auth: { limit: 10, windowSeconds: 300 },
   };
 
 export interface RateLimitDecision {
@@ -115,6 +116,7 @@ export async function checkRateLimit(
           Authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN}`,
         },
         cache: "no-store",
+        signal: AbortSignal.timeout(2000),
       },
     );
 
@@ -142,6 +144,7 @@ export async function checkRateLimit(
             Authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN}`,
           },
           cache: "no-store",
+          signal: AbortSignal.timeout(2000),
         },
       ).catch(() => {});
     }

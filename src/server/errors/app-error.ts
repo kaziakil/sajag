@@ -1,4 +1,5 @@
 import { apiError } from "@/lib/validation/api";
+import { captureSafeException } from "@/server/logging/sentry";
 
 export type ErrorCategory =
   | "VALIDATION_ERROR"
@@ -37,6 +38,7 @@ export function toSafeErrorResponse(err: unknown) {
   if (err instanceof AppError) {
     return apiError(err.code, err.message, err.status);
   }
+  void captureSafeException(err);
   return apiError(
     "INTERNAL_ERROR",
     "An unexpected error occurred. Please try again later.",

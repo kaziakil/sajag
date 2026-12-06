@@ -119,12 +119,14 @@ export async function sendSafeNotificationEmail(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "SAJAG Notifications <noreply@sajag.org.bd>",
+        from:
+          env.RESEND_FROM_EMAIL ?? "SAJAG Notifications <noreply@sajag.org.bd>",
         to: [params.toEmail],
         subject,
         text,
       }),
       cache: "no-store",
+      signal: AbortSignal.timeout(4000),
     });
 
     if (!res.ok) {
