@@ -1,6 +1,16 @@
-import type { AggregatedDetectionOutput, SeverityLevel } from "@/server/detection/types";
-import { assertRole, type ServerSessionContext } from "@/server/security/auth-boundary";
-import { ASSESSMENT_POLICY_VERSION, type PublicVerdict, type QualitativeConfidence } from "./types";
+import type {
+  AggregatedDetectionOutput,
+  SeverityLevel,
+} from "@/server/detection/types";
+import {
+  assertRole,
+  type ServerSessionContext,
+} from "@/server/security/auth-boundary";
+import {
+  ASSESSMENT_POLICY_VERSION,
+  type PublicVerdict,
+  type QualitativeConfidence,
+} from "./types";
 
 export interface ClassificationThresholds {
   version: string;
@@ -77,7 +87,8 @@ export function classifyVerdict(params: {
   if (
     analysisStatus !== "completed" ||
     !hasSufficientContext ||
-    (detection.failedRuleIds.length > 0 && detection.triggeredRules.length === 0)
+    (detection.failedRuleIds.length > 0 &&
+      detection.triggeredRules.length === 0)
   ) {
     return {
       verdict: "cant_tell",
@@ -117,7 +128,8 @@ export function classifyVerdict(params: {
 
     if (
       highSevHighRelCount >= activePolicy.messageLikelyScamMinHighRelHighSev ||
-      independentModPlusCount >= activePolicy.messageLikelyScamMinIndependentModeratePlus
+      independentModPlusCount >=
+        activePolicy.messageLikelyScamMinIndependentModeratePlus
     ) {
       return {
         verdict: "likely_scam",

@@ -101,7 +101,9 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col justify-between gap-2 border-t border-border-muted pt-5 text-xs sm:flex-row sm:items-center">
-          <p className="font-medium text-text-secondary">{t.footer.emergency}</p>
+          <p className="font-medium text-text-secondary">
+            {t.footer.emergency}
+          </p>
           <p>{t.footer.copyright}</p>
         </div>
       </div>

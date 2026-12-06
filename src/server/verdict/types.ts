@@ -9,10 +9,7 @@ import type {
 export const ASSESSMENT_POLICY_VERSION = "policy-1.0.0";
 
 export type PublicVerdict =
-  | "likely_scam"
-  | "suspicious"
-  | "no_red_flags_found"
-  | "cant_tell";
+  "likely_scam" | "suspicious" | "no_red_flags_found" | "cant_tell";
 
 export type QualitativeConfidence =
   | "strong_warning_signs"

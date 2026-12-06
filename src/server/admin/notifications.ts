@@ -14,7 +14,8 @@ const notifications: AdminNotification[] = [
   {
     id: "notif-seed-1",
     targetRoles: ["moderator", "admin", "system_operator"],
-    title: "Moderation workspace ready; awaiting live database provisioning (DEC-012).",
+    title:
+      "Moderation workspace ready; awaiting live database provisioning (DEC-012).",
     category: "report",
     read: false,
     createdAt: "2026-12-06T00:00:00.000Z",
@@ -38,7 +39,9 @@ export function pushAdminNotification(params: {
   return item;
 }
 
-export function listAdminNotificationsForRole(role: SajagRole): AdminNotification[] {
+export function listAdminNotificationsForRole(
+  role: SajagRole,
+): AdminNotification[] {
   return notifications.filter((n) => n.targetRoles.includes(role));
 }
 

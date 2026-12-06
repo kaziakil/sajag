@@ -24,7 +24,9 @@ export const SENSITIVE_URL_PARAM_KEYS = new Set([
 export function detectSensitiveUrlParams(rawUrl: string): string[] {
   const trimmed = rawUrl.trim();
   if (!trimmed) return [];
-  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  const candidate = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
 
   try {
     const parsed = new URL(candidate);

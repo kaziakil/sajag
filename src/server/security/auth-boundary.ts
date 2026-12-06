@@ -3,11 +3,7 @@ import "server-only";
 import { AppError } from "@/server/errors/app-error";
 
 export type SajagRole =
-  | "public"
-  | "authenticated_user"
-  | "moderator"
-  | "admin"
-  | "system_operator";
+  "public" | "authenticated_user" | "moderator" | "admin" | "system_operator";
 
 export interface ServerSessionContext {
   userId: string;

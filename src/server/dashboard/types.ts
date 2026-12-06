@@ -49,7 +49,8 @@ export interface SavedResourceItem {
 export interface UserNotificationItem {
   id: string;
   ownerUserId: string;
-  category: "report_update" | "security_event" | "scam_alert" | "service_notice";
+  category:
+    "report_update" | "security_event" | "scam_alert" | "service_notice";
   titleBn: string;
   titleEn: string;
   href: string;

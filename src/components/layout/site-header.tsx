@@ -76,7 +76,10 @@ export function SiteHeader() {
             <span className="text-base sm:text-lg">{t.brandName}</span>
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-1 lg:flex"
+          >
             {navItems.map((item) => {
               const active = item.match(pathname);
               return (
@@ -100,7 +103,9 @@ export function SiteHeader() {
           <div className="flex items-center gap-2">
             <div
               role="group"
-              aria-label={locale === "bn" ? "ভাষা নির্বাচন" : "Language selector"}
+              aria-label={
+                locale === "bn" ? "ভাষা নির্বাচন" : "Language selector"
+              }
               className="inline-flex h-11 items-center rounded-lg border border-border bg-surface-muted p-1"
             >
               <button
@@ -168,7 +173,9 @@ export function SiteHeader() {
                   setDrawerOpen(false);
                   menuButtonRef.current?.focus();
                 }}
-                aria-label={locale === "bn" ? "মেনু বন্ধ করুন" : "Close navigation menu"}
+                aria-label={
+                  locale === "bn" ? "মেনু বন্ধ করুন" : "Close navigation menu"
+                }
                 className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-muted"
               >
                 <X className="h-5 w-5" aria-hidden="true" />

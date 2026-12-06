@@ -64,7 +64,8 @@ export const UI_COPY = {
     },
     verdictsExplain: {
       heading: "SAJAG-এর চারটি ফলাফল বুঝুন",
-      disclaimerTitle: "গুরুত্বপূর্ণ: 'কোনো ঝুঁকির চিহ্ন পাওয়া যায়নি' মানে 'নিরাপদ' নয়।",
+      disclaimerTitle:
+        "গুরুত্বপূর্ণ: 'কোনো ঝুঁকির চিহ্ন পাওয়া যায়নি' মানে 'নিরাপদ' নয়।",
       disclaimerBody:
         "প্রতারকরা প্রতিনিয়ত নতুন কৌশল তৈরি করে। তাই কোনো মেসেজে পরিচিত ঝুঁকি না মিললেও শতভাগ নিরাপদ ধরে নেবেন না।",
       items: [
@@ -188,8 +189,7 @@ export const UI_COPY = {
       errSchemeUrl: "শুধুমাত্র http:// বা https:// ওয়েব লিংক যাচাই করা যায়।",
       errPrivateUrl: "স্থানীয় বা প্রাইভেট নেটওয়ার্ক ঠিকানা যাচাইযোগ্য নয়।",
       errInvalidUrl: "সঠিক ওয়েব লিংক ফরম্যাট দিন।",
-      errNetwork:
-        "নেটওয়ার্ক ত্রুটি হয়েছে। আপনার লেখা নিরাপদ আছে—আবার চেষ্টা করুন।",
+      errNetwork: "নেটওয়ার্ক ত্রুটি হয়েছে। আপনার লেখা নিরাপদ আছে—আবার চেষ্টা করুন।",
       errTimeout: "যাচাই করতে বেশি সময় লাগছে। তাড়াহুড়ো না করে আবার চেষ্টা করুন।",
       switchMsgHint: "এটি একটি মেসেজ মনে হচ্ছে—মেসেজ হিসেবে চেক করতে চান?",
       switchToMsgBtn: "মেসেজ মোডে যান",
@@ -297,7 +297,7 @@ export const UI_COPY = {
     },
     verdictsExplain: {
       heading: "Understanding SAJAG Verdicts",
-      disclaimerTitle: "\"No red flags found\" does not mean \"safe.\"",
+      disclaimerTitle: '"No red flags found" does not mean "safe."',
       disclaimerBody:
         "Scammers create new scripts daily. Absence of known warning signs is never a guarantee of legitimacy.",
       items: [
@@ -422,7 +422,8 @@ export const UI_COPY = {
       errSchemeUrl: "Only http:// or https:// web links can be checked.",
       errPrivateUrl: "Local or private network addresses cannot be checked.",
       errInvalidUrl: "Please enter a valid web link format.",
-      errNetwork: "Network error occurred. Your text is preserved—please try again.",
+      errNetwork:
+        "Network error occurred. Your text is preserved—please try again.",
       errTimeout: "Check timed out. Pause before acting and try again.",
       switchMsgHint: "This looks like a text message—switch to Message mode?",
       switchToMsgBtn: "Switch to Message Mode",

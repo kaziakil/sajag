@@ -14,10 +14,22 @@ import {
  * NEVER run automatically against production.
  */
 export const SYNTHETIC_ROLES: InferInsertModel<typeof roles>[] = [
-  { roleKey: "super_admin", description: "Full system administration (MFA required)" },
-  { roleKey: "moderator", description: "Reviews reports and threat indicators" },
-  { roleKey: "intel_reviewer", description: "Secondary verification & appeals" },
-  { roleKey: "read_only_auditor", description: "Immutable audit log inspection" },
+  {
+    roleKey: "super_admin",
+    description: "Full system administration (MFA required)",
+  },
+  {
+    roleKey: "moderator",
+    description: "Reviews reports and threat indicators",
+  },
+  {
+    roleKey: "intel_reviewer",
+    description: "Secondary verification & appeals",
+  },
+  {
+    roleKey: "read_only_auditor",
+    description: "Immutable audit log inspection",
+  },
 ];
 
 export const SYNTHETIC_RULESETS: InferInsertModel<typeof rulesetVersions>[] = [
@@ -28,28 +40,30 @@ export const SYNTHETIC_RULESETS: InferInsertModel<typeof rulesetVersions>[] = [
   },
 ];
 
-export const SYNTHETIC_INTEL_SOURCES: InferInsertModel<typeof intelSources>[] = [
-  {
-    name: "SAJAG Synthetic Test Source",
-    sourceType: "internal_moderation",
-    licenseType: "internal",
-    commercialAllowed: true,
-    reliabilityTier: "high",
-  },
-];
+export const SYNTHETIC_INTEL_SOURCES: InferInsertModel<typeof intelSources>[] =
+  [
+    {
+      name: "SAJAG Synthetic Test Source",
+      sourceType: "internal_moderation",
+      licenseType: "internal",
+      commercialAllowed: true,
+      reliabilityTier: "high",
+    },
+  ];
 
-export const SYNTHETIC_INDICATORS: InferInsertModel<typeof threatIndicators>[] = [
-  {
-    indicatorType: "domain",
-    normalisedValue: "bkash-verify-sample.invalid",
-    status: "verified",
-  },
-  {
-    indicatorType: "domain",
-    normalisedValue: "parcel-fee-sample.invalid",
-    status: "under_review",
-  },
-];
+export const SYNTHETIC_INDICATORS: InferInsertModel<typeof threatIndicators>[] =
+  [
+    {
+      indicatorType: "domain",
+      normalisedValue: "bkash-verify-sample.invalid",
+      status: "verified",
+    },
+    {
+      indicatorType: "domain",
+      normalisedValue: "parcel-fee-sample.invalid",
+      status: "under_review",
+    },
+  ];
 
 export const SYNTHETIC_CONSENTS: InferInsertModel<typeof consentRecords>[] = [
   {

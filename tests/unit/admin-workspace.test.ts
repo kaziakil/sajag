@@ -101,7 +101,9 @@ describe("Admin Workspace, RBAC & Audit Operations (Prompt 36)", () => {
     const audits = listAdminAuditLogs();
     expect(audits.total).toBeGreaterThanOrEqual(2);
     expect(Object.isFrozen(audits.items[0])).toBe(true);
-    expect(listAdminNotificationsForRole("moderator").length).toBeGreaterThanOrEqual(1);
+    expect(
+      listAdminNotificationsForRole("moderator").length,
+    ).toBeGreaterThanOrEqual(1);
   });
 
   it("distinguishes unconfigured storage from zero in overview metrics and system health", () => {
@@ -124,8 +126,11 @@ describe("Admin Workspace, RBAC & Audit Operations (Prompt 36)", () => {
     expect((await overviewGet()).status).toBe(401);
     expect((await systemHealthGet()).status).toBe(401);
     expect(
-      (await auditLogsGet(new NextRequest("http://localhost:3000/api/v1/admin/audit-logs")))
-        .status,
+      (
+        await auditLogsGet(
+          new NextRequest("http://localhost:3000/api/v1/admin/audit-logs"),
+        )
+      ).status,
     ).toBe(401);
   });
 });

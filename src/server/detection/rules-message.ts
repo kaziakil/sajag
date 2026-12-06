@@ -266,8 +266,7 @@ export const MESSAGE_RULES: DetectionRule[] = [
   {
     id: "MSG-PRIZE-001",
     name: "Unexpected Prize or Lottery Claim",
-    description:
-      "Detects lottery, jackpot, or bonus winner claims.",
+    description: "Detects lottery, jackpot, or bonus winner claims.",
     category: "prize_reward",
     inputType: "message",
     languages: ["bangla", "banglish", "english", "mixed"],

@@ -75,7 +75,9 @@ function StaffLoginForm() {
           <Shield className="h-6 w-6" aria-hidden="true" />
           <div>
             <h1 className="text-xl font-bold sm:text-2xl">
-              {locale === "bn" ? "SAJAG স্টাফ পোর্টাল লগইন" : "SAJAG Staff Portal Sign-In"}
+              {locale === "bn"
+                ? "SAJAG স্টাফ পোর্টাল লগইন"
+                : "SAJAG Staff Portal Sign-In"}
             </h1>
             <p className="text-xs text-muted-foreground">
               {locale === "bn"
@@ -126,7 +128,10 @@ function StaffLoginForm() {
 
           {error && (
             <Alert variant="danger" role="alert">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <AlertCircle
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
               <span>{error}</span>
             </Alert>
           )}
@@ -144,7 +149,9 @@ function StaffLoginForm() {
 
         <div className="border-t border-border-muted pt-3 text-center text-xs">
           <Link href="/" className="font-semibold text-primary hover:underline">
-            {locale === "bn" ? "পাবলিক হোমপেজে ফিরে যান" : "Return to Public Homepage"}
+            {locale === "bn"
+              ? "পাবলিক হোমপেজে ফিরে যান"
+              : "Return to Public Homepage"}
           </Link>
         </div>
       </CardContent>

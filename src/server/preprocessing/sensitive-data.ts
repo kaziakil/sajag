@@ -66,24 +66,24 @@ export function detectAndRedactSensitiveInfo(
   );
 
   // 4. NID (10, 13, 17 digits)
-  redacted = redacted.replace(/\b([0-9০-৯]{17}|[0-9০-৯]{13}|[0-9০-৯]{10})\b/g, (match) => {
-    const ascii = toAsciiDigitsForMatching(match);
-    // Do not treat 11-digit BD mobile numbers starting with 01 as NID
-    if (ascii.length === 11 && ascii.startsWith("01")) return match;
-    redactedCount += 1;
-    categories.add("nid");
-    return "[REDACTED_NID]";
-  });
-
-  // 5. Bangladeshi mobile numbers (01[3-9]XXXXXXXX or +8801[3-9]XXXXXXXX)
   redacted = redacted.replace(
-    /(?:\+?88\s?)?01[3-9][0-9]{8}\b/g,
-    () => {
+    /\b([0-9০-৯]{17}|[0-9০-৯]{13}|[0-9০-৯]{10})\b/g,
+    (match) => {
+      const ascii = toAsciiDigitsForMatching(match);
+      // Do not treat 11-digit BD mobile numbers starting with 01 as NID
+      if (ascii.length === 11 && ascii.startsWith("01")) return match;
       redactedCount += 1;
-      categories.add("phone");
-      return "[REDACTED_PHONE]";
+      categories.add("nid");
+      return "[REDACTED_NID]";
     },
   );
+
+  // 5. Bangladeshi mobile numbers (01[3-9]XXXXXXXX or +8801[3-9]XXXXXXXX)
+  redacted = redacted.replace(/(?:\+?88\s?)?01[3-9][0-9]{8}\b/g, () => {
+    redactedCount += 1;
+    categories.add("phone");
+    return "[REDACTED_PHONE]";
+  });
 
   // 6. Email addresses
   redacted = redacted.replace(

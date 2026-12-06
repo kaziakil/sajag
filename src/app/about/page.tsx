@@ -41,7 +41,9 @@ export default function AboutPage() {
     <div className="mx-auto max-w-3xl space-y-8 px-4 py-8 sm:px-6">
       <header className="space-y-2">
         <h1 className="text-2xl font-bold text-primary sm:text-3xl">
-          {locale === "bn" ? "SAJAG (সজাগ) সম্পর্কে ও সহায়তা" : "About SAJAG & Help"}
+          {locale === "bn"
+            ? "SAJAG (সজাগ) সম্পর্কে ও সহায়তা"
+            : "About SAJAG & Help"}
         </h1>
         <p className="text-base text-text-secondary">
           {locale === "bn"
@@ -53,32 +55,57 @@ export default function AboutPage() {
       <Card>
         <CardContent className="space-y-4 pt-6">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
-            <ShieldCheck className="h-5 w-5 text-secondary" aria-hidden="true" />
-            <span>{locale === "bn" ? "চারটি ফলাফলের অর্থ" : "What the Four Verdicts Mean"}</span>
+            <ShieldCheck
+              className="h-5 w-5 text-secondary"
+              aria-hidden="true"
+            />
+            <span>
+              {locale === "bn"
+                ? "চারটি ফলাফলের অর্থ"
+                : "What the Four Verdicts Mean"}
+            </span>
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-border-muted p-3 text-sm">
-              <Badge variant="scam">{locale === "bn" ? "প্রতারণার উচ্চ ঝুঁকি" : "Likely scam"}</Badge>
+              <Badge variant="scam">
+                {locale === "bn" ? "প্রতারণার উচ্চ ঝুঁকি" : "Likely scam"}
+              </Badge>
               <p className="mt-2 text-text-secondary">
-                {locale === "bn" ? "একাধিক শক্তিশালী প্রতারণার লক্ষণ পাওয়া গেছে।" : "Strong fraud indicators observed."}
+                {locale === "bn"
+                  ? "একাধিক শক্তিশালী প্রতারণার লক্ষণ পাওয়া গেছে।"
+                  : "Strong fraud indicators observed."}
               </p>
             </div>
             <div className="rounded-lg border border-border-muted p-3 text-sm">
-              <Badge variant="suspicious">{locale === "bn" ? "সন্দেহজনক" : "Suspicious"}</Badge>
+              <Badge variant="suspicious">
+                {locale === "bn" ? "সন্দেহজনক" : "Suspicious"}
+              </Badge>
               <p className="mt-2 text-text-secondary">
-                {locale === "bn" ? "সতর্কতামূলক লক্ষণ আছে; আলাদাভাবে যাচাই করুন।" : "Warning signs found; verify independently."}
+                {locale === "bn"
+                  ? "সতর্কতামূলক লক্ষণ আছে; আলাদাভাবে যাচাই করুন।"
+                  : "Warning signs found; verify independently."}
               </p>
             </div>
             <div className="rounded-lg border border-border-muted p-3 text-sm">
-              <Badge variant="clear">{locale === "bn" ? "কোনো ঝুঁকির চিহ্ন পাওয়া যায়নি" : "No red flags found"}</Badge>
+              <Badge variant="clear">
+                {locale === "bn"
+                  ? "কোনো ঝুঁকির চিহ্ন পাওয়া যায়নি"
+                  : "No red flags found"}
+              </Badge>
               <p className="mt-2 text-text-secondary">
-                {locale === "bn" ? "পরিচিত ঝুঁকি মেলেনি, তবে নিরাপদ হওয়ার নিশ্চয়তা নয়।" : "No known markers found—not a guarantee of safety."}
+                {locale === "bn"
+                  ? "পরিচিত ঝুঁকি মেলেনি, তবে নিরাপদ হওয়ার নিশ্চয়তা নয়।"
+                  : "No known markers found—not a guarantee of safety."}
               </p>
             </div>
             <div className="rounded-lg border border-border-muted p-3 text-sm">
-              <Badge variant="unknown">{locale === "bn" ? "নিশ্চিত হওয়া যায়নি" : "Can't tell"}</Badge>
+              <Badge variant="unknown">
+                {locale === "bn" ? "নিশ্চিত হওয়া যায়নি" : "Can't tell"}
+              </Badge>
               <p className="mt-2 text-text-secondary">
-                {locale === "bn" ? "পর্যাপ্ত তথ্য না থাকায় সিদ্ধান্ত নেওয়া যায়নি।" : "Insufficient context to assess reliably."}
+                {locale === "bn"
+                  ? "পর্যাপ্ত তথ্য না থাকায় সিদ্ধান্ত নেওয়া যায়নি।"
+                  : "Insufficient context to assess reliably."}
               </p>
             </div>
           </div>
@@ -88,7 +115,11 @@ export default function AboutPage() {
       <section id="faq" className="space-y-3">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-foreground">
           <HelpCircle className="h-5 w-5 text-primary" aria-hidden="true" />
-          <span>{locale === "bn" ? "সাধারণ জিজ্ঞাসা (FAQ)" : "Frequently Asked Questions"}</span>
+          <span>
+            {locale === "bn"
+              ? "সাধারণ জিজ্ঞাসা (FAQ)"
+              : "Frequently Asked Questions"}
+          </span>
         </h2>
         <div className="space-y-2.5">
           {faqs.map((item, idx) => (
@@ -98,7 +129,10 @@ export default function AboutPage() {
             >
               <summary className="flex cursor-pointer items-center justify-between font-semibold text-foreground">
                 <span>{locale === "bn" ? item.qBn : item.qEn}</span>
-                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-muted-foreground"
+                  aria-hidden="true"
+                />
               </summary>
               <p className="mt-2.5 border-t border-border-muted pt-2.5 text-text-secondary">
                 {locale === "bn" ? item.aBn : item.aEn}
@@ -112,7 +146,9 @@ export default function AboutPage() {
         <PhoneCall className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <div className="space-y-1">
           <p className="font-semibold">
-            {locale === "bn" ? "অনুমোদিত জরুরি সহায়তা মাধ্যম" : "Approved Official Help Channels"}
+            {locale === "bn"
+              ? "অনুমোদিত জরুরি সহায়তা মাধ্যম"
+              : "Approved Official Help Channels"}
           </p>
           <p>
             {locale === "bn"

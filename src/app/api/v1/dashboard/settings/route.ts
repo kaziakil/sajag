@@ -52,7 +52,10 @@ export async function PATCH(req: NextRequest) {
   });
   const consent =
     parsed.data.researchContribution !== undefined
-      ? updateUserConsentSettings(session.userId, parsed.data.researchContribution)
+      ? updateUserConsentSettings(
+          session.userId,
+          parsed.data.researchContribution,
+        )
       : getUserConsentSettings(session.userId);
 
   return apiSuccess({ profile, consent });

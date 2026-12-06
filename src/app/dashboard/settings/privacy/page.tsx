@@ -10,12 +10,17 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPrivacyPage() {
-  const session = await requireDashboardPageSession("/dashboard/settings/privacy");
+  const session = await requireDashboardPageSession(
+    "/dashboard/settings/privacy",
+  );
   const profile = getOrInitProfile(session);
   const consent = getUserConsentSettings(session.userId);
 
   return (
-    <DashboardShell title="Privacy & Consent Controls" displayName={profile.displayName}>
+    <DashboardShell
+      title="Privacy & Consent Controls"
+      displayName={profile.displayName}
+    >
       <Card>
         <CardContent className="space-y-2 p-4 text-sm">
           <p>
@@ -23,7 +28,8 @@ export default async function DashboardPrivacyPage() {
             {consent.researchContribution ? "Granted" : "Not granted"}
           </p>
           <p className="text-xs text-muted-foreground">
-            Core message and URL checking never require optional research consent and never retain raw OTPs, PINs, or NIDs.
+            Core message and URL checking never require optional research
+            consent and never retain raw OTPs, PINs, or NIDs.
           </p>
           <Link href="/privacy" className="text-xs font-semibold underline">
             Read Full Privacy Policy

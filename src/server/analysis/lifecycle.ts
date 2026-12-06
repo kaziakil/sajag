@@ -18,7 +18,13 @@ export const ALLOWED_TRANSITIONS: Record<
 > = {
   received: ["validating", "failed", "cancelled"],
   validating: ["preprocessing", "failed", "cancelled"],
-  preprocessing: ["awaiting_engine", "queued", "processing", "failed", "cancelled"],
+  preprocessing: [
+    "awaiting_engine",
+    "queued",
+    "processing",
+    "failed",
+    "cancelled",
+  ],
   awaiting_engine: ["queued", "processing", "expired", "cancelled"],
   queued: ["processing", "failed", "cancelled", "expired"],
   processing: ["completed", "failed", "cancelled"],

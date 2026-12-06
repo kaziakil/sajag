@@ -33,14 +33,11 @@ export function redactSensitiveTokens(text: string): RedactionResult {
   let count = 0;
   const categories = new Set<"pin_otp" | "nid" | "card_or_account">();
 
-  redacted = redacted.replace(
-    /\b(\d{17}|\d{13}|\d{10})\b/g,
-    () => {
-      count += 1;
-      categories.add("nid");
-      return "[NID_REDACTED]";
-    },
-  );
+  redacted = redacted.replace(/\b(\d{17}|\d{13}|\d{10})\b/g, () => {
+    count += 1;
+    categories.add("nid");
+    return "[NID_REDACTED]";
+  });
 
   redacted = redacted.replace(
     /((?:pin|otp|পিন|ওটিপি|password|পাসওয়ার্ড)\s*[:=\-]?\s*)(\d{4,8})/gi,

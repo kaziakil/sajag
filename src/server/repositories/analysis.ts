@@ -68,8 +68,7 @@ export async function saveAnalysisAssessment(params: {
       assessment.reasons.map((r) => ({
         analysisId: assessment.assessmentId,
         reasonCode: r.signalId,
-        engine:
-          assessment.inputType === "message" ? "rules_v1" : "url_static",
+        engine: assessment.inputType === "message" ? "rules_v1" : "url_static",
         severity:
           r.severity === "high" || r.severity === "critical"
             ? "high"

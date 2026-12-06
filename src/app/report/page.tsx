@@ -33,7 +33,8 @@ function ReportFormContent() {
   const searchParams = useSearchParams();
   const analysisRefId = searchParams.get("ref") ?? undefined;
 
-  const [category, setCategory] = useState<ReportCategoryId>("mfs_impersonation");
+  const [category, setCategory] =
+    useState<ReportCategoryId>("mfs_impersonation");
   const [channel, setChannel] = useState<ReportChannelId>("sms");
   const [claimedOrganisation, setClaimedOrganisation] =
     useState<ClaimedOrganisationId>("none");
@@ -183,7 +184,9 @@ function ReportFormContent() {
             {analysisRefId && (
               <Alert variant="info" role="note">
                 <p className="text-xs font-mono">
-                  {isBn ? "সংযুক্ত বিশ্লেষণ রেফারেন্স: " : "Linked Analysis Reference: "}
+                  {isBn
+                    ? "সংযুক্ত বিশ্লেষণ রেফারেন্স: "
+                    : "Linked Analysis Reference: "}
                   {analysisRefId}
                 </p>
               </Alert>
@@ -199,7 +202,9 @@ function ReportFormContent() {
               <select
                 id="report-category"
                 value={category}
-                onChange={(e) => setCategory(e.target.value as ReportCategoryId)}
+                onChange={(e) =>
+                  setCategory(e.target.value as ReportCategoryId)
+                }
                 className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
               >
                 {REPORT_CATEGORIES.map((cat) => (
@@ -247,7 +252,9 @@ function ReportFormContent() {
                 id="report-org"
                 value={claimedOrganisation}
                 onChange={(e) =>
-                  setClaimedOrganisation(e.target.value as ClaimedOrganisationId)
+                  setClaimedOrganisation(
+                    e.target.value as ClaimedOrganisationId,
+                  )
                 }
                 className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
               >
@@ -282,7 +289,10 @@ function ReportFormContent() {
               />
               {hasPiiWarning && (
                 <Alert variant="warning" role="alert">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span className="text-xs">
                     {isBn
                       ? "সতর্কতা: আপনার বিবরণে পিন, ওটিপি বা এনআইডি থাকতে পারে—জমা দিলে স্বয়ংক্রিয়ভাবে তা মুছে ফেলা হবে।"
@@ -315,7 +325,9 @@ function ReportFormContent() {
                   htmlFor="report-date"
                   className="block text-xs font-semibold text-foreground"
                 >
-                  {isBn ? "ঘটনার আনুমানিক তারিখ (ঐচ্ছিক)" : "Incident Date (Optional)"}
+                  {isBn
+                    ? "ঘটনার আনুমানিক তারিখ (ঐচ্ছিক)"
+                    : "Incident Date (Optional)"}
                 </label>
                 <input
                   id="report-date"
@@ -358,7 +370,10 @@ function ReportFormContent() {
 
               {alreadyAffected && (
                 <Alert variant="warning" role="note">
-                  <PhoneCall className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <PhoneCall
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>
                     {isBn
                       ? "অবিলম্বে আপনার ব্যাংক বা এমএফএস হেল্পলাইনে (যেমন ১৬২৪৭ / ১৬১৬৭) যোগাযোগ করে পিন পরিবর্তন করুন।"
@@ -405,12 +420,20 @@ function ReportFormContent() {
 
             {error && (
               <Alert variant="danger" role="alert">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span className="text-sm">{error}</span>
               </Alert>
             )}
 
-            <Button type="submit" size="lg" disabled={submitting} className="w-full">
+            <Button
+              type="submit"
+              size="lg"
+              disabled={submitting}
+              className="w-full"
+            >
               {submitting
                 ? isBn
                   ? "জমা দেওয়া হচ্ছে..."
@@ -428,7 +451,9 @@ function ReportFormContent() {
 
 export default function ReportPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-sm">Loading...</div>}>
+    <Suspense
+      fallback={<div className="p-8 text-center text-sm">Loading...</div>}
+    >
       <ReportFormContent />
     </Suspense>
   );

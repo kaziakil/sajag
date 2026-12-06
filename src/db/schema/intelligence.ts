@@ -27,7 +27,9 @@ export const intelSources = pgTable("intel_sources", {
   licenseType: text("license_type").notNull(),
   commercialAllowed: boolean("commercial_allowed").default(false).notNull(),
   reliabilityTier: text("reliability_tier").notNull(), // 'high' | 'medium' | 'low'
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
 });
 
 export const threatIndicators = pgTable(
@@ -42,7 +44,9 @@ export const threatIndicators = pgTable(
     }),
     lastReviewedAt: timestamp("last_reviewed_at", { withTimezone: true }),
     expiresAt: timestamp("expires_at", { withTimezone: true }),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [
     uniqueIndex("uq_indicator_type_val").on(t.indicatorType, t.normalisedValue),

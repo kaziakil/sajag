@@ -1,7 +1,11 @@
 import type { PublicVerdict } from "@/server/verdict/types";
 
 export type SajagAnalyticsEvent =
-  | { type: "result_viewed"; inputType: "message" | "url"; verdict: PublicVerdict }
+  | {
+      type: "result_viewed";
+      inputType: "message" | "url";
+      verdict: PublicVerdict;
+    }
   | { type: "evidence_expanded"; inputType: "message" | "url" }
   | { type: "feedback_submitted"; helpful: boolean; decisionOutcome: string }
   | { type: "report_initiated"; inputType: "message" | "url" }

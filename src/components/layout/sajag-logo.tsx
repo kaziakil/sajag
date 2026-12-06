@@ -1,4 +1,8 @@
-export function SajagLogoMark({ className = "h-7 w-7" }: { className?: string }) {
+export function SajagLogoMark({
+  className = "h-7 w-7",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       viewBox="0 0 32 32"

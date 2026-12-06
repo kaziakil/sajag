@@ -13,7 +13,11 @@ export default async function AdminCorrectionsPage() {
   const corrections = getCorrectionRequests();
 
   return (
-    <AdminShell title="Corrections & Appeals" role={session.role} roleLabel={session.role}>
+    <AdminShell
+      title="Corrections & Appeals"
+      role={session.role}
+      roleLabel={session.role}
+    >
       <Card>
         <CardContent className="p-4 text-sm text-muted-foreground">
           {corrections.length === 0

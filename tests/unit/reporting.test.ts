@@ -49,7 +49,8 @@ describe("Scam Reporting System (Prompt 34)", () => {
       category: "mfs_impersonation",
       channel: "sms",
       description: "Caller asked for my PIN: 4589 and NID 1234567890 urgently.",
-      suspiciousUrl: "https://bkash-verify.example.com/login?token=secret123#frag",
+      suspiciousUrl:
+        "https://bkash-verify.example.com/login?token=secret123#frag",
       claimedOrganisation: "bkash",
       consentModeration: true,
       consentResearch: false,
@@ -59,7 +60,9 @@ describe("Scam Reporting System (Prompt 34)", () => {
     expect(sanitised.redactedCount).toBeGreaterThanOrEqual(2);
     expect(sanitised.redactedContent).not.toContain("4589");
     expect(sanitised.redactedContent).not.toContain("1234567890");
-    expect(sanitised.extractedUrl).toBe("https://bkash-verify.example.com/login");
+    expect(sanitised.extractedUrl).toBe(
+      "https://bkash-verify.example.com/login",
+    );
     expect(sanitised.dedupFingerprint).toHaveLength(64);
     expect(fetchSpy).not.toHaveBeenCalled();
 
@@ -79,16 +82,19 @@ describe("Scam Reporting System (Prompt 34)", () => {
     });
     expect((await submitReportPost(nonJson)).status).toBe(415);
 
-    const missingConsent = new NextRequest("http://localhost:3000/api/v1/reports", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        category: "mfs_impersonation",
-        channel: "sms",
-        description: "Received suspicious bKash closure SMS.",
-        consentModeration: false,
-      }),
-    });
+    const missingConsent = new NextRequest(
+      "http://localhost:3000/api/v1/reports",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          category: "mfs_impersonation",
+          channel: "sms",
+          description: "Received suspicious bKash closure SMS.",
+          consentModeration: false,
+        }),
+      },
+    );
     expect((await submitReportPost(missingConsent)).status).toBe(400);
 
     const validReq = new NextRequest("http://localhost:3000/api/v1/reports", {
@@ -106,14 +112,18 @@ describe("Scam Reporting System (Prompt 34)", () => {
   });
 
   it("validates GET /api/v1/reports/[id]/status UUID and DB availability", async () => {
-    const badReq = new NextRequest("http://localhost:3000/api/v1/reports/bad/status");
+    const badReq = new NextRequest(
+      "http://localhost:3000/api/v1/reports/bad/status",
+    );
     const badRes = await getReportStatus(badReq, {
       params: Promise.resolve({ id: "bad" }),
     });
     expect(badRes.status).toBe(400);
 
     const validId = "550e8400-e29b-41d4-a716-446655440000";
-    const okReq = new NextRequest(`http://localhost:3000/api/v1/reports/${validId}/status`);
+    const okReq = new NextRequest(
+      `http://localhost:3000/api/v1/reports/${validId}/status`,
+    );
     const okRes = await getReportStatus(okReq, {
       params: Promise.resolve({ id: validId }),
     });

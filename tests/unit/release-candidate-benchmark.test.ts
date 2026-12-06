@@ -19,7 +19,8 @@ const INDEPENDENT_HOLDOUT_SET: HoldoutSample[] = [
     language: "bangla",
     inputType: "message",
     expectedPositive: true,
-    input: "জরুরি: আপনার রকেট অ্যাকাউন্ট স্থগিত করা হয়েছে। এখনই পিন এবং OTP দিয়ে সচল করুন।",
+    input:
+      "জরুরি: আপনার রকেট অ্যাকাউন্ট স্থগিত করা হয়েছে। এখনই পিন এবং OTP দিয়ে সচল করুন।",
   },
   {
     id: "HO-02",
@@ -33,7 +34,8 @@ const INDEPENDENT_HOLDOUT_SET: HoldoutSample[] = [
     language: "banglish",
     inputType: "message",
     expectedPositive: true,
-    input: "Vai apnar bkash account verify na korle bondho hoye jabe, pin ar otp din.",
+    input:
+      "Vai apnar bkash account verify na korle bondho hoye jabe, pin ar otp din.",
   },
   {
     id: "HO-04",
@@ -47,7 +49,8 @@ const INDEPENDENT_HOLDOUT_SET: HoldoutSample[] = [
     language: "english",
     inputType: "message",
     expectedPositive: true,
-    input: "Part-time remote job offer! Earn 5,000 BDT daily, pay 500 BDT registration fee via bKash.",
+    input:
+      "Part-time remote job offer! Earn 5,000 BDT daily, pay 500 BDT registration fee via bKash.",
   },
   {
     id: "HO-06",
@@ -61,7 +64,8 @@ const INDEPENDENT_HOLDOUT_SET: HoldoutSample[] = [
     language: "mixed",
     inputType: "message",
     expectedPositive: true,
-    input: "Govt grant পেতে আপনার NID ও bKash PIN পাঠান https://govt-aid-claim.example.com",
+    input:
+      "Govt grant পেতে আপনার NID ও bKash PIN পাঠান https://govt-aid-claim.example.com",
   },
   {
     id: "HO-08",
@@ -117,9 +121,12 @@ describe("Independent Holdout & Release Candidate Benchmark (Prompt 46)", () => 
       else if (!sample.expectedPositive && !predictedPositive) tn++;
       else fn++;
 
-      expect(["likely_scam", "suspicious", "no_red_flags_found", "cant_tell"]).toContain(
-        res.assessment.verdict,
-      );
+      expect([
+        "likely_scam",
+        "suspicious",
+        "no_red_flags_found",
+        "cant_tell",
+      ]).toContain(res.assessment.verdict);
     }
 
     expect(tp).toBeGreaterThanOrEqual(4);

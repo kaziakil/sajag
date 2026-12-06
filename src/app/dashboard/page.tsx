@@ -21,7 +21,10 @@ export default async function DashboardOverviewPage() {
   const notifications = listUserNotifications(session.userId);
 
   return (
-    <DashboardShell title="Welcome to Your SAJAG Dashboard" displayName={profile.displayName}>
+    <DashboardShell
+      title="Welcome to Your SAJAG Dashboard"
+      displayName={profile.displayName}
+    >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="p-4">
@@ -43,7 +46,9 @@ export default async function DashboardOverviewPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Unread Notifications</p>
+            <p className="text-xs text-muted-foreground">
+              Unread Notifications
+            </p>
             <p className="text-2xl font-bold">
               {notifications.filter((n) => !n.read).length}
             </p>
@@ -53,10 +58,18 @@ export default async function DashboardOverviewPage() {
 
       <Card>
         <CardContent className="flex flex-wrap gap-4 p-4 text-sm font-semibold">
-          <Link href="/check/message" className="underline">Check a Message</Link>
-          <Link href="/check/url" className="underline">Check a URL</Link>
-          <Link href="/report" className="underline">Report a Scam</Link>
-          <Link href="/learn" className="underline">Explore Safety Guides</Link>
+          <Link href="/check/message" className="underline">
+            Check a Message
+          </Link>
+          <Link href="/check/url" className="underline">
+            Check a URL
+          </Link>
+          <Link href="/report" className="underline">
+            Report a Scam
+          </Link>
+          <Link href="/learn" className="underline">
+            Explore Safety Guides
+          </Link>
         </CardContent>
       </Card>
     </DashboardShell>

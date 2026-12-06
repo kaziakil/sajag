@@ -144,7 +144,12 @@ export function VerdictCard({ result, onReset }: VerdictCardProps) {
       aria-live="polite"
     >
       {/* Verdict Header */}
-      <div className={cn("border-b border-border-muted p-5 sm:p-6", style.headerBg)}>
+      <div
+        className={cn(
+          "border-b border-border-muted p-5 sm:p-6",
+          style.headerBg,
+        )}
+      >
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <Badge variant={style.badgeVariant}>
             <Icon className="h-4 w-4" aria-hidden="true" />
@@ -158,11 +163,16 @@ export function VerdictCard({ result, onReset }: VerdictCardProps) {
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className={cn("text-xl font-bold outline-none sm:text-2xl", style.textClass)}
+          className={cn(
+            "text-xl font-bold outline-none sm:text-2xl",
+            style.textClass,
+          )}
         >
           {label}
         </h2>
-        <p className="mt-1.5 text-base font-medium text-foreground">{summary}</p>
+        <p className="mt-1.5 text-base font-medium text-foreground">
+          {summary}
+        </p>
 
         {result.defangedUrl && (
           <p className="mt-2 inline-block break-all rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-text-secondary">
@@ -210,7 +220,9 @@ export function VerdictCard({ result, onReset }: VerdictCardProps) {
 
         {/* Limitations */}
         <Alert
-          variant={result.verdict === "no_red_flags_found" ? "warning" : "neutral"}
+          variant={
+            result.verdict === "no_red_flags_found" ? "warning" : "neutral"
+          }
           role="note"
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

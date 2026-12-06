@@ -70,7 +70,11 @@ afterEach(() => {
 
 describe("Results Dashboard & Experience (Prompt 33)", () => {
   it("renders all four approved verdict presentations faithfully in Bangla and English", () => {
-    const cases: Array<{ verdict: PublicVerdict; enHeadline: RegExp; bnHeadline: RegExp }> = [
+    const cases: Array<{
+      verdict: PublicVerdict;
+      enHeadline: RegExp;
+      bnHeadline: RegExp;
+    }> = [
       {
         verdict: "likely_scam",
         enHeadline: /This looks like a likely scam\./i,
@@ -97,14 +101,22 @@ describe("Results Dashboard & Experience (Prompt 33)", () => {
       const { unmount } = render(
         <ResultDashboard assessment={makeAssessment(c.verdict)} locale="en" />,
       );
-      expect(screen.getByRole("heading", { name: c.enHeadline })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: c.enHeadline }),
+      ).toBeInTheDocument();
       if (c.verdict === "no_red_flags_found") {
-        expect(screen.getAllByText(/not a guarantee of legitimacy/i).length).toBeGreaterThanOrEqual(1);
+        expect(
+          screen.getAllByText(/not a guarantee of legitimacy/i).length,
+        ).toBeGreaterThanOrEqual(1);
       }
       unmount();
 
-      render(<ResultDashboard assessment={makeAssessment(c.verdict)} locale="bn" />);
-      expect(screen.getByRole("heading", { name: c.bnHeadline })).toBeInTheDocument();
+      render(
+        <ResultDashboard assessment={makeAssessment(c.verdict)} locale="bn" />,
+      );
+      expect(
+        screen.getByRole("heading", { name: c.bnHeadline }),
+      ).toBeInTheDocument();
       cleanup();
     }
   });
@@ -113,7 +125,9 @@ describe("Results Dashboard & Experience (Prompt 33)", () => {
     const listener = vi.fn();
     window.addEventListener("sajag:analytics", listener);
 
-    render(<ResultDashboard assessment={makeAssessment("suspicious")} locale="en" />);
+    render(
+      <ResultDashboard assessment={makeAssessment("suspicious")} locale="en" />,
+    );
     expect(listener).toHaveBeenCalledTimes(1);
     const evt = listener.mock.calls[0]?.[0] as CustomEvent;
     expect(evt.detail).toEqual({

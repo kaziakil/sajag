@@ -69,15 +69,18 @@ describe("ML Classification Pipeline, Registry & Fail-Safe Integration (Prompt 3
   });
 
   it("rejects unauthenticated requests on POST /api/internal/ml/classify with 401", async () => {
-    const req = new NextRequest("http://localhost:3000/api/internal/ml/classify", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        text: "Test message",
-        language: "english",
-        feature_version: "ml-feat-1.0.0",
-      }),
-    });
+    const req = new NextRequest(
+      "http://localhost:3000/api/internal/ml/classify",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          text: "Test message",
+          language: "english",
+          feature_version: "ml-feat-1.0.0",
+        }),
+      },
+    );
     expect((await mlClassifyPost(req)).status).toBe(401);
   });
 

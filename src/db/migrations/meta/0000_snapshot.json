@@ -43,9 +43,7 @@
         "roles_role_key_unique": {
           "name": "roles_role_key_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "role_key"
-          ]
+          "columns": ["role_key"]
         }
       },
       "policies": {},
@@ -98,12 +96,8 @@
           "name": "user_roles_user_id_users_id_fk",
           "tableFrom": "user_roles",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -111,12 +105,8 @@
           "name": "user_roles_role_id_roles_id_fk",
           "tableFrom": "user_roles",
           "tableTo": "roles",
-          "columnsFrom": [
-            "role_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["role_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -124,10 +114,7 @@
       "compositePrimaryKeys": {
         "pk_user_roles": {
           "name": "pk_user_roles",
-          "columns": [
-            "user_id",
-            "role_id"
-          ]
+          "columns": ["user_id", "role_id"]
         }
       },
       "uniqueConstraints": {},
@@ -200,9 +187,7 @@
         "users_email_unique": {
           "name": "users_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         }
       },
       "policies": {},
@@ -261,9 +246,7 @@
         "model_versions_version_tag_unique": {
           "name": "model_versions_version_tag_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "version_tag"
-          ]
+          "columns": ["version_tag"]
         }
       },
       "policies": {},
@@ -316,9 +299,7 @@
         "ruleset_versions_version_tag_unique": {
           "name": "ruleset_versions_version_tag_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "version_tag"
-          ]
+          "columns": ["version_tag"]
         }
       },
       "policies": {},
@@ -490,12 +471,8 @@
           "name": "analysis_records_ruleset_version_id_ruleset_versions_id_fk",
           "tableFrom": "analysis_records",
           "tableTo": "ruleset_versions",
-          "columnsFrom": [
-            "ruleset_version_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["ruleset_version_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -503,12 +480,8 @@
           "name": "analysis_records_model_version_id_model_versions_id_fk",
           "tableFrom": "analysis_records",
           "tableTo": "model_versions",
-          "columnsFrom": [
-            "model_version_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["model_version_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -595,12 +568,8 @@
           "name": "detection_signals_analysis_id_analysis_records_id_fk",
           "tableFrom": "detection_signals",
           "tableTo": "analysis_records",
-          "columnsFrom": [
-            "analysis_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["analysis_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -683,12 +652,8 @@
           "name": "user_feedback_analysis_id_analysis_records_id_fk",
           "tableFrom": "user_feedback",
           "tableTo": "analysis_records",
-          "columnsFrom": [
-            "analysis_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["analysis_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -830,12 +795,8 @@
           "name": "scam_reports_duplicate_of_id_scam_reports_id_fk",
           "tableFrom": "scam_reports",
           "tableTo": "scam_reports",
-          "columnsFrom": [
-            "duplicate_of_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["duplicate_of_id"],
+          "columnsTo": ["id"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -843,12 +804,8 @@
           "name": "scam_reports_consent_id_consent_records_id_fk",
           "tableFrom": "scam_reports",
           "tableTo": "consent_records",
-          "columnsFrom": [
-            "consent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["consent_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -921,9 +878,7 @@
         "intel_sources_name_unique": {
           "name": "intel_sources_name_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "name"
-          ]
+          "columns": ["name"]
         }
       },
       "policies": {},
@@ -1052,12 +1007,8 @@
           "name": "threat_indicators_source_id_intel_sources_id_fk",
           "tableFrom": "threat_indicators",
           "tableTo": "intel_sources",
-          "columnsFrom": [
-            "source_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -1178,12 +1129,8 @@
           "name": "moderation_actions_actor_id_users_id_fk",
           "tableFrom": "moderation_actions",
           "tableTo": "users",
-          "columnsFrom": [
-            "actor_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["actor_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -1353,12 +1300,8 @@
           "name": "audit_logs_actor_id_users_id_fk",
           "tableFrom": "audit_logs",
           "tableTo": "users",
-          "columnsFrom": [
-            "actor_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["actor_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -1384,47 +1327,27 @@
     "public.artifact_status": {
       "name": "artifact_status",
       "schema": "public",
-      "values": [
-        "draft",
-        "shadow",
-        "active",
-        "retired"
-      ]
+      "values": ["draft", "shadow", "active", "retired"]
     },
     "public.consent_purpose": {
       "name": "consent_purpose",
       "schema": "public",
-      "values": [
-        "moderation_review",
-        "anonymised_research"
-      ]
+      "values": ["moderation_review", "anonymised_research"]
     },
     "public.decision_outcome": {
       "name": "decision_outcome",
       "schema": "public",
-      "values": [
-        "changed",
-        "confirmed",
-        "unsure"
-      ]
+      "values": ["changed", "confirmed", "unsure"]
     },
     "public.input_type": {
       "name": "input_type",
       "schema": "public",
-      "values": [
-        "message",
-        "url"
-      ]
+      "values": ["message", "url"]
     },
     "public.verdict_type": {
       "name": "verdict_type",
       "schema": "public",
-      "values": [
-        "likely_scam",
-        "suspicious",
-        "no_red_flags_found",
-        "cant_tell"
-      ]
+      "values": ["likely_scam", "suspicious", "no_red_flags_found", "cant_tell"]
     },
     "public.report_status": {
       "name": "report_status",

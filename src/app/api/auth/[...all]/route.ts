@@ -6,10 +6,7 @@ import { checkRateLimit } from "@/server/rate-limit/limiter";
 
 export const dynamic = "force-dynamic";
 
-async function handleAuthRequest(
-  req: NextRequest,
-  method: "GET" | "POST",
-) {
+async function handleAuthRequest(req: NextRequest, method: "GET" | "POST") {
   if (!isAuthConfigured()) {
     return apiError(
       "SERVICE_UNAVAILABLE",
@@ -19,7 +16,8 @@ async function handleAuthRequest(
   }
 
   if (method === "POST") {
-    const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const clientIp =
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const rl = await checkRateLimit("admin", clientIp);
     if (!rl.allowed) {
       return apiError(

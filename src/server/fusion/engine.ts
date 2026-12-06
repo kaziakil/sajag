@@ -35,7 +35,10 @@ export async function runUnifiedDetectionFusion(
   let ruleOut: AggregatedDetectionOutput;
   try {
     ruleOut = runRuleEngine(ctx);
-    if (ruleOut.failedRuleIds.length > 0 && ruleOut.triggeredRules.length === 0) {
+    if (
+      ruleOut.failedRuleIds.length > 0 &&
+      ruleOut.triggeredRules.length === 0
+    ) {
       rulesStatus = "failed";
     }
   } catch {
@@ -98,14 +101,17 @@ export async function runUnifiedDetectionFusion(
         descriptionBn: matchedIntel.summaryBn,
         descriptionEn: matchedIntel.summaryEn,
         severity: "high",
-        reliability: matchedIntel.sourceReliability === "high" ? "high" : "moderate",
+        reliability:
+          matchedIntel.sourceReliability === "high" ? "high" : "moderate",
         relevance: "direct",
         freshness: "current",
         provenance: `${matchedIntel.id} (${matchedIntel.policyVersion})`,
         version: matchedIntel.policyVersion,
         timestamp: nowIso,
-        limitationsBn: "যাচাইকৃত থ্রেট ইন্টেলিজেন্স তালিকার সাথে মিলেছে; তবে ডোমেইন মালিকানা পরিবর্তিত হতে পারে।",
-        limitationsEn: "Matches an active verified threat indicator; domain ownership can change over time.",
+        limitationsBn:
+          "যাচাইকৃত থ্রেট ইন্টেলিজেন্স তালিকার সাথে মিলেছে; তবে ডোমেইন মালিকানা পরিবর্তিত হতে পারে।",
+        limitationsEn:
+          "Matches an active verified threat indicator; domain ownership can change over time.",
       });
 
       fusedTriggered.push({
@@ -113,7 +119,8 @@ export async function runUnifiedDetectionFusion(
         signalId: "SIG-INTEL-VERIFIED-MATCH",
         category: "phishing_url",
         severity: "high",
-        reliability: matchedIntel.sourceReliability === "high" ? "high" : "moderate",
+        reliability:
+          matchedIntel.sourceReliability === "high" ? "high" : "moderate",
         version: matchedIntel.policyVersion,
       });
 
@@ -135,7 +142,8 @@ export async function runUnifiedDetectionFusion(
         matchedPatternCategory: "verified_threat_indicator",
         nonSensitiveContext: `Verified indicator match (${matchedIntel.indicatorType})`,
         severity: "high",
-        reliability: matchedIntel.sourceReliability === "high" ? "high" : "moderate",
+        reliability:
+          matchedIntel.sourceReliability === "high" ? "high" : "moderate",
         sourceComponent: "rule_engine",
         ruleVersion: matchedIntel.policyVersion,
       });
@@ -165,7 +173,8 @@ export async function runUnifiedDetectionFusion(
       fusedContradictions.push({
         signalA: "ML-PREDICTION-SCAM",
         signalB: "RULES-ZERO-SIGNALS",
-        reason: "ML classifier flagged text without corroborating rule evidence.",
+        reason:
+          "ML classifier flagged text without corroborating rule evidence.",
       });
     }
   }

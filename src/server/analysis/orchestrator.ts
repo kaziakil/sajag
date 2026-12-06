@@ -54,7 +54,8 @@ export async function orchestrateAnalysis(
 
   state = assertValidTransition(state, "validating");
 
-  const policy = payload.inputType === "message" ? "analyze_message" : "analyze_url";
+  const policy =
+    payload.inputType === "message" ? "analyze_message" : "analyze_url";
   const rl = await checkRateLimit(policy, payload.clientIdentifier);
   if (!rl.allowed) {
     throw new AppError(

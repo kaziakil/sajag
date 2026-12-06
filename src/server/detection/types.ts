@@ -16,20 +16,12 @@ export type ScamCategory =
   | "social_engineering";
 
 export type SeverityLevel =
-  | "informational"
-  | "low"
-  | "moderate"
-  | "high"
-  | "critical";
+  "informational" | "low" | "moderate" | "high" | "critical";
 
 export type ReliabilityLevel = "low" | "moderate" | "high";
 
 export type SupportedLanguage =
-  | "bangla"
-  | "banglish"
-  | "english"
-  | "mixed"
-  | "any";
+  "bangla" | "banglish" | "english" | "mixed" | "any";
 
 export type DetectionInputType = "message" | "url";
 

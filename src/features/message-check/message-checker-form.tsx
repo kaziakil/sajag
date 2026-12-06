@@ -22,10 +22,7 @@ import { submitMessageCheck } from "@/features/message-check/service";
 import { ApiClientError } from "@/lib/api/client";
 import { useLocale } from "@/lib/localization/context";
 import { hasLikelySensitiveSecret } from "@/lib/security/pii-redactor";
-import {
-  MESSAGE_MAX_LENGTH,
-  messageInputSchema,
-} from "@/lib/validation/forms";
+import { MESSAGE_MAX_LENGTH, messageInputSchema } from "@/lib/validation/forms";
 
 export function MessageCheckerForm() {
   const { locale, t } = useLocale();
@@ -33,7 +30,9 @@ export function MessageCheckerForm() {
   const [validationError, setValidationError] = useState<string | null>(null);
   const [pasteHint, setPasteHint] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [enginePendingNotice, setEnginePendingNotice] = useState<string | null>(null);
+  const [enginePendingNotice, setEnginePendingNotice] = useState<string | null>(
+    null,
+  );
   const [assessment, setAssessment] = useState<VerdictAssessment | null>(null);
   const [networkError, setNetworkError] = useState<string | null>(null);
 
@@ -69,7 +68,9 @@ export function MessageCheckerForm() {
     if (!parsed.success) {
       const code = parsed.error.issues[0]?.message;
       setValidationError(
-        code === "MESSAGE_TOO_LONG" ? t.checker.errMaxMsg : t.checker.errEmptyMsg,
+        code === "MESSAGE_TOO_LONG"
+          ? t.checker.errMaxMsg
+          : t.checker.errEmptyMsg,
       );
       return;
     }
@@ -184,14 +185,20 @@ export function MessageCheckerForm() {
 
             {hasPiiHint && (
               <Alert variant="warning" role="alert">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>{t.checker.piiWarning}</span>
               </Alert>
             )}
 
             {validationError && (
               <Alert id="msg-checker-error" variant="danger" role="alert">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>{validationError}</span>
               </Alert>
             )}
@@ -213,7 +220,10 @@ export function MessageCheckerForm() {
                 className="flex-1"
               >
                 {submitting && (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <Loader2
+                    className="h-4 w-4 animate-spin"
+                    aria-hidden="true"
+                  />
                 )}
                 {submitting ? t.checker.checking : t.checker.submitMsg}
               </Button>

@@ -35,9 +35,8 @@ export function extractStructuralFeatures(
   const lines = normalisedText.split(/\r?\n/);
 
   const repeatedCharRuns = (normalisedText.match(/(.)\1{3,}/g) ?? []).length;
-  const excessivePunctuationCount = (
-    normalisedText.match(/[!?।]{2,}/g) ?? []
-  ).length;
+  const excessivePunctuationCount = (normalisedText.match(/[!?।]{2,}/g) ?? [])
+    .length;
 
   const latinLetters = (normalisedText.match(/[A-Za-z]/g) ?? []).length;
   const upperLetters = (normalisedText.match(/[A-Z]/g) ?? []).length;
@@ -68,7 +67,8 @@ export function extractCandidateEntities(
   const urls: ExtractedUrlCandidate[] = [];
   const seen = new Set<string>();
 
-  const standardMatches = normalisedText.match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/gi) ?? [];
+  const standardMatches =
+    normalisedText.match(/https?:\/\/[^\s<>"{}|\\^`[\]]+/gi) ?? [];
   for (const m of standardMatches) {
     const defanged = defangDisplayUrl(m);
     if (!seen.has(defanged)) {
@@ -78,8 +78,9 @@ export function extractCandidateEntities(
   }
 
   const obfuscatedMatches =
-    normalisedText.match(/(?:hxxps?:\/\/[^\s]+|\b[a-z0-9-]+\[\.\][a-z]{2,}(?:\/[^\s]*)?)/gi) ??
-    [];
+    normalisedText.match(
+      /(?:hxxps?:\/\/[^\s]+|\b[a-z0-9-]+\[\.\][a-z]{2,}(?:\/[^\s]*)?)/gi,
+    ) ?? [];
   for (const m of obfuscatedMatches) {
     if (!seen.has(m)) {
       seen.add(m);
@@ -91,12 +92,15 @@ export function extractCandidateEntities(
     normalisedText.match(/(?:\+?88\s?)?01[3-9][0-9]{8}\b/g) ?? []
   ).length;
   const emailCount = (
-    normalisedText.match(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g) ?? []
+    normalisedText.match(
+      /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,
+    ) ?? []
   ).length;
 
   const currencyMentions =
-    normalisedText.match(/(?:(?:tk|bdt|৳)\s*[0-9০-৯,]+|[0-9০-৯,]+\s*(?:টাকা|tk|bdt))/gi) ??
-    [];
+    normalisedText.match(
+      /(?:(?:tk|bdt|৳)\s*[0-9০-৯,]+|[0-9০-৯,]+\s*(?:টাকা|tk|bdt))/gi,
+    ) ?? [];
 
   const brandReferences = BRAND_PATTERNS.filter((b) =>
     b.regex.test(normalisedText),

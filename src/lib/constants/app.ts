@@ -1,6 +1,7 @@
 export const APP_NAME = "SAJAG";
 export const APP_NAME_BN = "সজাগ";
-export const APP_TAGLINE = "Before you send money or share a code, check it here.";
+export const APP_TAGLINE =
+  "Before you send money or share a code, check it here.";
 
 export const SUPPORTED_LANGUAGES = ["bn", "banglish", "en"] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];

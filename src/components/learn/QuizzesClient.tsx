@@ -46,8 +46,10 @@ export function QuizzesClient({ questions }: { questions: QuizQuestion[] }) {
             <Card key={q.id}>
               <CardContent className="space-y-3 p-5">
                 <p className="text-xs font-mono text-muted-foreground">
-                  {isBn ? `প্রশ্ন ${idx + 1}/${questions.length}` : `Scenario ${idx + 1}/${questions.length}`} ·{" "}
-                  {isBn ? "কাল্পনিক অনুশীলন" : "Fictional exercise"}
+                  {isBn
+                    ? `প্রশ্ন ${idx + 1}/${questions.length}`
+                    : `Scenario ${idx + 1}/${questions.length}`}{" "}
+                  · {isBn ? "কাল্পনিক অনুশীলন" : "Fictional exercise"}
                 </p>
                 <h2 className="text-base font-semibold text-foreground">
                   {isBn ? q.questionBn : q.questionEn}
@@ -78,9 +80,15 @@ export function QuizzesClient({ questions }: { questions: QuizQuestion[] }) {
                     role="status"
                   >
                     {chosenOpt.isCorrect ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
                     ) : (
-                      <XCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <XCircle
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
                     )}
                     <div className="space-y-1 text-xs">
                       <p className="font-semibold">

@@ -23,7 +23,9 @@ export default function IntelligenceDirectoryPage() {
   const { locale } = useLocale();
   const isBn = locale === "bn";
   const [query, setQuery] = useState("");
-  const [indicatorType, setIndicatorType] = useState<IndicatorType | "all">("all");
+  const [indicatorType, setIndicatorType] = useState<IndicatorType | "all">(
+    "all",
+  );
   const [items, setItems] = useState<PublicIntelligenceItem[]>([]);
   const [alerts, setAlerts] = useState<ScamAlertItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -78,7 +80,10 @@ export default function IntelligenceDirectoryPage() {
       </Alert>
 
       {alerts.length > 0 && (
-        <section aria-label={isBn ? "সাম্প্রতিক সতর্কতা" : "Public scam alerts"} className="space-y-3">
+        <section
+          aria-label={isBn ? "সাম্প্রতিক সতর্কতা" : "Public scam alerts"}
+          className="space-y-3"
+        >
           <h2 className="text-base font-semibold text-foreground">
             {isBn ? "সাম্প্রতিক যাচাইকৃত সতর্কতা" : "Recent Public Scam Alerts"}
           </h2>
@@ -105,7 +110,10 @@ export default function IntelligenceDirectoryPage() {
         </section>
       )}
 
-      <section aria-label={isBn ? "ডিরেক্টরি অনুসন্ধান" : "Directory search"} className="space-y-4">
+      <section
+        aria-label={isBn ? "ডিরেক্টরি অনুসন্ধান" : "Directory search"}
+        className="space-y-4"
+      >
         <div className="flex flex-wrap gap-3">
           <div className="relative flex-1 min-w-[220px]">
             <Search
@@ -114,7 +122,9 @@ export default function IntelligenceDirectoryPage() {
             />
             <input
               type="search"
-              aria-label={isBn ? "ইন্টেলিজেন্স খুঁজুন" : "Search threat intelligence"}
+              aria-label={
+                isBn ? "ইন্টেলিজেন্স খুঁজুন" : "Search threat intelligence"
+              }
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
@@ -158,7 +168,10 @@ export default function IntelligenceDirectoryPage() {
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
             {items.map((item) => (
-              <Card key={item.id} className="hover:border-primary/50 transition-colors">
+              <Card
+                key={item.id}
+                className="hover:border-primary/50 transition-colors"
+              >
                 <CardContent className="space-y-2 p-4">
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-900">
@@ -170,7 +183,10 @@ export default function IntelligenceDirectoryPage() {
                     </span>
                   </div>
                   <h3 className="text-sm font-bold text-foreground">
-                    <Link href={`/intelligence/${item.id}`} className="hover:underline">
+                    <Link
+                      href={`/intelligence/${item.id}`}
+                      className="hover:underline"
+                    >
                       {isBn ? item.titleBn : item.titleEn}
                     </Link>
                   </h3>
@@ -197,12 +213,18 @@ export default function IntelligenceDirectoryPage() {
       </section>
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted-foreground">
-        <Link href="/intelligence/correction" className="font-semibold underline text-foreground">
+        <Link
+          href="/intelligence/correction"
+          className="font-semibold underline text-foreground"
+        >
           {isBn
             ? "ভুল তথ্য সংশোধন বা আপিল অনুরোধ করুন"
             : "Request correction or appeal an indicator"}
         </Link>
-        <Link href="/learn" className="inline-flex items-center gap-1 underline">
+        <Link
+          href="/learn"
+          className="inline-flex items-center gap-1 underline"
+        >
           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
           {isBn ? "সচেতনতা কেন্দ্র" : "Awareness Centre"}
         </Link>

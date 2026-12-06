@@ -33,14 +33,24 @@ describe("Rule-Based Scam Detection Engine (Prompt 31)", () => {
     const scamPre = preprocessMessage(
       "আপনার বিকাশ অ্যাকাউন্ট বন্ধ হয়ে যাবে। চালু রাখতে এখনই OTP দিন।",
     );
-    const scamOut = runRuleEngine({ inputType: "message", preprocessed: scamPre });
-    expect(scamOut.triggeredRules.map((r) => r.ruleId)).toContain("MSG-CRED-001");
-    expect(scamOut.triggeredRules.map((r) => r.ruleId)).toContain("MSG-IMP-MFS-001");
+    const scamOut = runRuleEngine({
+      inputType: "message",
+      preprocessed: scamPre,
+    });
+    expect(scamOut.triggeredRules.map((r) => r.ruleId)).toContain(
+      "MSG-CRED-001",
+    );
+    expect(scamOut.triggeredRules.map((r) => r.ruleId)).toContain(
+      "MSG-IMP-MFS-001",
+    );
 
     const eduPre = preprocessMessage(
       "বিকাশ থেকে সতর্কবার্তা: আপনার পিন বা ওটিপি কখনো শেয়ার করবেন না এবং কাউকে দেবেন না।",
     );
-    const eduOut = runRuleEngine({ inputType: "message", preprocessed: eduPre });
+    const eduOut = runRuleEngine({
+      inputType: "message",
+      preprocessed: eduPre,
+    });
     expect(eduOut.triggeredRules).toHaveLength(0);
   });
 
@@ -56,7 +66,9 @@ describe("Rule-Based Scam Detection Engine (Prompt 31)", () => {
   });
 
   it("never exposes raw OTP/PIN digits in evidence output", () => {
-    const pre = preprocessMessage("Send your OTP 948271 and PIN 4589 immediately.");
+    const pre = preprocessMessage(
+      "Send your OTP 948271 and PIN 4589 immediately.",
+    );
     const out = runRuleEngine({ inputType: "message", preprocessed: pre });
     expect(out.evidence.length).toBeGreaterThan(0);
     const serialized = JSON.stringify(out);
@@ -134,9 +146,9 @@ describe("Rule-Based Scam Detection Engine (Prompt 31)", () => {
       session: adminSession,
       reason: "Temporary review",
     });
-    expect(getActiveRules("message").some((r) => r.id === "MSG-PRIZE-001")).toBe(
-      false,
-    );
+    expect(
+      getActiveRules("message").some((r) => r.id === "MSG-PRIZE-001"),
+    ).toBe(false);
     setRuleActivation({
       ruleId: "MSG-PRIZE-001",
       active: true,
@@ -157,7 +169,9 @@ describe("Rule-Based Scam Detection Engine (Prompt 31)", () => {
     expect(res.engineStatus).toBe("rule_verdict_active");
     expect(res.detection.engineVersion).toBe("rules-1.0.0");
     expect(res.detection.triggeredRules.length).toBeGreaterThanOrEqual(2);
-    expect(res.detection.evidence.length).toBe(res.detection.triggeredRules.length);
+    expect(res.detection.evidence.length).toBe(
+      res.detection.triggeredRules.length,
+    );
     expect(res.detection.evidence[0]?.explanationBn.length).toBeGreaterThan(0);
     expect(fetchSpy).not.toHaveBeenCalled();
   });

@@ -10,11 +10,7 @@ export const FUSION_POLICY_VERSION = "fusion-1.0.0";
 export type UnifiedEvidenceType = "rule" | "ml" | "intelligence" | "contextual";
 
 export type ComponentExecutionStatus =
-  | "completed"
-  | "disabled"
-  | "unavailable"
-  | "failed"
-  | "skipped";
+  "completed" | "disabled" | "unavailable" | "failed" | "skipped";
 
 export interface UnifiedEvidenceItem {
   evidenceId: string;

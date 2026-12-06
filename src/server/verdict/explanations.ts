@@ -32,15 +32,18 @@ export function buildVerdictExplanation(params: {
         {
           id: "act-no-money-code",
           priority: "immediate",
-          textBn: "কোনো টাকা পাঠাবেন না এবং পিন, ওটিপি বা পাসওয়ার্ড শেয়ার করবেন না।",
-          textEn: "Do not send money and never share your PIN, OTP, or password.",
+          textBn:
+            "কোনো টাকা পাঠাবেন না এবং পিন, ওটিপি বা পাসওয়ার্ড শেয়ার করবেন না।",
+          textEn:
+            "Do not send money and never share your PIN, OTP, or password.",
         },
         ...(inputType === "url"
           ? [
               {
                 id: "act-no-click",
                 priority: "immediate" as const,
-                textBn: "সন্দেহজনক লিংকে ক্লিক বা কোনো তথ্য পূরণ করা থেকে বিরত থাকুন।",
+                textBn:
+                  "সন্দেহজনক লিংকে ক্লিক বা কোনো তথ্য পূরণ করা থেকে বিরত থাকুন।",
                 textEn: "Do not open the link or enter any personal details.",
               },
             ]
@@ -48,8 +51,10 @@ export function buildVerdictExplanation(params: {
         {
           id: "act-verify-official",
           priority: "verify",
-          textBn: "সংশ্লিষ্ট প্রতিষ্ঠানের অফিশিয়াল অ্যাপ বা যাচাইকৃত হেল্পলাইনে সরাসরি যোগাযোগ করুন।",
-          textEn: "Verify directly via the organisation's official app or verified helpline.",
+          textBn:
+            "সংশ্লিষ্ট প্রতিষ্ঠানের অফিশিয়াল অ্যাপ বা যাচাইকৃত হেল্পলাইনে সরাসরি যোগাযোগ করুন।",
+          textEn:
+            "Verify directly via the organisation's official app or verified helpline.",
         },
       ],
       limitationsBn: [
@@ -75,8 +80,10 @@ export function buildVerdictExplanation(params: {
         {
           id: "act-pause-verify",
           priority: "verify",
-          textBn: "প্রতিক্রিয়া বা লেনদেন করার আগে একটু থেমে প্রেরকের পরিচয় যাচাই করুন।",
-          textEn: "Pause before responding and verify the sender or domain independently.",
+          textBn:
+            "প্রতিক্রিয়া বা লেনদেন করার আগে একটু থেমে প্রেরকের পরিচয় যাচাই করুন।",
+          textEn:
+            "Pause before responding and verify the sender or domain independently.",
         },
         {
           id: "act-guard-creds",
@@ -106,8 +113,10 @@ export function buildVerdictExplanation(params: {
         {
           id: "act-not-safe-guarantee",
           priority: "verify",
-          textBn: "এটি নিরাপদ হওয়ার গ্যারান্টি নয়—টাকা বা তথ্য দেওয়ার আগে নিজেও যাচাই করুন।",
-          textEn: "This is not a guarantee of legitimacy—verify independently before sensitive actions.",
+          textBn:
+            "এটি নিরাপদ হওয়ার গ্যারান্টি নয়—টাকা বা তথ্য দেওয়ার আগে নিজেও যাচাই করুন।",
+          textEn:
+            "This is not a guarantee of legitimacy—verify independently before sensitive actions.",
         },
       ],
       limitationsBn: [
@@ -137,14 +146,17 @@ export function buildVerdictExplanation(params: {
       {
         id: "act-cant-tell-caution",
         priority: "immediate",
-        textBn: "নিশ্চিত না হয়ে টাকা পাঠানো বা ওটিপি/পিন শেয়ার করা থেকে বিরত থাকুন।",
+        textBn:
+          "নিশ্চিত না হয়ে টাকা পাঠানো বা ওটিপি/পিন শেয়ার করা থেকে বিরত থাকুন।",
         textEn: "Avoid irreversible financial actions or sharing credentials.",
       },
       {
         id: "act-cant-tell-verify",
         priority: "verify",
-        textBn: "সংশ্লিষ্ট প্রতিষ্ঠানের অফিশিয়াল নম্বর বা অ্যাপ থেকে সরাসরি যাচাই করুন।",
-        textEn: "Verify directly with the claimed organisation using an official channel.",
+        textBn:
+          "সংশ্লিষ্ট প্রতিষ্ঠানের অফিশিয়াল নম্বর বা অ্যাপ থেকে সরাসরি যাচাই করুন।",
+        textEn:
+          "Verify directly with the claimed organisation using an official channel.",
       },
     ],
     limitationsBn: [

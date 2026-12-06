@@ -2,10 +2,7 @@ import "server-only";
 
 import { SENSITIVE_URL_PARAM_KEYS } from "@/lib/security/url-privacy";
 import { isKnownUrlShortener } from "./shorteners";
-import {
-  URL_PREPROCESSING_VERSION,
-  type PreprocessedUrl,
-} from "./types";
+import { URL_PREPROCESSING_VERSION, type PreprocessedUrl } from "./types";
 
 const REDIRECT_PARAM_KEYS = new Set([
   "redirect",
@@ -56,10 +53,7 @@ export function preprocessUrl(
     if (REDIRECT_PARAM_KEYS.has(lowerKey)) {
       hasRedirectParam = true;
     }
-    if (
-      SENSITIVE_URL_PARAM_KEYS.has(lowerKey) ||
-      /@/.test(val)
-    ) {
+    if (SENSITIVE_URL_PARAM_KEYS.has(lowerKey) || /@/.test(val)) {
       sensitiveQueryParams.push(key);
       redactedUrlObj.searchParams.set(key, "[REDACTED]");
     }
@@ -75,9 +69,11 @@ export function preprocessUrl(
 
   const warnings: string[] = [];
   if (isUnencryptedHttp) warnings.push("UNENCRYPTED_HTTP_SCHEME");
-  if (sensitiveQueryParams.length > 0) warnings.push("SENSITIVE_QUERY_PARAMS_DETECTED");
+  if (sensitiveQueryParams.length > 0)
+    warnings.push("SENSITIVE_QUERY_PARAMS_DETECTED");
   if (isKnownShortener) warnings.push("URL_SHORTENER_DETECTED");
-  if (hasPunycode || hasMixedScriptLabels) warnings.push("IDN_OR_PUNYCODE_PRESENT");
+  if (hasPunycode || hasMixedScriptLabels)
+    warnings.push("IDN_OR_PUNYCODE_PRESENT");
 
   return {
     version: URL_PREPROCESSING_VERSION,

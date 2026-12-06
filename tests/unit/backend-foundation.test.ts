@@ -46,10 +46,14 @@ describe("Backend foundation: errors, logging, RBAC & rate limiting", () => {
       /Authentication is required/i,
     );
     expect(() =>
-      assertRole({ userId: "u1", role: "public", mfaVerified: false }, ["moderator"]),
+      assertRole({ userId: "u1", role: "public", mfaVerified: false }, [
+        "moderator",
+      ]),
     ).toThrowError(/permission/i);
     expect(() =>
-      assertRole({ userId: "u2", role: "moderator", mfaVerified: false }, ["moderator"]),
+      assertRole({ userId: "u2", role: "moderator", mfaVerified: false }, [
+        "moderator",
+      ]),
     ).toThrowError(/Multi-factor authentication/i);
 
     const ok = assertRole(

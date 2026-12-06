@@ -1,19 +1,10 @@
 export const PREPROCESSING_VERSION = "preproc-1.0.0";
 
 export type LanguageCategory =
-  | "bangla"
-  | "english"
-  | "banglish"
-  | "mixed"
-  | "uncertain";
+  "bangla" | "english" | "banglish" | "mixed" | "uncertain";
 
 export type SensitiveCategory =
-  | "otp"
-  | "pin"
-  | "password"
-  | "nid"
-  | "email"
-  | "phone";
+  "otp" | "pin" | "password" | "nid" | "email" | "phone";
 
 export interface ScriptDistribution {
   bengaliChars: number;

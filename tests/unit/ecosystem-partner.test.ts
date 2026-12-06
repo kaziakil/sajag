@@ -72,7 +72,10 @@ describe("Ecosystem Partner Sandbox, Isolation & Contribution Pipeline (Prompt 4
 
     // Cross-partner isolation -> Telco B cannot read Bank A's contributions
     expect(() =>
-      listPartnerContributionsForOrg("sandbox_token_telco_b_5678", "sandbox-bank-a"),
+      listPartnerContributionsForOrg(
+        "sandbox_token_telco_b_5678",
+        "sandbox-bank-a",
+      ),
     ).toThrow(/Cross-partner/i);
 
     // Revocation -> Bank A token fails with 401

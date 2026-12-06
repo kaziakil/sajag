@@ -97,9 +97,12 @@ describe("System-Wide QA & Cross-Platform Integration (Prompt 42)", () => {
       else if (!sample.expectedPositive && !predictedPositive) tn++;
       else fn++;
 
-      expect(["likely_scam", "suspicious", "no_red_flags_found", "cant_tell"]).toContain(
-        res.assessment.verdict,
-      );
+      expect([
+        "likely_scam",
+        "suspicious",
+        "no_red_flags_found",
+        "cant_tell",
+      ]).toContain(res.assessment.verdict);
     }
 
     const precision = tp + fp > 0 ? tp / (tp + fp) : 0;
@@ -115,7 +118,9 @@ describe("System-Wide QA & Cross-Platform Integration (Prompt 42)", () => {
     const testMessage =
       "আপনার নগদ অ্যাকাউন্ট ব্লক করা হয়েছে, এখনই পিন ও OTP কোড দিন।";
 
-    expect(mobileMessageSchema.safeParse({ text: testMessage }).success).toBe(true);
+    expect(mobileMessageSchema.safeParse({ text: testMessage }).success).toBe(
+      true,
+    );
     const shareDraft = parseIncomingShareIntent({
       action: "android.intent.action.SEND",
       mimeType: "text/plain",
@@ -124,7 +129,10 @@ describe("System-Wide QA & Cross-Platform Integration (Prompt 42)", () => {
     expect(shareDraft.accepted).toBe(true);
     expect(shareDraft.requiresExplicitConfirmation).toBe(true);
 
-    const routeBackedFetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const routeBackedFetch = (async (
+      input: RequestInfo | URL,
+      init?: RequestInit,
+    ) => {
       const url = new URL(String(input));
       if (url.pathname === "/api/v1/analyze/message") {
         return analyzeMessagePost(
@@ -153,8 +161,13 @@ describe("System-Wide QA & Cross-Platform Integration (Prompt 42)", () => {
       return new Response(null, { status: 404 });
     }) as typeof fetch;
 
-    const androidClient = new SajagApiClient("https://sajag.org.bd", routeBackedFetch);
-    const mobileMsgRes = await androidClient.analyzeMessage(shareDraft.draftText);
+    const androidClient = new SajagApiClient(
+      "https://sajag.org.bd",
+      routeBackedFetch,
+    );
+    const mobileMsgRes = await androidClient.analyzeMessage(
+      shareDraft.draftText,
+    );
     expect(["likely_scam", "suspicious"]).toContain(mobileMsgRes.verdict);
 
     const badUrl = "http://169.254.169.254/latest/meta-data/";

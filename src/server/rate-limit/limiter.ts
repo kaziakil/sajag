@@ -3,24 +3,21 @@ import "server-only";
 import { parseServerEnv } from "@/config/env";
 
 export type RateLimitPolicyKey =
-  | "analyze_message"
-  | "analyze_url"
-  | "reports"
-  | "feedback"
-  | "admin";
+  "analyze_message" | "analyze_url" | "reports" | "feedback" | "admin";
 
 export interface RateLimitPolicy {
   limit: number;
   windowSeconds: number;
 }
 
-export const RATE_LIMIT_POLICIES: Record<RateLimitPolicyKey, RateLimitPolicy> = {
-  analyze_message: { limit: 20, windowSeconds: 60 },
-  analyze_url: { limit: 20, windowSeconds: 60 },
-  reports: { limit: 5, windowSeconds: 300 },
-  feedback: { limit: 15, windowSeconds: 60 },
-  admin: { limit: 60, windowSeconds: 60 },
-};
+export const RATE_LIMIT_POLICIES: Record<RateLimitPolicyKey, RateLimitPolicy> =
+  {
+    analyze_message: { limit: 20, windowSeconds: 60 },
+    analyze_url: { limit: 20, windowSeconds: 60 },
+    reports: { limit: 5, windowSeconds: 300 },
+    feedback: { limit: 15, windowSeconds: 60 },
+    admin: { limit: 60, windowSeconds: 60 },
+  };
 
 export interface RateLimitDecision {
   allowed: boolean;
@@ -53,13 +50,16 @@ export async function checkRateLimit(
   const key = `sajag:rl:${policyKey}:${identifier}:${bucket}`;
 
   try {
-    const res = await fetch(`${env.UPSTASH_REDIS_REST_URL}/incr/${encodeURIComponent(key)}`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN}`,
+    const res = await fetch(
+      `${env.UPSTASH_REDIS_REST_URL}/incr/${encodeURIComponent(key)}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN}`,
+        },
+        cache: "no-store",
       },
-      cache: "no-store",
-    });
+    );
 
     if (!res.ok) {
       return {

@@ -23,7 +23,9 @@ export function ResultPageClient({
     return (
       <div className="mx-auto max-w-3xl space-y-4 px-4 py-8 sm:px-6">
         <Link
-          href={assessment.inputType === "message" ? "/check/message" : "/check/url"}
+          href={
+            assessment.inputType === "message" ? "/check/message" : "/check/url"
+          }
           className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />

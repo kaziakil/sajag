@@ -5,7 +5,8 @@ export interface SampleMessageChip {
   labelBn: string;
   labelEn: string;
   text: string;
-  expectedVerdict: "likely_scam" | "suspicious" | "no_red_flags_found" | "cant_tell";
+  expectedVerdict:
+    "likely_scam" | "suspicious" | "no_red_flags_found" | "cant_tell";
 }
 
 export const SYNTHETIC_MESSAGE_SAMPLES: SampleMessageChip[] = [
@@ -142,7 +143,8 @@ export const SYNTHETIC_AWARENESS_GUIDES: AwarenessGuide[] = [
       "Emotional pressure or rushing you off the phone.",
     ],
     exampleBn: "নমুনা: 'ভাই ভুল করে আপনার ফোনে একটা কোড গেছে, একটু বলেন না!'",
-    exampleEn: "Sample: 'Brother, a code went to your phone by mistake, please read it!'",
+    exampleEn:
+      "Sample: 'Brother, a code went to your phone by mistake, please read it!'",
     actionsBn: [
       "ফোনে আসা কোনো ওটিপি কোড অপরিচিত কাউকে বলবেন না।",
       "সন্দেহজনক কল কেটে দিন এবং প্রয়োজনে ৯৯৯-এ যোগাযোগ করুন।",
@@ -178,7 +180,8 @@ export const SYNTHETIC_AWARENESS_GUIDES: AwarenessGuide[] = [
       "Requests card/MFS PIN on an unverified web page.",
     ],
     exampleBn: "নমুনা: 'আপনার পার্সেল কাস্টমসে আটকে আছে, ৩৫০ টাকা ফি দিন।'",
-    exampleEn: "Sample: 'Your parcel is held at customs. Pay Tk 350 to release.'",
+    exampleEn:
+      "Sample: 'Your parcel is held at customs. Pay Tk 350 to release.'",
     actionsBn: [
       "এসএমএস-এর লিংকে টাকা পরিশোধ করবেন না; মূল বিক্রেতা বা কুরিয়ারের অফিসিয়াল অ্যাপে যাচাই করুন।",
     ],
@@ -211,8 +214,10 @@ export const SYNTHETIC_AWARENESS_GUIDES: AwarenessGuide[] = [
       "Unrealistic guaranteed daily income with zero skills required.",
       "Asking you to deposit money before withdrawing earnings.",
     ],
-    exampleBn: "নমুনা: 'প্রতিদিন ২,০০০ টাকা আয়—ভিআইপি টাস্ক পেতে ৫,০০০ টাকা পাঠান।'",
-    exampleEn: "Sample: 'Earn Tk 2,000 daily—deposit Tk 5,000 to unlock VIP tasks.'",
+    exampleBn:
+      "নমুনা: 'প্রতিদিন ২,০০০ টাকা আয়—ভিআইপি টাস্ক পেতে ৫,০০০ টাকা পাঠান।'",
+    exampleEn:
+      "Sample: 'Earn Tk 2,000 daily—deposit Tk 5,000 to unlock VIP tasks.'",
     actionsBn: [
       "যে কাজে আগে টাকা জমা দিতে হয়, তা এড়িয়ে চলুন।",
       "ইতিমধ্যে টাকা দিলে আর কোনো 'রিকভারি ফি' দেবেন না।",

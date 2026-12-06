@@ -51,7 +51,9 @@ export function GlossaryClient({ entries }: { entries: GlossaryEntry[] }) {
           aria-label={isBn ? "শব্দ খুঁজুন" : "Search glossary"}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={isBn ? "যেমন: OTP, Phishing..." : "e.g., OTP, Phishing..."}
+          placeholder={
+            isBn ? "যেমন: OTP, Phishing..." : "e.g., OTP, Phishing..."
+          }
           className="w-full rounded-lg border border-border bg-background py-2 pl-9 pr-3 text-sm"
         />
       </div>

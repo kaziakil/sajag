@@ -7,7 +7,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useLocale } from "@/lib/localization/context";
 import type { AwarenessArticle } from "@/server/awareness/types";
 
-export function LearnArticleClient({ guide }: { guide: AwarenessArticle | null }) {
+export function LearnArticleClient({
+  guide,
+}: {
+  guide: AwarenessArticle | null;
+}) {
   const { locale } = useLocale();
   const isBn = locale === "bn";
 
@@ -45,7 +49,8 @@ export function LearnArticleClient({ guide }: { guide: AwarenessArticle | null }
 
       <header className="space-y-2">
         <span className="font-mono text-xs text-muted-foreground">
-          {guide.contentType} · {isBn ? "সর্বশেষ পর্যালোচনা: " : "Last reviewed: "}
+          {guide.contentType} ·{" "}
+          {isBn ? "সর্বশেষ পর্যালোচনা: " : "Last reviewed: "}
           {guide.lastReviewedAt}
         </span>
         <h1 className="text-2xl font-bold text-primary sm:text-3xl">

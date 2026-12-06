@@ -21,7 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/report",
   ];
 
-  const publishedSlugs = listPublishedAwareness().map((a) => `/learn/${a.slug}`);
+  const publishedSlugs = listPublishedAwareness().map(
+    (a) => `/learn/${a.slug}`,
+  );
 
   return [...staticRoutes, ...publishedSlugs].map((route) => ({
     url: `${base}${route}`,

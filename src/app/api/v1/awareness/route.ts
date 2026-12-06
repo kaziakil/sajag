@@ -14,8 +14,7 @@ export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
   const query = searchParams.get("q") ?? undefined;
   const contentType = (searchParams.get("type") ?? "all") as
-    | AwarenessContentType
-    | "all";
+    AwarenessContentType | "all";
 
   const articles = listPublishedAwareness({ contentType, query });
 

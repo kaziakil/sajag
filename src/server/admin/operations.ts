@@ -68,7 +68,11 @@ export function getAdminOverviewMetrics(session: ServerSessionContext | null) {
 
 export function listModerationQueue(
   session: ServerSessionContext | null,
-  params?: { status?: ReportLifecycleState | "all"; page?: number; pageSize?: number },
+  params?: {
+    status?: ReportLifecycleState | "all";
+    page?: number;
+    pageSize?: number;
+  },
 ) {
   assertAdminPermission(session, "reports:read");
   const page = Math.max(1, params?.page ?? 1);

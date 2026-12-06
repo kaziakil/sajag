@@ -55,7 +55,9 @@ const notifPrefsStore = new Map<string, NotificationPreferences>();
 const consentStore = new Map<string, UserConsentSettings>();
 const deletionStore: AccountDeletionRequest[] = [];
 
-export function getOrInitProfile(session: DashboardSession): UserDashboardProfile {
+export function getOrInitProfile(
+  session: DashboardSession,
+): UserDashboardProfile {
   let prof = profileStore.get(session.userId);
   if (!prof) {
     prof = {
@@ -73,11 +75,17 @@ export function getOrInitProfile(session: DashboardSession): UserDashboardProfil
 
 export function updateProfile(
   session: DashboardSession,
-  updates: { displayName?: string; preferredLanguage?: "bn" | "en"; timezone?: string },
+  updates: {
+    displayName?: string;
+    preferredLanguage?: "bn" | "en";
+    timezone?: string;
+  },
 ): UserDashboardProfile {
   const prof = getOrInitProfile(session);
-  if (updates.displayName) prof.displayName = updates.displayName.trim().slice(0, 80);
-  if (updates.preferredLanguage) prof.preferredLanguage = updates.preferredLanguage;
+  if (updates.displayName)
+    prof.displayName = updates.displayName.trim().slice(0, 80);
+  if (updates.preferredLanguage)
+    prof.preferredLanguage = updates.preferredLanguage;
   if (updates.timezone) prof.timezone = updates.timezone.trim().slice(0, 64);
   return prof;
 }
@@ -89,7 +97,9 @@ export function listUserHistory(
   return historyStore.filter(
     (h) =>
       h.ownerUserId === userId &&
-      (!params?.inputType || params.inputType === "all" || h.inputType === params.inputType),
+      (!params?.inputType ||
+        params.inputType === "all" ||
+        h.inputType === params.inputType),
   );
 }
 
@@ -111,7 +121,10 @@ export function listUserReports(userId: string): UserReportItem[] {
   return userReportStore.filter((r) => r.ownerUserId === userId);
 }
 
-export function getUserReportById(userId: string, reportId: string): UserReportItem {
+export function getUserReportById(
+  userId: string,
+  reportId: string,
+): UserReportItem {
   const rep = userReportStore.find((r) => r.reportId === reportId);
   if (!rep) {
     throw new AppError("NOT_FOUND", "Report not found.", 404);
@@ -191,7 +204,10 @@ export function listUserNotifications(userId: string): UserNotificationItem[] {
   return notificationStore.filter((n) => n.ownerUserId === userId);
 }
 
-export function markUserNotificationRead(userId: string, notifId: string): void {
+export function markUserNotificationRead(
+  userId: string,
+  notifId: string,
+): void {
   const item = notificationStore.find((n) => n.id === notifId);
   if (!item) {
     throw new AppError("NOT_FOUND", "Notification not found.", 404);

@@ -26,7 +26,10 @@ export async function submitMessageCheck(
     );
     return { status: "completed", assessment: data };
   } catch (err) {
-    if (err instanceof ApiClientError && err.code === "DETECTION_ENGINE_PENDING") {
+    if (
+      err instanceof ApiClientError &&
+      err.code === "DETECTION_ENGINE_PENDING"
+    ) {
       return { status: "engine_pending", message: err.message };
     }
     throw err;

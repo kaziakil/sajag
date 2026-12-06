@@ -10,6 +10,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
@@ -56,6 +58,7 @@
     "eslint-config-next": "^16.5.0",
     "jsdom": "^28.1.0",
     "postcss": "^8.5.34",
+    "prettier": "^3.10.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vitest": "^4.1.0"

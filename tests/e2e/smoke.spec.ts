@@ -74,7 +74,9 @@ test("public homepage, navigation, language switch, and health endpoint", async 
 
   await page.goto("/results/550e8400-e29b-41d4-a716-446655440000");
   await expect(
-    page.getByRole("heading", { name: /Analysis Result Unavailable|যাচাইয়ের ফলাফল পাওয়া যায়নি/i }),
+    page.getByRole("heading", {
+      name: /Analysis Result Unavailable|যাচাইয়ের ফলাফল পাওয়া যায়নি/i,
+    }),
   ).toBeVisible();
   await runAxe(page);
 
@@ -90,7 +92,19 @@ test("public homepage, navigation, language switch, and health endpoint", async 
 });
 
 test("report, learn, about, privacy routes pass axe-core", async ({ page }) => {
-  for (const route of ["/report", "/learn", "/learn/what-to-do", "/learn/quizzes", "/learn/glossary", "/learn/faq", "/about", "/privacy", "/intelligence", "/intelligence/intel-mfs-otp-001", "/intelligence/correction"]) {
+  for (const route of [
+    "/report",
+    "/learn",
+    "/learn/what-to-do",
+    "/learn/quizzes",
+    "/learn/glossary",
+    "/learn/faq",
+    "/about",
+    "/privacy",
+    "/intelligence",
+    "/intelligence/intel-mfs-otp-001",
+    "/intelligence/correction",
+  ]) {
     await page.goto(route);
     await expect(page.locator("h1").first()).toBeVisible();
     await runAxe(page);
@@ -108,7 +122,9 @@ test("mobile 360x800 navigation drawer opens, closes, and has no overflow", asyn
   );
   expect(hasOverflow).toBe(false);
 
-  await page.getByRole("button", { name: /মেনু খুলুন|Open navigation menu/i }).click();
+  await page
+    .getByRole("button", { name: /মেনু খুলুন|Open navigation menu/i })
+    .click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toBeHidden();
@@ -129,7 +145,9 @@ test("unauthenticated /admin redirects to accessible staff login", async ({
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/login/);
   await expect(
-    page.getByRole("heading", { name: /SAJAG স্টাফ পোর্টাল লগইন|SAJAG Staff Portal Sign-In/i }),
+    page.getByRole("heading", {
+      name: /SAJAG স্টাফ পোর্টাল লগইন|SAJAG Staff Portal Sign-In/i,
+    }),
   ).toBeVisible();
   await runAxe(page);
 
@@ -166,7 +184,10 @@ test("Journey A & B: anonymous message and URL checks render accessible interfac
   expect(urlRes.status()).toBe(200);
   const urlJson = await urlRes.json();
   expect(urlJson.ok).toBe(true);
-  expect(["likely_scam", "suspicious", "no_red_flags_found", "cant_tell"]).toContain(
-    urlJson.data.verdict,
-  );
+  expect([
+    "likely_scam",
+    "suspicious",
+    "no_red_flags_found",
+    "cant_tell",
+  ]).toContain(urlJson.data.verdict);
 });

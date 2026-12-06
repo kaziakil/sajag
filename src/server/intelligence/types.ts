@@ -1,11 +1,7 @@
 export const INTELLIGENCE_POLICY_VERSION = "intel-1.0.0";
 
 export type IndicatorType =
-  | "url"
-  | "domain"
-  | "pattern"
-  | "impersonation_advisory"
-  | "campaign";
+  "url" | "domain" | "pattern" | "impersonation_advisory" | "campaign";
 
 export type IndicatorLifecycleState =
   | "candidate"
@@ -86,7 +82,11 @@ export interface ScamAlertItem {
 export interface CorrectionRequestRecord {
   correctionId: string;
   indicatorId: string;
-  reasonCategory: "inaccurate" | "resolved_or_expired" | "legitimate_entity" | "privacy_concern";
+  reasonCategory:
+    | "inaccurate"
+    | "resolved_or_expired"
+    | "legitimate_entity"
+    | "privacy_concern";
   explanation: string;
   status: "pending_review";
   createdAt: string;

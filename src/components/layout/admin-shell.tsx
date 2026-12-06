@@ -57,7 +57,10 @@ export function AdminShell({
               <p className="text-xs text-muted-foreground">{roleLabel}</p>
             </div>
           </div>
-          <nav aria-label="Admin Navigation" className="flex flex-col gap-1 text-sm">
+          <nav
+            aria-label="Admin Navigation"
+            className="flex flex-col gap-1 text-sm"
+          >
             {navItems
               .filter((item) => item.show)
               .map((item) => (
@@ -79,7 +82,9 @@ export function AdminShell({
         </aside>
 
         <section className="space-y-4 lg:col-span-9">
-          <h1 className="text-xl font-bold text-primary sm:text-2xl">{title}</h1>
+          <h1 className="text-xl font-bold text-primary sm:text-2xl">
+            {title}
+          </h1>
           {children}
         </section>
       </div>

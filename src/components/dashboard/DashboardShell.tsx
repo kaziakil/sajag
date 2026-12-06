@@ -35,7 +35,10 @@ export function DashboardShell({
               <p className="text-xs text-muted-foreground">Personal Account</p>
             </div>
           </div>
-          <nav aria-label="User Dashboard Navigation" className="flex flex-col gap-1 text-sm">
+          <nav
+            aria-label="User Dashboard Navigation"
+            className="flex flex-col gap-1 text-sm"
+          >
             {links.map((item) => (
               <Link
                 key={item.href}
@@ -49,7 +52,9 @@ export function DashboardShell({
         </aside>
 
         <section className="space-y-4 lg:col-span-9">
-          <h1 className="text-xl font-bold text-primary sm:text-2xl">{title}</h1>
+          <h1 className="text-xl font-bold text-primary sm:text-2xl">
+            {title}
+          </h1>
           {children}
         </section>
       </div>

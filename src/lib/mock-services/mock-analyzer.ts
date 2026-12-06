@@ -64,8 +64,8 @@ export async function runMockMessageAnalysis(
     normalized.includes("bkash-verify-sample") ||
     normalized.includes("পিন ও ওটিপি") ||
     normalized.includes("সাসপেন্ড") ||
-    normalized.includes("pin") && normalized.includes("otp") ||
-    normalized.includes("block") && normalized.includes("link")
+    (normalized.includes("pin") && normalized.includes("otp")) ||
+    (normalized.includes("block") && normalized.includes("link"))
   ) {
     return {
       analysisId: "sim_anl_scam_01",
@@ -85,13 +85,15 @@ export async function runMockMessageAnalysis(
         {
           id: "r2",
           textBn: "অফিসিয়াল সেবার নাম ব্যবহার করে গোপন PIN বা OTP চাওয়া হয়েছে।",
-          textEn: "Requests sensitive PIN/OTP credentials while impersonating an MFS brand.",
+          textEn:
+            "Requests sensitive PIN/OTP credentials while impersonating an MFS brand.",
           provenance: "pattern_detected",
         },
         {
           id: "r3",
           textBn: "সন্দেহজনক বা নকল ডোমেইনের সাথে সিমুলেটেড মিল পাওয়া গেছে।",
-          textEn: "Matches a synthetic lookalike domain entry in the prototype test dataset.",
+          textEn:
+            "Matches a synthetic lookalike domain entry in the prototype test dataset.",
           provenance: "verified_indicator",
         },
       ],
@@ -138,7 +140,8 @@ export async function runMockMessageAnalysis(
         {
           id: "r1",
           textBn: "অচেনা লিংক বা অগ্রিম ফি/টাকা পাঠানোর অনুরোধ রয়েছে।",
-          textEn: "Contains an unfamiliar link or an advance-fee payment request.",
+          textEn:
+            "Contains an unfamiliar link or an advance-fee payment request.",
           provenance: "pattern_detected",
         },
         {
@@ -181,8 +184,10 @@ export async function runMockMessageAnalysis(
       reasons: [
         {
           id: "r1",
-          textBn: "বার্তায় কোনো পরিচিত প্রতারণার ধরন, লিংক বা স্পষ্ট প্রেক্ষাপট পাওয়া যায়নি।",
-          textEn: "Message is too brief and lacks verifiable links or scam-tactic context.",
+          textBn:
+            "বার্তায় কোনো পরিচিত প্রতারণার ধরন, লিংক বা স্পষ্ট প্রেক্ষাপট পাওয়া যায়নি।",
+          textEn:
+            "Message is too brief and lacks verifiable links or scam-tactic context.",
           provenance: "pattern_detected",
         },
       ],
@@ -217,8 +222,10 @@ export async function runMockMessageAnalysis(
     reasons: [
       {
         id: "r1",
-        textBn: "নমুনা পরীক্ষায় পিন/ওটিপি চাওয়া, জরুরি হুমকি বা পরিচিত ভুয়া লিংক মেলেনি।",
-        textEn: "No PIN/OTP requests, coercive urgency, or known sample phishing links were matched.",
+        textBn:
+          "নমুনা পরীক্ষায় পিন/ওটিপি চাওয়া, জরুরি হুমকি বা পরিচিত ভুয়া লিংক মেলেনি।",
+        textEn:
+          "No PIN/OTP requests, coercive urgency, or known sample phishing links were matched.",
         provenance: "pattern_detected",
       },
     ],
@@ -256,14 +263,19 @@ export async function runMockUrlAnalysis(
   const defanged = defangUrl(rawUrl);
   const now = new Date().toISOString();
 
-  if (normalized.includes("bkash-reward-sample") || normalized.includes("verify-sample")) {
+  if (
+    normalized.includes("bkash-reward-sample") ||
+    normalized.includes("verify-sample")
+  ) {
     return {
       analysisId: "sim_url_scam_01",
       mode: "url",
       verdict: "likely_scam",
       defangedUrl: defanged,
-      summaryBn: "সিমুলেটেড লিংক পরীক্ষায় এটি একটি নকল (Lookalike) ডোমেইন হিসেবে শনাক্ত হয়েছে।",
-      summaryEn: "Simulated URL check flagged this as a synthetic lookalike domain.",
+      summaryBn:
+        "সিমুলেটেড লিংক পরীক্ষায় এটি একটি নকল (Lookalike) ডোমেইন হিসেবে শনাক্ত হয়েছে।",
+      summaryEn:
+        "Simulated URL check flagged this as a synthetic lookalike domain.",
       reasons: [
         {
           id: "u1",
@@ -299,8 +311,10 @@ export async function runMockUrlAnalysis(
       mode: "url",
       verdict: "suspicious",
       defangedUrl: defanged,
-      summaryBn: "লিংকটিতে সন্দেহজনক প্যারামিটার বা অচেনা প্রচারণার লক্ষণ দেখা যাচ্ছে।",
-      summaryEn: "This link shows suspicious promotional parameters; verify before opening.",
+      summaryBn:
+        "লিংকটিতে সন্দেহজনক প্যারামিটার বা অচেনা প্রচারণার লক্ষণ দেখা যাচ্ছে।",
+      summaryEn:
+        "This link shows suspicious promotional parameters; verify before opening.",
       reasons: [
         {
           id: "u1",
@@ -309,15 +323,11 @@ export async function runMockUrlAnalysis(
           provenance: "pattern_detected",
         },
       ],
-      recommendedActionsBn: [
-        "অচেনা লিংকে লগইন বা পেমেন্ট করা থেকে বিরত থাকুন।",
-      ],
+      recommendedActionsBn: ["অচেনা লিংকে লগইন বা পেমেন্ট করা থেকে বিরত থাকুন।"],
       recommendedActionsEn: [
         "Avoid logging in or making payments on unfamiliar links.",
       ],
-      limitationsBn: [
-        "সিমুলেটেড প্রোটোটাইপ—লাইভ রেপুটেশন সার্ভিস সংযুক্ত নয়।",
-      ],
+      limitationsBn: ["সিমুলেটেড প্রোটোটাইপ—লাইভ রেপুটেশন সার্ভিস সংযুক্ত নয়।"],
       limitationsEn: [
         "Simulated prototype—not connected to live reputation providers.",
       ],
@@ -334,7 +344,8 @@ export async function runMockUrlAnalysis(
       verdict: "cant_tell",
       defangedUrl: defanged,
       summaryBn: "এই লিংক সম্পর্কে সিমুলেটেড ডেটাবেসে পর্যাপ্ত তথ্য নেই।",
-      summaryEn: "Insufficient information in the prototype dataset to assess this URL.",
+      summaryEn:
+        "Insufficient information in the prototype dataset to assess this URL.",
       reasons: [
         {
           id: "u1",
@@ -343,15 +354,11 @@ export async function runMockUrlAnalysis(
           provenance: "pattern_detected",
         },
       ],
-      recommendedActionsBn: [
-        "উৎস সম্পর্কে নিশ্চিত না হলে লিংকটি খোলা এড়িয়ে চলুন।",
-      ],
+      recommendedActionsBn: ["উৎস সম্পর্কে নিশ্চিত না হলে লিংকটি খোলা এড়িয়ে চলুন।"],
       recommendedActionsEn: [
         "Avoid opening the link unless you trust the sender independently.",
       ],
-      limitationsBn: [
-        "সিমুলেটেড প্রোটোটাইপে সীমিত নমুনা ডোমেইন রয়েছে।",
-      ],
+      limitationsBn: ["সিমুলেটেড প্রোটোটাইপে সীমিত নমুনা ডোমেইন রয়েছে।"],
       limitationsEn: [
         "Simulated prototype contains synthetic sample domains only.",
       ],
@@ -367,7 +374,8 @@ export async function runMockUrlAnalysis(
     verdict: "no_red_flags_found",
     defangedUrl: defanged,
     summaryBn: "সিমুলেটেড পরীক্ষায় এই নমুনা লিংকে ঝুঁকির চিহ্ন পাওয়া যায়নি।",
-    summaryEn: "No red flags found for this sample URL in the prototype simulation.",
+    summaryEn:
+      "No red flags found for this sample URL in the prototype simulation.",
     reasons: [
       {
         id: "u1",

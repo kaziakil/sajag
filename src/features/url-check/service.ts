@@ -14,17 +14,17 @@ export async function submitUrlCheck(
   signal?: AbortSignal,
 ): Promise<UrlSubmissionOutcome> {
   try {
-    const data = await apiRequest<VerdictAssessment>(
-      "/api/v1/analyze/url",
-      {
-        method: "POST",
-        body: { url: rawUrl.trim() },
-        signal,
-      },
-    );
+    const data = await apiRequest<VerdictAssessment>("/api/v1/analyze/url", {
+      method: "POST",
+      body: { url: rawUrl.trim() },
+      signal,
+    });
     return { status: "completed", assessment: data };
   } catch (err) {
-    if (err instanceof ApiClientError && err.code === "DETECTION_ENGINE_PENDING") {
+    if (
+      err instanceof ApiClientError &&
+      err.code === "DETECTION_ENGINE_PENDING"
+    ) {
       return { status: "engine_pending", message: err.message };
     }
     throw err;

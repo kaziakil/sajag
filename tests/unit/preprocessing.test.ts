@@ -14,20 +14,26 @@ describe("SAJAG Text Preprocessing Pipeline (preproc-1.0.0)", () => {
     expect(res.version).toBe(PREPROCESSING_VERSION);
     expect(res.language).toBe("bangla");
     expect(res.structuralFeatures.unicodeAnomalies.zeroWidthSpaceCount).toBe(1);
-    expect(res.structuralFeatures.unicodeAnomalies.nonBreakingSpaceCount).toBe(1);
+    expect(res.structuralFeatures.unicodeAnomalies.nonBreakingSpaceCount).toBe(
+      1,
+    );
     expect(res.warnings).toContain("ZERO_WIDTH_CHARACTERS_DETECTED");
     expect(res.entities.brandReferences).toContain("bKash");
   });
 
   it("distinguishes Banglish, English, Mixed, and Uncertain without false scam verdicts", () => {
     expect(
-      preprocessMessage("Vai apnar bkash account bondho hoye jabe ekhoni taka pathan").language,
+      preprocessMessage(
+        "Vai apnar bkash account bondho hoye jabe ekhoni taka pathan",
+      ).language,
     ).toBe("banglish");
     expect(
-      preprocessMessage("Your bookstore order is ready for delivery tomorrow.").language,
+      preprocessMessage("Your bookstore order is ready for delivery tomorrow.")
+        .language,
     ).toBe("english");
     expect(
-      preprocessMessage("আপনার parcel customs এ hold হয়েছে, Tk 350 দিন।").language,
+      preprocessMessage("আপনার parcel customs এ hold হয়েছে, Tk 350 দিন।")
+        .language,
     ).toBe("mixed");
     expect(preprocessMessage("12345 ???").language).toBe("uncertain");
   });
@@ -61,7 +67,8 @@ describe("SAJAG Text Preprocessing Pipeline (preproc-1.0.0)", () => {
   });
 
   it("processes a 2,000-character mixed message well within latency budget (< 25ms)", () => {
-    const longMsg = "আপনার বিকাশ একাউন্ট সচল করতে https://example.com দেখুন। ".repeat(35);
+    const longMsg =
+      "আপনার বিকাশ একাউন্ট সচল করতে https://example.com দেখুন। ".repeat(35);
     const res = preprocessMessage(longMsg.slice(0, 2000));
     expect(res.processingTimeMs).toBeLessThan(25);
   });

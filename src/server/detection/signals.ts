@@ -255,8 +255,7 @@ export const RISK_SIGNAL_LIBRARY: Record<string, RiskSignalDefinition> = {
   "SIG-URL-UNENCRYPTED": {
     id: "SIG-URL-UNENCRYPTED",
     name: "Unencrypted HTTP Scheme",
-    description:
-      "URL uses plain http:// instead of encrypted https://.",
+    description: "URL uses plain http:// instead of encrypted https://.",
     category: "phishing_url",
     supportedInputTypes: ["url"],
     supportedLanguages: ["any"],

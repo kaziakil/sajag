@@ -262,8 +262,10 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: "OTP",
     titleBn: "OTP (One-Time Password)",
     titleEn: "OTP (One-Time Password)",
-    definitionBn: "একবার ব্যবহারযোগ্য গোপন কোড, যা লেনদেন বা লগইন অনুমোদনের জন্য ফোনে আসে।",
-    definitionEn: "A temporary single-use code used to authorise a login or transaction.",
+    definitionBn:
+      "একবার ব্যবহারযোগ্য গোপন কোড, যা লেনদেন বা লগইন অনুমোদনের জন্য ফোনে আসে।",
+    definitionEn:
+      "A temporary single-use code used to authorise a login or transaction.",
     exampleBn: "বৈধ কোনো কাস্টমার সাপোর্ট কখনো আপনার OTP জানতে চাইবে না।",
     exampleEn: "Legitimate support will never ask you to read back an OTP.",
   },
@@ -272,8 +274,10 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: "Phishing",
     titleBn: "ফিশিং (Phishing)",
     titleEn: "Phishing",
-    definitionBn: "বিশ্বস্ত প্রতিষ্ঠানের ছদ্মবেশে নকল লিংক বা বার্তার মাধ্যমে পিন, পাসওয়ার্ড বা তথ্য চুরির চেষ্টা।",
-    definitionEn: "Deceptive messages or lookalike websites designed to steal credentials or money.",
+    definitionBn:
+      "বিশ্বস্ত প্রতিষ্ঠানের ছদ্মবেশে নকল লিংক বা বার্তার মাধ্যমে পিন, পাসওয়ার্ড বা তথ্য চুরির চেষ্টা।",
+    definitionEn:
+      "Deceptive messages or lookalike websites designed to steal credentials or money.",
     exampleBn: "ভুয়া ব্যাংক লগইন পেজের লিংক পাঠানো।",
     exampleEn: "Sending a lookalike bank login link via SMS or email.",
   },
@@ -292,8 +296,10 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: "Vishing",
     titleBn: "ভিশিং (Vishing)",
     titleEn: "Vishing",
-    definitionBn: "ফোন কলের মাধ্যমে নিজেকে কর্মকর্তা দাবি করে পিন বা ওটিপি আদায়ের চেষ্টা।",
-    definitionEn: "Voice phishing where callers impersonate banks, MFS, or officials.",
+    definitionBn:
+      "ফোন কলের মাধ্যমে নিজেকে কর্মকর্তা দাবি করে পিন বা ওটিপি আদায়ের চেষ্টা।",
+    definitionEn:
+      "Voice phishing where callers impersonate banks, MFS, or officials.",
     exampleBn: "কল করে কার্ড বন্ধের ভয় দেখিয়ে পিন চাওয়া।",
     exampleEn: "A caller threatening card suspension to extract your PIN.",
   },
@@ -302,18 +308,23 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: "Social Engineering",
     titleBn: "সোশ্যাল ইঞ্জিনিয়ারিং (Social Engineering)",
     titleEn: "Social Engineering",
-    definitionBn: "ভয়, লোভ বা তাড়াহুড়ো ব্যবহার করে মানুষকে ভুল সিদ্ধান্ত নিতে প্ররোচিত করা।",
-    definitionEn: "Psychological manipulation using urgency, fear, or rewards to trick victims.",
+    definitionBn:
+      "ভয়, লোভ বা তাড়াহুড়ো ব্যবহার করে মানুষকে ভুল সিদ্ধান্ত নিতে প্ররোচিত করা।",
+    definitionEn:
+      "Psychological manipulation using urgency, fear, or rewards to trick victims.",
     exampleBn: "জরুরি অ্যাকাউন্ট বন্ধের হুমকি দিয়ে যাচাই করতে বলা।",
-    exampleEn: "Claiming an account will be blocked immediately unless verified.",
+    exampleEn:
+      "Claiming an account will be blocked immediately unless verified.",
   },
   {
     id: "gl-https",
     term: "HTTPS",
     titleBn: "HTTPS",
     titleEn: "HTTPS",
-    definitionBn: "ব্রাউজার ও ওয়েবসাইটের মধ্যকার তথ্য এনক্রিপ্ট করার পদ্ধতি; তবে এটি ওয়েবসাইটটি বৈধ হওয়ার গ্যারান্টি নয়।",
-    definitionEn: "Encrypts traffic in transit, though phishing sites can also use HTTPS.",
+    definitionBn:
+      "ব্রাউজার ও ওয়েবসাইটের মধ্যকার তথ্য এনক্রিপ্ট করার পদ্ধতি; তবে এটি ওয়েবসাইটটি বৈধ হওয়ার গ্যারান্টি নয়।",
+    definitionEn:
+      "Encrypts traffic in transit, though phishing sites can also use HTTPS.",
     exampleBn: "লিংকে তালা চিহ্ন থাকলেও ডোমেইন নাম যাচাই করা জরুরি।",
     exampleEn: "Always verify the domain name even when HTTPS is present.",
   },
@@ -332,8 +343,10 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "faq-no-red-flags",
-    questionBn: "'বড় কোনো সতর্কতা সংকেত পাওয়া যায়নি (No red flags found)' মানে কি এটি ১০০% নিরাপদ?",
-    questionEn: "Does 'No red flags found' guarantee a message or link is safe?",
+    questionBn:
+      "'বড় কোনো সতর্কতা সংকেত পাওয়া যায়নি (No red flags found)' মানে কি এটি ১০০% নিরাপদ?",
+    questionEn:
+      "Does 'No red flags found' guarantee a message or link is safe?",
     answerBn:
       "না। সজাগ কখনোই 'Safe' বা শতভাগ নিরাপত্তার গ্যারান্টি দেয় না। নতুন ধরনের প্রতারণা শনাক্ত না-ও হতে পারে—তাই সবসময় নিজে যাচাই করুন।",
     answerEn:
@@ -354,8 +367,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "faq-account",
     questionBn: "মেসেজ বা লিংক যাচাই করতে কি অ্যাকাউন্ট খুলতে হয়?",
     questionEn: "Do I need an account to check a message or link?",
-    answerBn: "না, সম্পূর্ণ বেনামে ও কোনো রেজিস্ট্রেশন ছাড়াই মেসেজ, লিংক ও রিপোর্ট করা যায়।",
-    answerEn: "No. Public checking, reporting, and learning require no registration.",
+    answerBn:
+      "না, সম্পূর্ণ বেনামে ও কোনো রেজিস্ট্রেশন ছাড়াই মেসেজ, লিংক ও রিপোর্ট করা যায়।",
+    answerEn:
+      "No. Public checking, reporting, and learning require no registration.",
     relatedHref: "/check/message",
   },
 ];
@@ -378,7 +393,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       {
         id: "b",
         textBn: "কল কেটে দেওয়া, কোড শেয়ার না করা এবং অফিশিয়াল অ্যাপে অবস্থা দেখা",
-        textEn: "Hang up, never share the OTP, and check status inside the official app",
+        textEn:
+          "Hang up, never share the OTP, and check status inside the official app",
         isCorrect: true,
       },
     ],
@@ -404,8 +420,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       },
       {
         id: "b",
-        textBn: "না, এটি একটি সাধারণ সচেতনতামূলক সতর্কবার্তা, কারণ এখানে কোড চাওয়া হয়নি",
-        textEn: "No, it is an educational warning because it does not ask you to disclose a code",
+        textBn:
+          "না, এটি একটি সাধারণ সচেতনতামূলক সতর্কবার্তা, কারণ এখানে কোড চাওয়া হয়নি",
+        textEn:
+          "No, it is an educational warning because it does not ask you to disclose a code",
         isCorrect: true,
       },
     ],
@@ -424,8 +442,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: [
       {
         id: "a",
-        textBn: "না, যেকোনো ভুয়া সাইটেও HTTPS থাকতে পারে; মূল ডোমেইন নাম যাচাই করা জরুরি",
-        textEn: "No, phishing sites can also use HTTPS; check the root domain carefully",
+        textBn:
+          "না, যেকোনো ভুয়া সাইটেও HTTPS থাকতে পারে; মূল ডোমেইন নাম যাচাই করা জরুরি",
+        textEn:
+          "No, phishing sites can also use HTTPS; check the root domain carefully",
         isCorrect: true,
       },
       {

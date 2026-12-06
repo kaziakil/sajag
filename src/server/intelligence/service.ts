@@ -1,6 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { AppError } from "@/server/errors/app-error";
-import { assertRole, type ServerSessionContext } from "@/server/security/auth-boundary";
+import {
+  assertRole,
+  type ServerSessionContext,
+} from "@/server/security/auth-boundary";
 import { INITIAL_INDICATORS, PUBLIC_SCAM_ALERTS } from "./catalog";
 import { assertIndicatorTransition, isIndicatorActive } from "./lifecycle";
 import { normaliseDomain, normaliseIndicatorUrl } from "./normalisation";
@@ -62,7 +65,11 @@ export function searchPublicIntelligence(params: {
     if (rec.status !== "published" || !isIndicatorActive(rec, now)) {
       return false;
     }
-    if (params.category && params.category !== "all" && rec.category !== params.category) {
+    if (
+      params.category &&
+      params.category !== "all" &&
+      rec.category !== params.category
+    ) {
       return false;
     }
     if (
@@ -73,7 +80,8 @@ export function searchPublicIntelligence(params: {
       return false;
     }
     if (q) {
-      const haystack = `${rec.normalisedValue} ${rec.titleBn} ${rec.titleEn} ${rec.summaryBn} ${rec.summaryEn} ${rec.category}`.toLowerCase();
+      const haystack =
+        `${rec.normalisedValue} ${rec.titleBn} ${rec.titleEn} ${rec.summaryBn} ${rec.summaryEn} ${rec.category}`.toLowerCase();
       if (!haystack.includes(q)) return false;
     }
     return true;
@@ -88,7 +96,9 @@ export function searchPublicIntelligence(params: {
   };
 }
 
-export function getPublicIndicatorById(id: string): PublicIntelligenceItem | null {
+export function getPublicIndicatorById(
+  id: string,
+): PublicIntelligenceItem | null {
   const now = new Date();
   const rec = indicatorStore.find((r) => r.id === id);
   if (!rec || rec.status !== "published" || !isIndicatorActive(rec, now)) {

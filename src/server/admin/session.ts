@@ -2,7 +2,10 @@ import "server-only";
 
 import { headers } from "next/headers";
 import { getAuth, isAuthConfigured } from "@/server/auth";
-import type { SajagRole, ServerSessionContext } from "@/server/security/auth-boundary";
+import type {
+  SajagRole,
+  ServerSessionContext,
+} from "@/server/security/auth-boundary";
 
 export async function getAdminSessionContext(): Promise<ServerSessionContext | null> {
   if (!isAuthConfigured()) {

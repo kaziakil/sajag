@@ -35,7 +35,9 @@ describe("Impact Measurement, North-Star & Guardrail Metrics (Prompt 53)", () =>
       timestamp: "2026-12-07T00:00:05Z",
     });
 
-    expect((stored as unknown as Record<string, unknown>).rawText).toBeUndefined();
+    expect(
+      (stored as unknown as Record<string, unknown>).rawText,
+    ).toBeUndefined();
 
     const summary = getImpactSummaryMetrics();
     expect(summary.completedChecks).toBe(1);

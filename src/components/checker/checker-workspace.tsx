@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ClipboardPaste, Eraser, Lock, Loader2, AlertCircle } from "lucide-react";
+import {
+  ClipboardPaste,
+  Eraser,
+  Lock,
+  Loader2,
+  AlertCircle,
+} from "lucide-react";
 import { VerdictCard } from "@/components/results/verdict-card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -291,14 +297,20 @@ export function CheckerWorkspace() {
 
             {hasPiiHint && (
               <Alert variant="warning" role="alert">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>{t.checker.piiWarning}</span>
               </Alert>
             )}
 
             {validationError && (
               <Alert id="checker-error" variant="danger" role="alert">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <div className="space-y-2">
                   <p>{validationError}</p>
                   {suggestSwitchToMessage && (
@@ -337,7 +349,10 @@ export function CheckerWorkspace() {
                 className="w-full"
               >
                 {loading && (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <Loader2
+                    className="h-4 w-4 animate-spin"
+                    aria-hidden="true"
+                  />
                 )}
                 {loading
                   ? t.checker.checking
@@ -396,7 +411,12 @@ export function CheckerWorkspace() {
               <p className="text-sm font-medium text-foreground">
                 {slowLoading ? t.checker.slowChecking : t.checker.checking}
               </p>
-              <Button type="button" size="sm" variant="ghost" onClick={handleCancel}>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={handleCancel}
+              >
                 {t.checker.cancelBtn}
               </Button>
             </div>
@@ -414,7 +434,12 @@ export function CheckerWorkspace() {
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <div className="space-y-2">
             <p>{networkError}</p>
-            <Button type="button" size="sm" variant="outline" onClick={() => handleSubmit()}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => handleSubmit()}
+            >
               {t.checker.retryBtn}
             </Button>
           </div>

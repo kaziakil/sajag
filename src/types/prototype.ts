@@ -1,15 +1,10 @@
 export type Locale = "bn" | "en";
 
 export type VerdictType =
-  | "likely_scam"
-  | "suspicious"
-  | "no_red_flags_found"
-  | "cant_tell";
+  "likely_scam" | "suspicious" | "no_red_flags_found" | "cant_tell";
 
 export type EvidenceProvenance =
-  | "verified_indicator"
-  | "pattern_detected"
-  | "unverified_report";
+  "verified_indicator" | "pattern_detected" | "unverified_report";
 
 export interface EvidenceItem {
   id: string;
@@ -46,17 +41,10 @@ export type ScamCategory =
   | "other";
 
 export type ScamChannel =
-  | "sms"
-  | "whatsapp"
-  | "facebook"
-  | "phone_call"
-  | "other";
+  "sms" | "whatsapp" | "facebook" | "phone_call" | "other";
 
 export type ModerationStatus =
-  | "pending"
-  | "needs_review"
-  | "approved"
-  | "rejected";
+  "pending" | "needs_review" | "approved" | "rejected";
 
 export interface MockReportItem {
   id: string;

@@ -90,7 +90,9 @@ export function QuickCheckSection() {
               <h3 className="text-lg font-semibold text-foreground">
                 {t.quickCheck.msgTitle}
               </h3>
-              <p className="text-sm text-text-secondary">{t.quickCheck.msgDesc}</p>
+              <p className="text-sm text-text-secondary">
+                {t.quickCheck.msgDesc}
+              </p>
             </div>
             <Button variant="default" asChild className="w-full sm:w-auto">
               <Link href="/check/message">
@@ -111,7 +113,9 @@ export function QuickCheckSection() {
               <h3 className="text-lg font-semibold text-foreground">
                 {t.quickCheck.urlTitle}
               </h3>
-              <p className="text-sm text-text-secondary">{t.quickCheck.urlDesc}</p>
+              <p className="text-sm text-text-secondary">
+                {t.quickCheck.urlDesc}
+              </p>
             </div>
             <Button variant="outline" asChild className="w-full sm:w-auto">
               <Link href="/check/url">
@@ -162,7 +166,10 @@ export function HowItWorksSection() {
 
 const VERDICT_META: Record<
   VerdictType,
-  { variant: "scam" | "suspicious" | "clear" | "unknown"; Icon: typeof ShieldAlert }
+  {
+    variant: "scam" | "suspicious" | "clear" | "unknown";
+    Icon: typeof ShieldAlert;
+  }
 > = {
   likely_scam: { variant: "scam", Icon: ShieldAlert },
   suspicious: { variant: "suspicious", Icon: AlertTriangle },
@@ -264,7 +271,9 @@ export function ReportAndPrivacySections() {
               <Flag className="h-5 w-5" aria-hidden="true" />
               <h2 className="text-lg">{t.reportCallout.heading}</h2>
             </div>
-            <p className="text-sm text-text-secondary">{t.reportCallout.body}</p>
+            <p className="text-sm text-text-secondary">
+              {t.reportCallout.body}
+            </p>
             <ul className="list-disc space-y-1.5 pl-5 text-sm text-text-secondary">
               {t.reportCallout.bullets.map((b, i) => (
                 <li key={i}>{b}</li>

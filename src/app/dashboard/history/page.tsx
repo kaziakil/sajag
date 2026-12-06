@@ -16,7 +16,8 @@ export default async function DashboardHistoryPage() {
       {items.length === 0 ? (
         <Card>
           <CardContent className="p-4 text-sm text-muted-foreground">
-            No retained check history for this account yet. Anonymous checks remain private and are not attached automatically.
+            No retained check history for this account yet. Anonymous checks
+            remain private and are not attached automatically.
           </CardContent>
         </Card>
       ) : (
@@ -25,10 +26,17 @@ export default async function DashboardHistoryPage() {
             <Card key={item.analysisId}>
               <CardContent className="flex items-center justify-between p-4 text-sm">
                 <div>
-                  <p className="font-semibold">{item.verdict} · {item.inputType}</p>
-                  <p className="text-xs text-muted-foreground">{item.summaryEn}</p>
+                  <p className="font-semibold">
+                    {item.verdict} · {item.inputType}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {item.summaryEn}
+                  </p>
                 </div>
-                <Link href={`/dashboard/history/${item.analysisId}`} className="text-xs font-semibold underline">
+                <Link
+                  href={`/dashboard/history/${item.analysisId}`}
+                  className="text-xs font-semibold underline"
+                >
                   View
                 </Link>
               </CardContent>

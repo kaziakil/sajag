@@ -83,7 +83,10 @@ describe("Verdict Engine, Risk Classification & Calibration Foundation (Prompt 3
       assessmentId: "url-1",
       detection: runRuleEngine({
         inputType: "url",
-        preprocessed: preprocessUrl("https://bit.ly/3xyz", "https://bit.ly/3xyz"),
+        preprocessed: preprocessUrl(
+          "https://bit.ly/3xyz",
+          "https://bit.ly/3xyz",
+        ),
       }),
       inputType: "url",
     });
@@ -106,12 +109,17 @@ describe("Verdict Engine, Risk Classification & Calibration Foundation (Prompt 3
       assessmentId: "url-3",
       detection: runRuleEngine({
         inputType: "url",
-        preprocessed: preprocessUrl("http://example.com/info", "http://example.com/info"),
+        preprocessed: preprocessUrl(
+          "http://example.com/info",
+          "http://example.com/info",
+        ),
       }),
       inputType: "url",
     });
     expect(plainHttp.verdict).toBe("no_red_flags_found");
-    expect(plainHttp.limitationsEn.join(" ")).toMatch(/never be treated as a guarantee/i);
+    expect(plainHttp.limitationsEn.join(" ")).toMatch(
+      /never be treated as a guarantee/i,
+    );
   });
 
   it("never outputs retired Safe/Review/Refer labels or arbitrary scam percentages", async () => {
@@ -161,7 +169,9 @@ describe("Verdict Engine, Risk Classification & Calibration Foundation (Prompt 3
       reason: "Regression verification",
       updates: { urlLikelyScamMinHighSeveritySignals: 2 },
     });
-    expect(getClassificationPolicy().urlLikelyScamMinHighSeveritySignals).toBe(2);
+    expect(getClassificationPolicy().urlLikelyScamMinHighSeveritySignals).toBe(
+      2,
+    );
     expect(getPolicyAuditTrail().length).toBeGreaterThanOrEqual(1);
   });
 
@@ -214,7 +224,11 @@ describe("Verdict Engine, Risk Classification & Calibration Foundation (Prompt 3
     const badReq = new NextRequest("http://localhost:3000/api/v1/feedback", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ analysisId: "bad-id", decisionOutcome: "confirmed", helpful: true }),
+      body: JSON.stringify({
+        analysisId: "bad-id",
+        decisionOutcome: "confirmed",
+        helpful: true,
+      }),
     });
     expect((await feedbackPost(badReq)).status).toBe(400);
 

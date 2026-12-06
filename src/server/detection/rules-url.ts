@@ -1,6 +1,9 @@
 import type { DetectionRule } from "./types";
 
-const OFFICIAL_BRAND_DOMAINS: Array<{ brand: string; officialRoots: string[] }> = [
+const OFFICIAL_BRAND_DOMAINS: Array<{
+  brand: string;
+  officialRoots: string[];
+}> = [
   { brand: "bkash", officialRoots: ["bkash.com"] },
   { brand: "nagad", officialRoots: ["nagad.com.bd"] },
   { brand: "rocket", officialRoots: ["dutchbanglabank.com"] },
@@ -10,7 +13,8 @@ const OFFICIAL_BRAND_DOMAINS: Array<{ brand: string; officialRoots: string[] }> 
   { brand: "citybank", officialRoots: ["thecitybank.com"] },
 ];
 
-const CREDENTIAL_PATH_RE = /(?:login|signin|verify|otp|pin|password|kyc|update-account)/i;
+const CREDENTIAL_PATH_RE =
+  /(?:login|signin|verify|otp|pin|password|kyc|update-account)/i;
 
 function isOfficialDomain(hostname: string, officialRoots: string[]): boolean {
   return officialRoots.some(
@@ -19,10 +23,7 @@ function isOfficialDomain(hostname: string, officialRoots: string[]): boolean {
 }
 
 function hasExactBrandLabel(hostname: string, brand: string): boolean {
-  const tokens = hostname
-    .toLowerCase()
-    .split(/[.-]/)
-    .filter(Boolean);
+  const tokens = hostname.toLowerCase().split(/[.-]/).filter(Boolean);
   return tokens.includes(brand);
 }
 
@@ -30,7 +31,8 @@ export const URL_RULES: DetectionRule[] = [
   {
     id: "URL-IP-001",
     name: "IP-Address Literal Hostname",
-    description: "Flags URLs using raw IPv4 or IPv6 addresses instead of domain names.",
+    description:
+      "Flags URLs using raw IPv4 or IPv6 addresses instead of domain names.",
     category: "phishing_url",
     inputType: "url",
     languages: ["any"],
@@ -49,7 +51,8 @@ export const URL_RULES: DetectionRule[] = [
       return {
         signalId: "SIG-URL-IP-HOST",
         matchedPatternCategory: "ip_literal_host",
-        nonSensitiveContext: "Hostname is a raw IP literal rather than a domain name.",
+        nonSensitiveContext:
+          "Hostname is a raw IP literal rather than a domain name.",
         dedupKey: "SIG-URL-IP-HOST",
         explanationBn:
           "লিংকটিতে ডোমেইন নামের পরিবর্তে সরাসরি আইপি (IP) ঠিকানা ব্যবহার করা হয়েছে।",
@@ -176,7 +179,8 @@ export const URL_RULES: DetectionRule[] = [
     evaluate(ctx) {
       if (ctx.inputType !== "url") return null;
       const parsed = new URL(ctx.preprocessed.canonicalUrl);
-      const hasSensitiveParam = ctx.preprocessed.sensitiveQueryParams.length > 0;
+      const hasSensitiveParam =
+        ctx.preprocessed.sensitiveQueryParams.length > 0;
       const hasCredPath = CREDENTIAL_PATH_RE.test(parsed.pathname);
       if (!hasSensitiveParam && !hasCredPath) return null;
 
@@ -230,8 +234,7 @@ export const URL_RULES: DetectionRule[] = [
           "লিংকটি একটি সংক্ষিপ্ত (Shortened) ইউআরএল, যা ক্লিক করার আগে আসল গন্তব্য আড়াল করে।",
         explanationEn:
           "This is a shortened URL that conceals the final destination domain.",
-        whyItMattersBn:
-          "আসল ডোমেইন লুকাতে অনেক সময় সংক্ষিপ্ত লিংক ব্যবহার করা হয়।",
+        whyItMattersBn: "আসল ডোমেইন লুকাতে অনেক সময় সংক্ষিপ্ত লিংক ব্যবহার করা হয়।",
         whyItMattersEn:
           "Shortened links prevent you from inspecting the true destination domain beforehand.",
         limitationBn:
@@ -282,8 +285,7 @@ export const URL_RULES: DetectionRule[] = [
           "জটিল বা বিভ্রান্তিকর লিংক কাঠামো ব্যবহার করে আসল ডোমেইন আড়াল করার চেষ্টা করা হতে পারে।",
         whyItMattersEn:
           "Complex URL structures can obscure the true host from casual inspection.",
-        limitationBn:
-          "কিছু বৈধ ক্লাউড বা ডকুমেন্ট লিংকেও এমন গঠন থাকতে পারে।",
+        limitationBn: "কিছু বৈধ ক্লাউড বা ডকুমেন্ট লিংকেও এমন গঠন থাকতে পারে।",
         limitationEn:
           "Some legitimate cloud and tracking URLs also exhibit complex structures.",
       };
@@ -311,7 +313,8 @@ export const URL_RULES: DetectionRule[] = [
       return {
         signalId: "SIG-URL-REDIRECT-PARAM",
         matchedPatternCategory: "redirect_query_param",
-        nonSensitiveContext: "URL contains a redirect or next-destination parameter.",
+        nonSensitiveContext:
+          "URL contains a redirect or next-destination parameter.",
         dedupKey: "SIG-URL-REDIRECT-PARAM",
         explanationBn:
           "লিংকটিতে রিডাইরেক্ট (Redirect) প্যারামিটার রয়েছে, যা অন্য ঠিকানায় নিয়ে যেতে পারে।",
@@ -321,8 +324,7 @@ export const URL_RULES: DetectionRule[] = [
           "ওপেন রিডাইরেক্ট ব্যবহার করে বিশ্বস্ত ডোমেইনের আড়ালে অন্য সাইটে পাঠানো সম্ভব।",
         whyItMattersEn:
           "Redirect parameters can sometimes forward users away from an expected domain.",
-        limitationBn:
-          "স্বাভাবিক লগইন প্রক্রিয়াতেও redirect প্যারামিটার ব্যবহৃত হয়।",
+        limitationBn: "স্বাভাবিক লগইন প্রক্রিয়াতেও redirect প্যারামিটার ব্যবহৃত হয়।",
         limitationEn:
           "Redirect parameters are standard in legitimate sign-in flows.",
       };
@@ -354,8 +356,7 @@ export const URL_RULES: DetectionRule[] = [
         dedupKey: "SIG-URL-UNENCRYPTED",
         explanationBn:
           "লিংকটি এনক্রিপ্টেড নয় (HTTPS-এর বদলে সাধারণ HTTP ব্যবহার করছে)।",
-        explanationEn:
-          "The URL uses unencrypted HTTP instead of HTTPS.",
+        explanationEn: "The URL uses unencrypted HTTP instead of HTTPS.",
         whyItMattersBn:
           "এনক্রিপশন না থাকায় এই ঠিকানায় কোনো তথ্য দিলে তা নিরাপদ থাকে না।",
         whyItMattersEn:

@@ -82,7 +82,9 @@ describe("Unified Analysis Orchestrator", () => {
 
 describe("Analysis Status & Result Retrieval Endpoints", () => {
   it("returns 400 VALIDATION_ERROR on invalid UUID for /status", async () => {
-    const req = new NextRequest("http://localhost:3000/api/v1/analysis/not-a-uuid/status");
+    const req = new NextRequest(
+      "http://localhost:3000/api/v1/analysis/not-a-uuid/status",
+    );
     const res = await getAnalysisStatus(req, {
       params: Promise.resolve({ id: "not-a-uuid" }),
     });
@@ -94,7 +96,9 @@ describe("Analysis Status & Result Retrieval Endpoints", () => {
 
   it("returns 503 SERVICE_UNAVAILABLE on valid UUID for /status when DB is unconfigured", async () => {
     const validUuid = "550e8400-e29b-41d4-a716-446655440000";
-    const req = new NextRequest(`http://localhost:3000/api/v1/analysis/${validUuid}/status`);
+    const req = new NextRequest(
+      `http://localhost:3000/api/v1/analysis/${validUuid}/status`,
+    );
     const res = await getAnalysisStatus(req, {
       params: Promise.resolve({ id: validUuid }),
     });
@@ -117,7 +121,9 @@ describe("Analysis Status & Result Retrieval Endpoints", () => {
 
   it("returns 503 SERVICE_UNAVAILABLE on valid UUID for /results when DB is unconfigured", async () => {
     const validUuid = "550e8400-e29b-41d4-a716-446655440000";
-    const req = new NextRequest(`http://localhost:3000/api/v1/results/${validUuid}`);
+    const req = new NextRequest(
+      `http://localhost:3000/api/v1/results/${validUuid}`,
+    );
     const res = await getAnalysisResult(req, {
       params: Promise.resolve({ id: validUuid }),
     });

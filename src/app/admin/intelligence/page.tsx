@@ -21,7 +21,8 @@ export default async function AdminIntelligencePage() {
       <Card>
         <CardContent className="space-y-2 p-4 text-sm">
           <p className="text-muted-foreground">
-            Active published indicators: {intel.total}. Separation of duties is enforced for all verification and publication transitions.
+            Active published indicators: {intel.total}. Separation of duties is
+            enforced for all verification and publication transitions.
           </p>
         </CardContent>
       </Card>

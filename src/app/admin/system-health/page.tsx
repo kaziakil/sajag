@@ -13,7 +13,11 @@ export default async function AdminSystemHealthPage() {
   const health = getPlatformHealthStatus(session);
 
   return (
-    <AdminShell title="Platform Operations & System Health" role={session.role} roleLabel={session.role}>
+    <AdminShell
+      title="Platform Operations & System Health"
+      role={session.role}
+      roleLabel={session.role}
+    >
       <Card>
         <CardContent className="space-y-2 p-4 font-mono text-xs">
           <p>API Status: {health.apiStatus}</p>

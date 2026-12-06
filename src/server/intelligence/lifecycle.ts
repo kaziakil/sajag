@@ -1,8 +1,5 @@
 import { AppError } from "@/server/errors/app-error";
-import type {
-  IndicatorLifecycleState,
-  InternalIndicatorRecord,
-} from "./types";
+import type { IndicatorLifecycleState, InternalIndicatorRecord } from "./types";
 
 export const ALLOWED_INDICATOR_TRANSITIONS: Record<
   IndicatorLifecycleState,

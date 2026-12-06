@@ -30,7 +30,8 @@ export function AdminQueueClient({
       {!metrics.storageConfigured && (
         <Alert variant="warning" role="status">
           <p className="text-xs">
-            Live PostgreSQL report queue storage is unconfigured (`DEC-012`). Report queue counts are shown as unavailable rather than zero.
+            Live PostgreSQL report queue storage is unconfigured (`DEC-012`).
+            Report queue counts are shown as unavailable rather than zero.
           </p>
         </Alert>
       )}
@@ -38,7 +39,9 @@ export function AdminQueueClient({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Reports Awaiting Review</p>
+            <p className="text-xs text-muted-foreground">
+              Reports Awaiting Review
+            </p>
             <p className="text-2xl font-bold text-foreground">
               {metrics.reportsAwaitingReview ?? "Unavailable"}
             </p>
@@ -46,7 +49,9 @@ export function AdminQueueClient({
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Verified Published Indicators</p>
+            <p className="text-xs text-muted-foreground">
+              Verified Published Indicators
+            </p>
             <p className="text-2xl font-bold text-foreground">
               {metrics.verifiedPublishedIndicators}
             </p>

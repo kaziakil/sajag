@@ -31,7 +31,9 @@ export function UrlCheckerForm() {
   const [validationError, setValidationError] = useState<string | null>(null);
   const [pasteHint, setPasteHint] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [enginePendingNotice, setEnginePendingNotice] = useState<string | null>(null);
+  const [enginePendingNotice, setEnginePendingNotice] = useState<string | null>(
+    null,
+  );
   const [assessment, setAssessment] = useState<VerdictAssessment | null>(null);
   const [networkError, setNetworkError] = useState<string | null>(null);
 
@@ -200,7 +202,10 @@ export function UrlCheckerForm() {
 
             {isUnencryptedHttp && (
               <Alert variant="warning" role="note">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>
                   {locale === "bn"
                     ? "এই লিংকটি অনিরাপদ http:// ব্যবহার করছে (এনক্রিপ্টেড নয়)।"
@@ -211,7 +216,10 @@ export function UrlCheckerForm() {
 
             {sensitiveParams.length > 0 && (
               <Alert variant="warning" role="alert">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>
                   {locale === "bn"
                     ? `সতর্কতা: এই লিংকে ব্যক্তিগত বা সেশন প্যারামিটার (${sensitiveParams.join(", ")}) থাকতে পারে—জমা দেওয়ার আগে যাচাই করুন।`
@@ -222,7 +230,10 @@ export function UrlCheckerForm() {
 
             {validationError && (
               <Alert id="url-checker-error" variant="danger" role="alert">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>{validationError}</span>
               </Alert>
             )}
@@ -248,7 +259,10 @@ export function UrlCheckerForm() {
                 className="flex-1"
               >
                 {submitting && (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <Loader2
+                    className="h-4 w-4 animate-spin"
+                    aria-hidden="true"
+                  />
                 )}
                 {submitting ? t.checker.checking : t.checker.submitUrl}
               </Button>

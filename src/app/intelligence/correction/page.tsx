@@ -80,7 +80,10 @@ function CorrectionFormContent() {
 
       {correctionId ? (
         <Alert variant="success" role="status">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <CheckCircle2
+            className="mt-0.5 h-5 w-5 shrink-0"
+            aria-hidden="true"
+          />
           <div className="space-y-2 text-sm">
             <p className="font-semibold">
               {isBn
@@ -88,7 +91,10 @@ function CorrectionFormContent() {
                 : "Your correction request has been recorded for review."}
             </p>
             <p className="font-mono text-xs">Ref: {correctionId}</p>
-            <Link href="/intelligence" className="underline font-semibold block">
+            <Link
+              href="/intelligence"
+              className="underline font-semibold block"
+            >
               {isBn ? "ডিরেক্টরিতে ফিরে যান" : "Back to Directory"}
             </Link>
           </div>
@@ -98,7 +104,10 @@ function CorrectionFormContent() {
           <CardContent className="p-5">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="corr-id" className="block text-sm font-semibold">
+                <label
+                  htmlFor="corr-id"
+                  className="block text-sm font-semibold"
+                >
                   {isBn ? "ইন্ডিকেটর আইডি" : "Indicator ID"}
                 </label>
                 <input
@@ -110,7 +119,10 @@ function CorrectionFormContent() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="corr-reason" className="block text-sm font-semibold">
+                <label
+                  htmlFor="corr-reason"
+                  className="block text-sm font-semibold"
+                >
                   {isBn ? "কারণ" : "Reason"}
                 </label>
                 <select
@@ -120,14 +132,21 @@ function CorrectionFormContent() {
                   className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
                 >
                   <option value="inaccurate">Inaccurate details</option>
-                  <option value="resolved_or_expired">Resolved or expired</option>
-                  <option value="legitimate_entity">Legitimate service / false positive</option>
+                  <option value="resolved_or_expired">
+                    Resolved or expired
+                  </option>
+                  <option value="legitimate_entity">
+                    Legitimate service / false positive
+                  </option>
                   <option value="privacy_concern">Privacy concern</option>
                 </select>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="corr-exp" className="block text-sm font-semibold">
+                <label
+                  htmlFor="corr-exp"
+                  className="block text-sm font-semibold"
+                >
                   {isBn ? "বিস্তারিত ব্যাখ্যা" : "Explanation"}
                 </label>
                 <textarea
@@ -141,7 +160,10 @@ function CorrectionFormContent() {
 
               {error && (
                 <Alert variant="danger" role="alert">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span className="text-sm">{error}</span>
                 </Alert>
               )}
@@ -165,7 +187,9 @@ function CorrectionFormContent() {
 
 export default function IntelligenceCorrectionPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-sm">Loading...</div>}>
+    <Suspense
+      fallback={<div className="p-8 text-center text-sm">Loading...</div>}
+    >
       <CorrectionFormContent />
     </Suspense>
   );

@@ -17,11 +17,16 @@ import { normaliseUnicodePreserveSignals } from "./unicode";
 export function preprocessMessage(rawInput: string): PreprocessedMessage {
   const start = performance.now();
 
-  const { normalisedText, anomalies } = normaliseUnicodePreserveSignals(rawInput);
-  const { language, scriptDistribution } = identifyLanguageAndScript(normalisedText);
+  const { normalisedText, anomalies } =
+    normaliseUnicodePreserveSignals(rawInput);
+  const { language, scriptDistribution } =
+    identifyLanguageAndScript(normalisedText);
   const { redactedText, redactedCount, categories } =
     detectAndRedactSensitiveInfo(normalisedText);
-  const structuralFeatures = extractStructuralFeatures(normalisedText, anomalies);
+  const structuralFeatures = extractStructuralFeatures(
+    normalisedText,
+    anomalies,
+  );
   const entities = extractCandidateEntities(normalisedText);
 
   const warnings: string[] = [];

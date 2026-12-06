@@ -37,7 +37,9 @@ export function recordPrivacySafeImpactEvent(
     event: input.event,
     channel: input.channel,
     language: input.language,
-    ...(input.decisionOutcome ? { decisionOutcome: input.decisionOutcome } : {}),
+    ...(input.decisionOutcome
+      ? { decisionOutcome: input.decisionOutcome }
+      : {}),
     ...(input.verdict ? { verdict: input.verdict } : {}),
     timestamp: input.timestamp || new Date().toISOString(),
   };
@@ -46,7 +48,9 @@ export function recordPrivacySafeImpactEvent(
 }
 
 export function getImpactSummaryMetrics() {
-  const resultsViewed = impactEvents.filter((e) => e.event === "result_viewed").length;
+  const resultsViewed = impactEvents.filter(
+    (e) => e.event === "result_viewed",
+  ).length;
   const feedbackResponses = impactEvents.filter(
     (e) => e.event === "feedback_submitted" && e.decisionOutcome !== undefined,
   );

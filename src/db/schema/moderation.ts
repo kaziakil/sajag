@@ -16,7 +16,9 @@ export const moderationActions = pgTable(
     fromState: text("from_state").notNull(),
     toState: text("to_state").notNull(),
     reason: text("reason").notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [
     index("idx_moderation_target").on(t.targetType, t.targetId, t.createdAt),

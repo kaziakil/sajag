@@ -31,7 +31,9 @@ describe("Security Hardening, Headers, RBAC & Recovery (Prompt 43)", () => {
     expect(keys).toContain("Strict-Transport-Security");
     expect(keys).toContain("Content-Security-Policy");
 
-    const csp = globalRule?.headers.find((h) => h.key === "Content-Security-Policy")?.value;
+    const csp = globalRule?.headers.find(
+      (h) => h.key === "Content-Security-Policy",
+    )?.value;
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("object-src 'none'");
 
@@ -47,7 +49,9 @@ describe("Security Hardening, Headers, RBAC & Recovery (Prompt 43)", () => {
     expect(errRes.headers.get("Cache-Control")).toBe("no-store");
 
     const internalErr = toSafeErrorResponse(
-      new Error("FATAL: password authentication failed for user postgres at 10.0.0.5"),
+      new Error(
+        "FATAL: password authentication failed for user postgres at 10.0.0.5",
+      ),
     );
     const body = await internalErr.json();
     expect(internalErr.status).toBe(500);

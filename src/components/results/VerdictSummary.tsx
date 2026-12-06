@@ -77,7 +77,10 @@ export function VerdictSummary({ assessment, locale }: VerdictSummaryProps) {
   const meta = VERDICT_PRESENTATION[assessment.verdict];
 
   return (
-    <section aria-label={isBn ? "মূল্যায়নের সারসংক্ষেপ" : "Verdict summary"} className="space-y-3">
+    <section
+      aria-label={isBn ? "মূল্যায়নের সারসংক্ষেপ" : "Verdict summary"}
+      className="space-y-3"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
           className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm font-semibold ${meta.badgeClass}`}

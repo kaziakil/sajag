@@ -12,7 +12,11 @@ export default async function AdminProtectedPage() {
   const notifications = listAdminNotificationsForRole(session.role);
 
   return (
-    <AdminShell title="Operations Overview" role={session.role} roleLabel={session.role}>
+    <AdminShell
+      title="Operations Overview"
+      role={session.role}
+      roleLabel={session.role}
+    >
       <AdminQueueClient
         staffId={session.userId}
         role={session.role}

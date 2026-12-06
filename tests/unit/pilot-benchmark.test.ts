@@ -27,14 +27,16 @@ const PHASE_A_ALPHA_SCENARIOS: PilotSyntheticScenario[] = [
     language: "bangla",
     inputType: "message",
     expectedPositive: false,
-    input: "ব্যাংক থেকে জানানো যাচ্ছে যে আপনার মাসিক স্টেটমেন্ট ইমেইলে পাঠানো হয়েছে।",
+    input:
+      "ব্যাংক থেকে জানানো যাচ্ছে যে আপনার মাসিক স্টেটমেন্ট ইমেইলে পাঠানো হয়েছে।",
   },
   {
     id: "PA-03",
     language: "banglish",
     inputType: "message",
     expectedPositive: true,
-    input: "Apnar Nagad account block hoye gese, urgent verify korte pin ar otp code pathan.",
+    input:
+      "Apnar Nagad account block hoye gese, urgent verify korte pin ar otp code pathan.",
   },
   {
     id: "PA-04",
@@ -48,28 +50,32 @@ const PHASE_A_ALPHA_SCENARIOS: PilotSyntheticScenario[] = [
     language: "english",
     inputType: "message",
     expectedPositive: true,
-    input: "Congratulations! You won 100,000 BDT prize. Send processing fee via bKash immediately.",
+    input:
+      "Congratulations! You won 100,000 BDT prize. Send processing fee via bKash immediately.",
   },
   {
     id: "PA-06",
     language: "english",
     inputType: "message",
     expectedPositive: false,
-    input: "Your parcel #BD1042 has arrived at the Dhaka hub and will be delivered today.",
+    input:
+      "Your parcel #BD1042 has arrived at the Dhaka hub and will be delivered today.",
   },
   {
     id: "PA-07",
     language: "mixed",
     inputType: "message",
     expectedPositive: true,
-    input: "Urgent: আপনার bKash account verify করতে https://verify-bkash.example.com এ OTP দিন।",
+    input:
+      "Urgent: আপনার bKash account verify করতে https://verify-bkash.example.com এ OTP দিন।",
   },
   {
     id: "PA-08",
     language: "mixed",
     inputType: "message",
     expectedPositive: false,
-    input: "আগামীকাল সকাল ১১টায় project review meeting হবে, link calendar এ আছে।",
+    input:
+      "আগামীকাল সকাল ১১টায় project review meeting হবে, link calendar এ আছে।",
   },
   {
     id: "PA-09",

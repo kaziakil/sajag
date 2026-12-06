@@ -4,7 +4,9 @@ import { parseClientEnv, parseServerEnv } from "@/config/env";
 
 describe("Environment validation", () => {
   it("accepts valid client environment defaults", () => {
-    const env = parseClientEnv({ NEXT_PUBLIC_APP_URL: "https://sajag.example" });
+    const env = parseClientEnv({
+      NEXT_PUBLIC_APP_URL: "https://sajag.example",
+    });
     expect(env.NEXT_PUBLIC_APP_URL).toBe("https://sajag.example");
   });
 

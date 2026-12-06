@@ -1,0 +1,12 @@
+.next
+out
+build
+coverage
+playwright-report
+test-results
+node_modules
+android-app
+docs
+ml
+pnpm-lock.yaml
+*.md

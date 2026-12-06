@@ -1,4 +1,12 @@
-import { boolean, index, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  index,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
 
 export const consentPurposeEnum = pgEnum("consent_purpose", [
   "moderation_review",
@@ -13,7 +21,9 @@ export const consentRecords = pgTable(
     purpose: consentPurposeEnum("purpose").notNull(),
     policyVersion: text("policy_version").notNull(),
     granted: boolean("granted").notNull(),
-    grantedAt: timestamp("granted_at", { withTimezone: true }).defaultNow().notNull(),
+    grantedAt: timestamp("granted_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
     withdrawnAt: timestamp("withdrawn_at", { withTimezone: true }),
   },
   (t) => [index("idx_consent_subject_purpose").on(t.subjectRef, t.purpose)],

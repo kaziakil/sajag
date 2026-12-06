@@ -32,16 +32,20 @@ export function listPublishedAwareness(params?: {
       return false;
     }
     if (q) {
-      const hay = `${art.titleBn} ${art.titleEn} ${art.summaryBn} ${art.summaryEn} ${art.category}`.toLowerCase();
+      const hay =
+        `${art.titleBn} ${art.titleEn} ${art.summaryBn} ${art.summaryEn} ${art.category}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 }
 
-export function getPublishedArticleBySlug(slug: string): AwarenessArticle | null {
+export function getPublishedArticleBySlug(
+  slug: string,
+): AwarenessArticle | null {
   return (
-    articleStore.find((a) => a.slug === slug && a.status === "published") ?? null
+    articleStore.find((a) => a.slug === slug && a.status === "published") ??
+    null
   );
 }
 

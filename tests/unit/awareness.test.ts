@@ -17,11 +17,15 @@ describe("Awareness & Education Centre (Prompt 39)", () => {
   it("lists only published articles and hides draft content from public search and sitemap", () => {
     const published = listPublishedAwareness();
     expect(published.length).toBeGreaterThanOrEqual(5);
-    expect(published.some((a) => a.slug === "internal-unpublished-draft-guide")).toBe(
-      false,
-    );
-    expect(getPublishedArticleBySlug("internal-unpublished-draft-guide")).toBeNull();
-    expect(getPublishedArticleBySlug("mfs-account-suspension-scam")).not.toBeNull();
+    expect(
+      published.some((a) => a.slug === "internal-unpublished-draft-guide"),
+    ).toBe(false);
+    expect(
+      getPublishedArticleBySlug("internal-unpublished-draft-guide"),
+    ).toBeNull();
+    expect(
+      getPublishedArticleBySlug("mfs-account-suspension-scam"),
+    ).not.toBeNull();
 
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
@@ -29,9 +33,9 @@ describe("Awareness & Education Centre (Prompt 39)", () => {
     expect(urls.some((u) => u.endsWith("/learn/quizzes"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/learn/glossary"))).toBe(true);
     expect(urls.some((u) => u.endsWith("/learn/faq"))).toBe(true);
-    expect(urls.some((u) => u.includes("internal-unpublished-draft-guide"))).toBe(
-      false,
-    );
+    expect(
+      urls.some((u) => u.includes("internal-unpublished-draft-guide")),
+    ).toBe(false);
   });
 
   it("supports glossary search, FAQ, and quizzes including legitimate examples", () => {
@@ -45,7 +49,11 @@ describe("Awareness & Education Centre (Prompt 39)", () => {
   it("enforces RBAC and reference checks when publishing awareness content", () => {
     expect(() =>
       publishAwarenessArticle({
-        session: { userId: "u1", role: "authenticated_user", mfaVerified: false },
+        session: {
+          userId: "u1",
+          role: "authenticated_user",
+          mfaVerified: false,
+        },
         articleId: "aw-draft-999",
       }),
     ).toThrow();

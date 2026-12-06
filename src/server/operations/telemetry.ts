@@ -1,10 +1,7 @@
 import "server-only";
 
 export type OperationalVerdict =
-  | "likely_scam"
-  | "suspicious"
-  | "no_red_flags_found"
-  | "cant_tell";
+  "likely_scam" | "suspicious" | "no_red_flags_found" | "cant_tell";
 
 interface OpsCounters {
   totalRequests: number;
@@ -59,12 +56,15 @@ export function recordOperationalEvent(params: {
 export function getOperationalSloSnapshot() {
   const sorted = [...counters.latenciesMs].sort((a, b) => a - b);
   const p95Index =
-    sorted.length > 0 ? Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95)) : 0;
+    sorted.length > 0
+      ? Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))
+      : 0;
   const p95LatencyMs = sorted[p95Index] ?? 0;
 
   const availabilityRatio =
     counters.totalRequests > 0
-      ? (counters.totalRequests - counters.failedRequests) / counters.totalRequests
+      ? (counters.totalRequests - counters.failedRequests) /
+        counters.totalRequests
       : 1;
 
   const cantTellRatio =
@@ -79,8 +79,10 @@ export function getOperationalSloSnapshot() {
     analysisFailed: counters.analysisFailed,
     mlFallbacks: counters.mlFallbacks,
     availabilityRatio,
-    errorBudgetBreached: availabilityRatio < 0.995 && counters.totalRequests >= 20,
-    cantTellSurgeAlert: cantTellRatio > 0.25 && counters.analysisCompleted >= 10,
+    errorBudgetBreached:
+      availabilityRatio < 0.995 && counters.totalRequests >= 20,
+    cantTellSurgeAlert:
+      cantTellRatio > 0.25 && counters.analysisCompleted >= 10,
     p95LatencyMs,
     verdicts: { ...counters.verdicts },
   };

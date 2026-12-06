@@ -20,7 +20,9 @@ export default async function DashboardNotificationsPage() {
       <Card>
         <CardContent className="space-y-2 p-4 text-xs text-muted-foreground">
           <p>
-            Preferences: Report Updates ({String(prefs.reportUpdates)}) · Security Alerts ({String(prefs.securityAlerts)}) · Email ({String(prefs.emailEnabled)})
+            Preferences: Report Updates ({String(prefs.reportUpdates)}) ·
+            Security Alerts ({String(prefs.securityAlerts)}) · Email (
+            {String(prefs.emailEnabled)})
           </p>
         </CardContent>
       </Card>

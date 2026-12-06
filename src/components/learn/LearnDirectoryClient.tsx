@@ -40,13 +40,18 @@ export function LearnDirectoryClient({
   const filtered = articles.filter((art) => {
     if (contentType !== "all" && art.contentType !== contentType) return false;
     if (q) {
-      const hay = `${art.titleBn} ${art.titleEn} ${art.summaryBn} ${art.summaryEn} ${art.category}`.toLowerCase();
+      const hay =
+        `${art.titleBn} ${art.titleEn} ${art.summaryBn} ${art.summaryEn} ${art.category}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  const filters: Array<{ id: AwarenessContentType | "all"; bn: string; en: string }> = [
+  const filters: Array<{
+    id: AwarenessContentType | "all";
+    bn: string;
+    en: string;
+  }> = [
     { id: "all", bn: "সব গাইড", en: "All" },
     { id: "scam_category", bn: "প্রতারণার ধরন", en: "Scam Types" },
     { id: "safety_guide", bn: "সুরক্ষা গাইড", en: "Safety Guides" },
@@ -99,12 +104,18 @@ export function LearnDirectoryClient({
       </header>
 
       {alerts.length > 0 && (
-        <section aria-label={isBn ? "সাম্প্রতিক সতর্কতা" : "Latest scam alerts"} className="space-y-3">
+        <section
+          aria-label={isBn ? "সাম্প্রতিক সতর্কতা" : "Latest scam alerts"}
+          className="space-y-3"
+        >
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-foreground">
               {isBn ? "সাম্প্রতিক যাচাইকৃত সতর্কতা" : "Latest Verified Scam Alerts"}
             </h2>
-            <Link href="/intelligence" className="text-xs font-semibold underline">
+            <Link
+              href="/intelligence"
+              className="text-xs font-semibold underline"
+            >
               {isBn ? "সব দেখুন" : "View directory"}
             </Link>
           </div>
@@ -126,7 +137,10 @@ export function LearnDirectoryClient({
         </section>
       )}
 
-      <section aria-label={isBn ? "জ্ঞানকোষ অনুসন্ধান" : "Knowledge base"} className="space-y-4">
+      <section
+        aria-label={isBn ? "জ্ঞানকোষ অনুসন্ধান" : "Knowledge base"}
+        className="space-y-4"
+      >
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px]">
             <Search
@@ -167,7 +181,10 @@ export function LearnDirectoryClient({
 
         <div className="grid gap-4 md:grid-cols-2">
           {filtered.map((art) => (
-            <Card key={art.id} className="hover:border-primary/50 transition-colors">
+            <Card
+              key={art.id}
+              className="hover:border-primary/50 transition-colors"
+            >
               <CardContent className="space-y-2 p-5">
                 <span className="font-mono text-[11px] uppercase text-muted-foreground">
                   {art.contentType} · {art.lastReviewedAt}

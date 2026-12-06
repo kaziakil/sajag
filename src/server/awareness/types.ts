@@ -7,10 +7,7 @@ export type ContentLifecycleStatus =
   | "archived";
 
 export type AwarenessContentType =
-  | "scam_category"
-  | "safety_guide"
-  | "explainer"
-  | "incident_response";
+  "scam_category" | "safety_guide" | "explainer" | "incident_response";
 
 export interface AwarenessArticle {
   id: string;

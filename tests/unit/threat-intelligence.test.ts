@@ -71,7 +71,9 @@ describe("Threat Intelligence Platform (Prompt 35)", () => {
     ).toBe("intel-phish-domain-002");
 
     expect(
-      ThreatIntelligenceService.lookupDomain("unverified-candidate.example.org"),
+      ThreatIntelligenceService.lookupDomain(
+        "unverified-candidate.example.org",
+      ),
     ).toBeNull();
     expect(
       ThreatIntelligenceService.lookupDomain("expired-phish.example.net"),

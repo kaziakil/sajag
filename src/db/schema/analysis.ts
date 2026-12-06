@@ -37,14 +37,22 @@ export const analysisRecords = pgTable(
     inputType: inputTypeEnum("input_type").notNull(),
     detectedLang: text("detected_lang").notNull(),
     verdict: verdictEnum("verdict").notNull(),
-    rulesetVersionId: uuid("ruleset_version_id").references(() => rulesetVersions.id, {
-      onDelete: "restrict",
-    }),
-    modelVersionId: uuid("model_version_id").references(() => modelVersions.id, {
-      onDelete: "restrict",
-    }),
+    rulesetVersionId: uuid("ruleset_version_id").references(
+      () => rulesetVersions.id,
+      {
+        onDelete: "restrict",
+      },
+    ),
+    modelVersionId: uuid("model_version_id").references(
+      () => modelVersions.id,
+      {
+        onDelete: "restrict",
+      },
+    ),
     latencyMs: integer("latency_ms").notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [
     check("chk_analysis_latency_non_negative", sql`${t.latencyMs} >= 0`),
@@ -63,7 +71,9 @@ export const detectionSignals = pgTable(
     engine: text("engine").notNull(), // 'rules_v1' | 'url_static' | 'intel_lookup'
     severity: text("severity").notNull(), // 'high' | 'medium' | 'low'
     verificationStatus: text("verification_status").notNull(), // 'verified' | 'pattern_detected'
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [index("idx_signals_analysis_id").on(t.analysisId)],
 );
@@ -79,7 +89,9 @@ export const userFeedback = pgTable(
     helpful: boolean("helpful").notNull(),
     category: text("category"),
     redactedNote: text("redacted_note"),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [
     check(

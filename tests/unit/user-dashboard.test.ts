@@ -69,9 +69,13 @@ describe("User Dashboard, Ownership Security & Privacy Controls (Prompt 40)", ()
       slugOrId: "mfs-account-suspension-scam",
     });
 
-    expect(() => getUserHistoryById(userB, "hist-a-1")).toThrow(/Access denied/);
+    expect(() => getUserHistoryById(userB, "hist-a-1")).toThrow(
+      /Access denied/,
+    );
     expect(() => getUserReportById(userB, "rep-a-1")).toThrow(/Access denied/);
-    expect(() => removeSavedResource(userB, savedA.id)).toThrow(/Access denied/);
+    expect(() => removeSavedResource(userB, savedA.id)).toThrow(
+      /Access denied/,
+    );
     expect(() => markUserNotificationRead(userB, "notif-a-1")).toThrow(
       /Access denied/,
     );
@@ -131,11 +135,14 @@ describe("User Dashboard, Ownership Security & Privacy Controls (Prompt 40)", ()
     expect(
       (
         await deleteAccountPost(
-          new NextRequest("http://localhost:3000/api/v1/dashboard/data/delete", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ confirmDeletion: true }),
-          }),
+          new NextRequest(
+            "http://localhost:3000/api/v1/dashboard/data/delete",
+            {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ confirmDeletion: true }),
+            },
+          ),
         )
       ).status,
     ).toBe(401);

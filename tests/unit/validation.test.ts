@@ -18,7 +18,9 @@ describe("Frontend validation schemas & security helpers", () => {
 
   it("blocks unsupported schemes and private/local IPs in urlInputSchema", () => {
     expect(urlInputSchema.safeParse("javascript:alert(1)").success).toBe(false);
-    expect(urlInputSchema.safeParse("http://127.0.0.1/test").success).toBe(false);
+    expect(urlInputSchema.safeParse("http://127.0.0.1/test").success).toBe(
+      false,
+    );
     expect(urlInputSchema.safeParse("http://192.168.1.10").success).toBe(false);
 
     const valid = urlInputSchema.safeParse("example.com/help");
@@ -41,7 +43,9 @@ describe("Frontend validation schemas & security helpers", () => {
   });
 
   it("defangs URLs and checks public http/https safety", () => {
-    expect(defangDisplayUrl("https://example.com/login")).toBe("example[.]com/login");
+    expect(defangDisplayUrl("https://example.com/login")).toBe(
+      "example[.]com/login",
+    );
     expect(isSafePublicHttpUrl("https://example.com")).toBe(true);
     expect(isSafePublicHttpUrl("http://localhost:3000")).toBe(false);
   });

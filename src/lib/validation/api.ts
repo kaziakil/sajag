@@ -17,7 +17,10 @@ export interface ApiSuccessResponse<T> {
   data: T;
 }
 
-export function apiSuccess<T>(data: T, status = 200): NextResponse<ApiSuccessResponse<T>> {
+export function apiSuccess<T>(
+  data: T,
+  status = 200,
+): NextResponse<ApiSuccessResponse<T>> {
   return NextResponse.json(
     { ok: true, data },
     {

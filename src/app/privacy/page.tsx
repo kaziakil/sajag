@@ -13,7 +13,9 @@ export default function PrivacyPage() {
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
       <header className="space-y-2">
         <h1 className="text-2xl font-bold text-primary sm:text-3xl">
-          {locale === "bn" ? "গোপনীয়তা ও তথ্য সুরক্ষা কেন্দ্র" : "Privacy & Data Protection Centre"}
+          {locale === "bn"
+            ? "গোপনীয়তা ও তথ্য সুরক্ষা কেন্দ্র"
+            : "Privacy & Data Protection Centre"}
         </h1>
         <p className="text-sm text-muted-foreground">
           {locale === "bn"
@@ -35,7 +37,9 @@ export default function PrivacyPage() {
         <CardContent className="space-y-4 pt-6 text-sm text-text-secondary">
           <section className="space-y-1.5">
             <h2 className="text-base font-semibold text-foreground">
-              {locale === "bn" ? "১. আমরা কী সংগ্রহ করি না" : "1. What We Do Not Collect"}
+              {locale === "bn"
+                ? "১. আমরা কী সংগ্রহ করি না"
+                : "1. What We Do Not Collect"}
             </h2>
             <p>
               {locale === "bn"
@@ -46,7 +50,9 @@ export default function PrivacyPage() {
 
           <section className="space-y-1.5 border-t border-border-muted pt-4">
             <h2 className="text-base font-semibold text-foreground">
-              {locale === "bn" ? "২. যাচাই ও রিপোর্ট প্রক্রিয়া" : "2. Checking & Reporting Architecture"}
+              {locale === "bn"
+                ? "২. যাচাই ও রিপোর্ট প্রক্রিয়া"
+                : "2. Checking & Reporting Architecture"}
             </h2>
             <p>
               {locale === "bn"

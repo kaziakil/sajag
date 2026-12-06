@@ -23,15 +23,21 @@ describe("Message Checker input processing, privacy & API boundary", () => {
     for (const s of samples) {
       expect(messageInputSchema.safeParse({ text: s }).success).toBe(true);
     }
-    expect(messageInputSchema.safeParse({ text: "   \n\t   " }).success).toBe(false);
-    expect(
-      normaliseMessagePreserveSignals("  hello\nবাংলা  "),
-    ).toBe("hello\nবাংলা");
+    expect(messageInputSchema.safeParse({ text: "   \n\t   " }).success).toBe(
+      false,
+    );
+    expect(normaliseMessagePreserveSignals("  hello\nবাংলা  ")).toBe(
+      "hello\nবাংলা",
+    );
   });
 
   it("detects and redacts PIN, OTP, and NID patterns safely", () => {
-    expect(hasLikelySensitiveSecret("আমার পিন 4589 এবং ওটিপি 123456")).toBe(true);
-    expect(hasLikelySensitiveSecret("Hello, please check this courier SMS")).toBe(false);
+    expect(hasLikelySensitiveSecret("আমার পিন 4589 এবং ওটিপি 123456")).toBe(
+      true,
+    );
+    expect(
+      hasLikelySensitiveSecret("Hello, please check this courier SMS"),
+    ).toBe(false);
 
     const redacted = redactSensitiveTokens("My PIN: 4589, NID 1234567890");
     expect(redacted.redactedText).toContain("[SECRET_REDACTED]");
@@ -40,27 +46,36 @@ describe("Message Checker input processing, privacy & API boundary", () => {
   });
 
   it("POST /api/v1/analyze/message validates payloads and returns structured 4-tier verdict", async () => {
-    const badReq = new NextRequest("http://localhost:3000/api/v1/analyze/message", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text: "short" }),
-    });
+    const badReq = new NextRequest(
+      "http://localhost:3000/api/v1/analyze/message",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: "short" }),
+      },
+    );
     const badRes = await analyzeMessagePost(badReq);
     expect(badRes.status).toBe(400);
 
-    const validReq = new NextRequest("http://localhost:3000/api/v1/analyze/message", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        text: "আপনার বিকাশ একাউন্ট বন্ধ হবে, এই লিংকে ক্লিক করুন।",
-      }),
-    });
+    const validReq = new NextRequest(
+      "http://localhost:3000/api/v1/analyze/message",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          text: "আপনার বিকাশ একাউন্ট বন্ধ হবে, এই লিংকে ক্লিক করুন।",
+        }),
+      },
+    );
     const validRes = await analyzeMessagePost(validReq);
     expect(validRes.status).toBe(200);
     const body = await validRes.json();
     expect(body.ok).toBe(true);
-    expect(["likely_scam", "suspicious", "no_red_flags_found", "cant_tell"]).toContain(
-      body.data.verdict,
-    );
+    expect([
+      "likely_scam",
+      "suspicious",
+      "no_red_flags_found",
+      "cant_tell",
+    ]).toContain(body.data.verdict);
   });
 });

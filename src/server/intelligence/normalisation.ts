@@ -20,7 +20,9 @@ export function normaliseDomain(rawDomain: string): string {
 
 export function normaliseIndicatorUrl(rawUrl: string): string {
   const parsed = new URL(rawUrl.trim());
-  const next = new URL(`${parsed.protocol}//${parsed.hostname.toLowerCase()}${parsed.pathname}`);
+  const next = new URL(
+    `${parsed.protocol}//${parsed.hostname.toLowerCase()}${parsed.pathname}`,
+  );
   for (const [k, v] of parsed.searchParams.entries()) {
     if (!TRACKING_PARAMS.has(k.toLowerCase())) {
       next.searchParams.append(k, v);

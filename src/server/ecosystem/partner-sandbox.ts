@@ -5,10 +5,7 @@ import { redactSensitiveTokens } from "@/lib/security/pii-redactor";
 import { AppError } from "@/server/errors/app-error";
 
 export type PartnerScope =
-  | "check:message"
-  | "check:url"
-  | "intel:read"
-  | "intel:contribute";
+  "check:message" | "check:url" | "intel:read" | "intel:contribute";
 
 export interface SandboxPartnerOrg {
   partnerId: string;
@@ -42,9 +39,16 @@ const partnerOrgs = new Map<string, SandboxPartnerOrg>();
 const partnerCreds = new Map<string, SandboxPartnerCredential>();
 const contributionStore: PartnerContributionRecord[] = [];
 
-export function registerSandboxPartner(org: SandboxPartnerOrg, rawToken: string) {
+export function registerSandboxPartner(
+  org: SandboxPartnerOrg,
+  rawToken: string,
+) {
   if (org.environment !== "sandbox") {
-    throw new AppError("VALIDATION_ERROR", "Only sandbox partners are permitted.", 400);
+    throw new AppError(
+      "VALIDATION_ERROR",
+      "Only sandbox partners are permitted.",
+      400,
+    );
   }
   partnerOrgs.set(org.partnerId, org);
   partnerCreds.set(rawToken, {
@@ -68,18 +72,34 @@ export function authenticateSandboxPartner(
   requiredScope: PartnerScope,
 ): SandboxPartnerOrg {
   if (!rawToken) {
-    throw new AppError("AUTHENTICATION_ERROR", "Missing partner credential.", 401);
+    throw new AppError(
+      "AUTHENTICATION_ERROR",
+      "Missing partner credential.",
+      401,
+    );
   }
   const cred = partnerCreds.get(rawToken);
   if (!cred || cred.status === "revoked") {
-    throw new AppError("AUTHENTICATION_ERROR", "Invalid or revoked partner credential.", 401);
+    throw new AppError(
+      "AUTHENTICATION_ERROR",
+      "Invalid or revoked partner credential.",
+      401,
+    );
   }
   if (cred.status === "expired" || Date.parse(cred.expiresAt) <= Date.now()) {
-    throw new AppError("AUTHENTICATION_ERROR", "Expired partner credential.", 401);
+    throw new AppError(
+      "AUTHENTICATION_ERROR",
+      "Expired partner credential.",
+      401,
+    );
   }
   const org = partnerOrgs.get(cred.partnerId);
   if (!org || org.status !== "active") {
-    throw new AppError("AUTHORISATION_ERROR", "Partner organisation is not active.", 403);
+    throw new AppError(
+      "AUTHORISATION_ERROR",
+      "Partner organisation is not active.",
+      403,
+    );
   }
   if (!org.scopes.includes(requiredScope)) {
     throw new AppError(

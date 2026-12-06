@@ -6,11 +6,18 @@ import { requireAdminPageSession } from "@/server/admin/page-guard";
 export const dynamic = "force-dynamic";
 
 export default async function AdminReportsPage() {
-  const session = await requireAdminPageSession("/admin/reports", "reports:read");
+  const session = await requireAdminPageSession(
+    "/admin/reports",
+    "reports:read",
+  );
   const queue = listModerationQueue(session);
 
   return (
-    <AdminShell title="Report Moderation Queue" role={session.role} roleLabel={session.role}>
+    <AdminShell
+      title="Report Moderation Queue"
+      role={session.role}
+      roleLabel={session.role}
+    >
       <Card>
         <CardContent className="p-4 text-sm text-muted-foreground">
           {queue.total === 0

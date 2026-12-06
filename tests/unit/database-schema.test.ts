@@ -41,7 +41,15 @@ describe("SAJAG Drizzle database schema & privacy validation", () => {
   });
 
   it("enforces privacy-by-design: zero prohibited credential or raw-text columns", () => {
-    const prohibited = ["otp", "pin", "password", "passwordHash", "nid", "rawText", "rawContent"];
+    const prohibited = [
+      "otp",
+      "pin",
+      "password",
+      "passwordHash",
+      "nid",
+      "rawText",
+      "rawContent",
+    ];
     const sensitiveTables = [
       schema.analysisRecords,
       schema.scamReports,

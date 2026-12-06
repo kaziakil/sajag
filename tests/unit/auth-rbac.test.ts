@@ -10,7 +10,9 @@ describe("Authentication, RBAC & Redirect Security", () => {
   it("enforces least-privilege RBAC permission matrix", () => {
     expect(hasPermission("public", "public:check")).toBe(true);
     expect(hasPermission("public", "reports:review")).toBe(false);
-    expect(hasPermission("authenticated_user", "indicators:verify")).toBe(false);
+    expect(hasPermission("authenticated_user", "indicators:verify")).toBe(
+      false,
+    );
 
     expect(hasPermission("moderator", "reports:review")).toBe(true);
     expect(hasPermission("moderator", "indicators:publish")).toBe(false);

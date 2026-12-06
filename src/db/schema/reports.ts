@@ -43,8 +43,12 @@ export const scamReports = pgTable(
       .notNull()
       .references(() => consentRecords.id, { onDelete: "restrict" }),
     purgeAfter: timestamp("purge_after", { withTimezone: true }),
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
   },
   (t) => [
     check(

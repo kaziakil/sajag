@@ -38,7 +38,9 @@ describe("Unified Detection Intelligence Fusion (Prompt 38)", () => {
       ml: "skipped",
       intelligence: "completed",
     });
-    expect(fused.unifiedEvidence.some((e) => e.evidenceType === "rule")).toBe(true);
+    expect(fused.unifiedEvidence.some((e) => e.evidenceType === "rule")).toBe(
+      true,
+    );
     expect(
       fused.unifiedEvidence.some((e) => e.evidenceType === "intelligence"),
     ).toBe(true);

@@ -13,7 +13,9 @@ export function AssessmentExplanation({
   locale,
 }: AssessmentExplanationProps) {
   const isBn = locale === "bn";
-  const limitations = isBn ? assessment.limitationsBn : assessment.limitationsEn;
+  const limitations = isBn
+    ? assessment.limitationsBn
+    : assessment.limitationsEn;
 
   return (
     <section
@@ -56,7 +58,9 @@ export function AssessmentExplanation({
       <Alert variant="info" role="note">
         <div className="space-y-1 text-xs">
           <p className="font-semibold">
-            {isBn ? "৩. সজাগ যা নিশ্চিত করতে পারে না" : "3. What SAJAG cannot determine"}
+            {isBn
+              ? "৩. সজাগ যা নিশ্চিত করতে পারে না"
+              : "3. What SAJAG cannot determine"}
           </p>
           {limitations.map((lim, i) => (
             <p key={i}>{lim}</p>

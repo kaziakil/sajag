@@ -20,9 +20,9 @@ describe("Deployment & Release Readiness (Prompt 44)", () => {
     };
     expect(parsed.framework).toBe("nextjs");
     expect(parsed.regions).toContain("sin1");
-    expect(parsed.functions["src/app/api/**/*.ts"]?.maxDuration).toBeLessThanOrEqual(
-      15,
-    );
+    expect(
+      parsed.functions["src/app/api/**/*.ts"]?.maxDuration,
+    ).toBeLessThanOrEqual(15);
   });
 
   it("exposes /api/v1/status with no-store caching and zero secret leakage", async () => {

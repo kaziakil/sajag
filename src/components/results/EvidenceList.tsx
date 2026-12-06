@@ -58,7 +58,10 @@ export function EvidenceList({ evidence, locale }: EvidenceListProps) {
   }
 
   return (
-    <section aria-label={isBn ? "শনাক্তকৃত প্রমাণ" : "Detected evidence"} className="space-y-3">
+    <section
+      aria-label={isBn ? "শনাক্তকৃত প্রমাণ" : "Detected evidence"}
+      className="space-y-3"
+    >
       <h3 className="text-sm font-semibold text-foreground">
         {isBn ? "শনাক্তকৃত সতর্কতা সংকেত (Evidence)" : "Detected Warning Signs"}
       </h3>
@@ -83,7 +86,9 @@ export function EvidenceList({ evidence, locale }: EvidenceListProps) {
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    <strong>{isBn ? "কেন গুরুত্বপূর্ণ: " : "Why it matters: "}</strong>
+                    <strong>
+                      {isBn ? "কেন গুরুত্বপূর্ণ: " : "Why it matters: "}
+                    </strong>
                     {isBn ? ev.whyItMattersBn : ev.whyItMattersEn}
                   </p>
                   <p className="text-xs text-muted-foreground italic">

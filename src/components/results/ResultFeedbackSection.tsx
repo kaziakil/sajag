@@ -89,7 +89,10 @@ export function ResultFeedbackSection({
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <label htmlFor={`outcome-${analysisId}`} className="text-muted-foreground">
+        <label
+          htmlFor={`outcome-${analysisId}`}
+          className="text-muted-foreground"
+        >
           {isBn ? "আপনার পদক্ষেপ:" : "Decision impact:"}
         </label>
         <select

@@ -36,7 +36,10 @@ export function FaqClient({ faqs }: { faqs: FaqItem[] }) {
               <p className="text-sm text-muted-foreground">
                 {isBn ? faq.answerBn : faq.answerEn}
               </p>
-              <Link href={faq.relatedHref} className="inline-block text-xs font-semibold underline">
+              <Link
+                href={faq.relatedHref}
+                className="inline-block text-xs font-semibold underline"
+              >
                 {isBn ? "সংশ্লিষ্ট পাতা দেখুন" : "Learn more"}
               </Link>
             </CardContent>

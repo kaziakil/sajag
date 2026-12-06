@@ -15,7 +15,10 @@ export function RecommendedActions({
   if (actions.length === 0) return null;
 
   return (
-    <section aria-label={isBn ? "করণীয় পদক্ষেপ" : "Recommended actions"} className="space-y-2">
+    <section
+      aria-label={isBn ? "করণীয় পদক্ষেপ" : "Recommended actions"}
+      className="space-y-2"
+    >
       <h3 className="text-sm font-semibold text-foreground">
         {isBn ? "এখন আপনার করণীয়" : "Recommended Next Steps"}
       </h3>

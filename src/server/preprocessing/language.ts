@@ -4,7 +4,8 @@ const BANGLISH_VOCAB_REGEX =
   /\b(?:apnar|taka|bondho|ekhoni|korun|koren|korte|din|paben|vai|bhai|hoyeche|hobe|na|ei|amar|tomar|bkash|nagad)\b/gi;
 
 export function analyzeScriptDistribution(text: string): ScriptDistribution {
-  const bengaliChars = (text.match(/[\u0980-\u09E5\u09F0-\u09FF]/g) ?? []).length;
+  const bengaliChars = (text.match(/[\u0980-\u09E5\u09F0-\u09FF]/g) ?? [])
+    .length;
   const bengaliDigits = (text.match(/[\u09E6-\u09EF]/g) ?? []).length;
   const latinChars = (text.match(/[A-Za-z]/g) ?? []).length;
   const asciiDigits = (text.match(/[0-9]/g) ?? []).length;
@@ -21,8 +22,10 @@ export function analyzeScriptDistribution(text: string): ScriptDistribution {
     asciiDigits,
     bengaliDigits,
     otherChars,
-    bengaliRatio: totalAlpha > 0 ? Number((bengaliChars / totalAlpha).toFixed(3)) : 0,
-    latinRatio: totalAlpha > 0 ? Number((latinChars / totalAlpha).toFixed(3)) : 0,
+    bengaliRatio:
+      totalAlpha > 0 ? Number((bengaliChars / totalAlpha).toFixed(3)) : 0,
+    latinRatio:
+      totalAlpha > 0 ? Number((latinChars / totalAlpha).toFixed(3)) : 0,
   };
 }
 

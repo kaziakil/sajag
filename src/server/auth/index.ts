@@ -17,7 +17,9 @@ export function isAuthConfigured(): boolean {
 /**
  * Validates post-login redirect targets to prevent open-redirect vulnerabilities.
  */
-export function isSafeRelativeRedirect(target: string | null | undefined): string {
+export function isSafeRelativeRedirect(
+  target: string | null | undefined,
+): string {
   if (!target || !target.startsWith("/") || target.startsWith("//")) {
     return "/admin";
   }
