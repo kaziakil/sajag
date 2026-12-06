@@ -75,3 +75,11 @@ test("mobile 360x800 layout has no horizontal overflow", async ({ page }) => {
   );
   expect(hasOverflow).toBe(false);
 });
+
+test("unknown route renders accessible not-found page", async ({ page }) => {
+  await page.goto("/non-existent-route-check");
+  await expect(
+    page.getByRole("heading", { name: /পৃষ্ঠাটি পাওয়া যায়নি|Page not found/i }),
+  ).toBeVisible();
+  await runAxe(page);
+});
