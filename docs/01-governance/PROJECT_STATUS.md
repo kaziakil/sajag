@@ -90,6 +90,7 @@
 | **ST06-PH29-WP01** | Sprint 16: Comprehensive QA, Detection Evaluation & Release Gates (Prompt 72) | Ran synthetic benchmarks, security/privacy QA, failure injection & release-gate matrix (`Gates A–F`), verified `120/120` suite & build, wrote 18 docs in `docs/63-comprehensive-qa/`. |
 | **ST06-PH30-WP01** | Sprint 17: Security Hardening, Privacy Engineering & Pentest Readiness (Prompt 73) | Verified `7/7` security/RBAC tests, `pnpm audit` (`0` high/crit), `120/120` suite & build; wrote 23 docs in `docs/64-security-hardening/`. |
 | **ST06-PH31-WP01** | Sprint 18: Production Infrastructure Validation & RC Preparation (Prompt 74) | Audited deployment/DB/Redis/health/CI configs, verified `14/14` infra/DB/env/health tests, wrote 20 docs in `docs/65-production-infrastructure/`. |
+| **ST06-PH32-WP01** | Sprint 19: Controlled Pilot Readiness & Pre-Launch Validation (Prompt 75) | Audited pilot readiness, verified `10/10` benchmark/QA/analytics tests, drafted BN/EN onboarding & 5-gate Go/No-Go checklist in `docs/66-pilot-readiness/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
