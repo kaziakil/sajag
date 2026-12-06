@@ -39,7 +39,7 @@ describe("Message Checker input processing, privacy & API boundary", () => {
     expect(redacted.redactedCount).toBe(2);
   });
 
-  it("POST /api/v1/analyze/message validates payloads and returns honest 501 without fake verdicts", async () => {
+  it("POST /api/v1/analyze/message validates payloads and returns structured 4-tier verdict", async () => {
     const badReq = new NextRequest("http://localhost:3000/api/v1/analyze/message", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -56,9 +56,11 @@ describe("Message Checker input processing, privacy & API boundary", () => {
       }),
     });
     const validRes = await analyzeMessagePost(validReq);
-    expect(validRes.status).toBe(501);
+    expect(validRes.status).toBe(200);
     const body = await validRes.json();
-    expect(body.ok).toBe(false);
-    expect(body.error.code).toBe("DETECTION_ENGINE_PENDING");
+    expect(body.ok).toBe(true);
+    expect(["likely_scam", "suspicious", "no_red_flags_found", "cant_tell"]).toContain(
+      body.data.verdict,
+    );
   });
 });

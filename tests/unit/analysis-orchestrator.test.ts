@@ -50,8 +50,8 @@ describe("Unified Analysis Orchestrator", () => {
     });
 
     expect(result.inputType).toBe("message");
-    expect(result.lifecycleState).toBe("awaiting_engine");
-    expect(result.engineStatus).toBe("pending_integration");
+    expect(result.lifecycleState).toBe("completed");
+    expect(result.engineStatus).toBe("rule_verdict_active");
     expect(result.analysisId).toMatch(
       /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
     );
@@ -71,8 +71,8 @@ describe("Unified Analysis Orchestrator", () => {
     });
 
     expect(result.inputType).toBe("url");
-    expect(result.lifecycleState).toBe("awaiting_engine");
-    expect(result.engineStatus).toBe("pending_integration");
+    expect(result.lifecycleState).toBe("completed");
+    expect(result.engineStatus).toBe("rule_verdict_active");
     expect(result.analysisId).toMatch(
       /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
     );

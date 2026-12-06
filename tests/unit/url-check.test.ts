@@ -45,7 +45,7 @@ describe("SAJAG URL Processing, SSRF Guard & API Boundary", () => {
     fetchSpy.mockRestore();
   });
 
-  it("POST /api/v1/analyze/url validates and returns honest 501 without logging raw URLs", async () => {
+  it("POST /api/v1/analyze/url validates and returns structured 4-tier verdict without logging raw URLs", async () => {
     const badReq = new NextRequest("http://localhost:3000/api/v1/analyze/url", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -60,8 +60,9 @@ describe("SAJAG URL Processing, SSRF Guard & API Boundary", () => {
       body: JSON.stringify({ url: "https://example.com/verify?token=abc" }),
     });
     const validRes = await analyzeUrlPost(validReq);
-    expect(validRes.status).toBe(501);
+    expect(validRes.status).toBe(200);
     const body = await validRes.json();
-    expect(body.error.code).toBe("DETECTION_ENGINE_PENDING");
+    expect(body.ok).toBe(true);
+    expect(body.data.verdict).toBe("suspicious");
   });
 });

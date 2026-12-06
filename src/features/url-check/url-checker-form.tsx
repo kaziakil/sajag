@@ -13,6 +13,8 @@ import {
   MessageSquareText,
 } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
+import { VerdictResultCard } from "@/components/check/VerdictResultCard";
+import type { VerdictAssessment } from "@/server/verdict/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -30,6 +32,7 @@ export function UrlCheckerForm() {
   const [pasteHint, setPasteHint] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [enginePendingNotice, setEnginePendingNotice] = useState<string | null>(null);
+  const [assessment, setAssessment] = useState<VerdictAssessment | null>(null);
   const [networkError, setNetworkError] = useState<string | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
@@ -87,7 +90,9 @@ export function UrlCheckerForm() {
 
     try {
       const outcome = await submitUrlCheck(urlText, controller.signal);
-      if (outcome.status === "engine_pending") {
+      if (outcome.status === "completed") {
+        setAssessment(outcome.assessment);
+      } else if (outcome.status === "engine_pending") {
         setEnginePendingNotice(
           locale === "bn"
             ? "আপনার লিংকটির ফরম্যাট যাচাই করা হয়েছে, তবে প্রকৃত URL রেপুটেশন ও ডিটেকশন ইঞ্জিন এখনো যুক্ত হয়নি (পরবর্তী ধাপে সক্রিয় হবে)।"
@@ -275,6 +280,10 @@ export function UrlCheckerForm() {
           </div>
         </CardContent>
       </Card>
+
+      {assessment && (
+        <VerdictResultCard assessment={assessment} locale={locale} />
+      )}
 
       {enginePendingNotice && (
         <Alert variant="info" role="status" aria-live="polite">

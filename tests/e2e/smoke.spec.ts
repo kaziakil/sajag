@@ -49,15 +49,13 @@ test("public homepage, navigation, language switch, and health endpoint", async 
     page.getByText(/Please enter at least 10 characters/i),
   ).toBeVisible();
 
-  // Trigger sensitive PII warning and verify honest 501 pending-engine response
+  // Trigger sensitive PII warning and verify structured verdict result card
   await page
     .getByLabel(/Paste or type the suspicious message/i)
     .fill("My PIN is 4589 and urgent message needs checking.");
   await expect(page.getByText(/may contain a personal PIN/i)).toBeVisible();
   await page.getByRole("button", { name: /Check Message/i }).click();
-  await expect(
-    page.getByText(/Message Validated — Detection Engine Pending/i),
-  ).toBeVisible();
+  await expect(page.getByTestId("verdict-result-card")).toBeVisible();
 
   await page.goto("/check/url");
   await expect(
@@ -72,9 +70,7 @@ test("public homepage, navigation, language switch, and health endpoint", async 
     page.getByText(/may contain personal or token query parameters/i),
   ).toBeVisible();
   await page.getByRole("button", { name: /Check Link/i }).click();
-  await expect(
-    page.getByText(/Link Format Validated — Detection Engine Pending/i),
-  ).toBeVisible();
+  await expect(page.getByTestId("verdict-result-card")).toBeVisible();
 
   const res = await request.get("/api/v1/health");
   expect(res.status()).toBe(200);

@@ -1,13 +1,13 @@
 import { ApiClientError, apiRequest } from "@/lib/api/client";
 import { normaliseMessagePreserveSignals } from "@/lib/security/pii-redactor";
+import type { VerdictAssessment } from "@/server/verdict/types";
 
 export type MessageSubmissionOutcome =
   | { status: "engine_pending"; message: string }
-  | { status: "completed"; analysisId: string };
+  | { status: "completed"; assessment: VerdictAssessment };
 
 /**
  * Typed frontend submission boundary for POST /api/v1/analyze/message.
- * Never fabricates verdicts when the backend returns 501 DETECTION_ENGINE_PENDING.
  */
 export async function submitMessageCheck(
   rawText: string,
@@ -16,7 +16,7 @@ export async function submitMessageCheck(
   const text = normaliseMessagePreserveSignals(rawText);
 
   try {
-    const data = await apiRequest<{ analysis_id: string }>(
+    const data = await apiRequest<VerdictAssessment>(
       "/api/v1/analyze/message",
       {
         method: "POST",
@@ -24,7 +24,7 @@ export async function submitMessageCheck(
         signal,
       },
     );
-    return { status: "completed", analysisId: data.analysis_id };
+    return { status: "completed", assessment: data };
   } catch (err) {
     if (err instanceof ApiClientError && err.code === "DETECTION_ENGINE_PENDING") {
       return { status: "engine_pending", message: err.message };

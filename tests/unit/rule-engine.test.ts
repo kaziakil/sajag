@@ -153,8 +153,8 @@ describe("Rule-Based Scam Detection Engine (Prompt 31)", () => {
       clientIdentifier: "rule-engine-test-client",
     });
 
-    expect(res.lifecycleState).toBe("awaiting_engine");
-    expect(res.engineStatus).toBe("pending_integration");
+    expect(res.lifecycleState).toBe("completed");
+    expect(res.engineStatus).toBe("rule_verdict_active");
     expect(res.detection.engineVersion).toBe("rules-1.0.0");
     expect(res.detection.triggeredRules.length).toBeGreaterThanOrEqual(2);
     expect(res.detection.evidence.length).toBe(res.detection.triggeredRules.length);

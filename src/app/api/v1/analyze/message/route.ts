@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { apiError } from "@/lib/validation/api";
+import { apiError, apiSuccess } from "@/lib/validation/api";
 import { messageInputSchema } from "@/lib/validation/forms";
 import { orchestrateAnalysis } from "@/server/analysis/orchestrator";
 import { toSafeErrorResponse } from "@/server/errors/app-error";
@@ -42,18 +42,7 @@ export async function POST(req: NextRequest) {
       clientIdentifier: clientIp,
     });
 
-    return apiError(
-      "DETECTION_ENGINE_PENDING",
-      "Your message format is valid, but the live scam detection engine is not yet connected.",
-      501,
-      {
-        analysisId: orchestrated.analysisId,
-        correlationId: orchestrated.correlationId,
-        lifecycleState: orchestrated.lifecycleState,
-        ruleEngineVersion: orchestrated.detection.engineVersion,
-        triggeredRuleCount: orchestrated.detection.triggeredRules.length,
-      },
-    );
+    return apiSuccess(orchestrated.assessment, 200);
   } catch (err) {
     return toSafeErrorResponse(err);
   }

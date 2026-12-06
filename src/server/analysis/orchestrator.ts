@@ -7,7 +7,10 @@ import { AppError } from "@/server/errors/app-error";
 import { logEvent } from "@/server/logging/logger";
 import { preprocessMessage } from "@/server/preprocessing/pipeline";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
+import { saveAnalysisAssessment } from "@/server/repositories/analysis";
 import { preprocessUrl } from "@/server/url-processing/analyzer";
+import { assessVerdict } from "@/server/verdict/engine";
+import type { VerdictAssessment } from "@/server/verdict/types";
 import {
   assertValidTransition,
   type AnalysisLifecycleState,
@@ -28,14 +31,15 @@ export interface OrchestratedAnalysisResult {
   inputType: "message" | "url";
   lifecycleState: AnalysisLifecycleState;
   processingTimeMs: number;
-  engineStatus: "pending_integration";
+  engineStatus: "rule_verdict_active";
   detection: AggregatedDetectionOutput;
+  assessment: VerdictAssessment;
 }
 
 /**
  * Centralised unified analysis orchestrator.
- * Coordinates rate limiting, preprocessing, lifecycle transitions, and correlation logging
- * while keeping detection rules and ML inference strictly decoupled.
+ * Coordinates rate limiting, preprocessing, rule-based detection, verdict classification,
+ * lifecycle transitions, best-effort metadata persistence, and non-PII correlation logging.
  */
 export async function orchestrateAnalysis(
   payload: AnalysisInputPayload,
@@ -58,15 +62,19 @@ export async function orchestrateAnalysis(
 
   state = assertValidTransition(state, "preprocessing");
 
-  let processingTimeMs = 0;
+  let preTimeMs = 0;
   let detection: AggregatedDetectionOutput;
+  let detectedLang = "unknown";
+  let hasSufficientContext = true;
+
   if (payload.inputType === "message") {
     const pre = preprocessMessage(payload.text);
+    preTimeMs = pre.processingTimeMs;
+    detectedLang = pre.language;
+    hasSufficientContext = pre.structuralFeatures.charCount >= 10;
+    state = assertValidTransition(state, "processing");
     detection = runRuleEngine({ inputType: "message", preprocessed: pre });
-    processingTimeMs = Number(
-      (pre.processingTimeMs + detection.processingTimeMs).toFixed(2),
-    );
-    logEvent("info", "Unified orchestrator preprocessed message and evaluated rules", {
+    logEvent("info", "Unified orchestrator evaluated message", {
       correlationId,
       inputType: "message",
       language: pre.language,
@@ -74,15 +82,15 @@ export async function orchestrateAnalysis(
       redactedCount: pre.redactedCount,
       ruleEngineVersion: detection.engineVersion,
       triggeredRuleCount: detection.triggeredRules.length,
-      processingTimeMs,
     });
   } else {
     const pre = preprocessUrl(payload.originalUrl, payload.canonicalUrl);
+    preTimeMs = pre.processingTimeMs;
+    detectedLang = "url";
+    hasSufficientContext = pre.hostname.length > 0;
+    state = assertValidTransition(state, "processing");
     detection = runRuleEngine({ inputType: "url", preprocessed: pre });
-    processingTimeMs = Number(
-      (pre.processingTimeMs + detection.processingTimeMs).toFixed(2),
-    );
-    logEvent("info", "Unified orchestrator preprocessed URL and evaluated rules", {
+    logEvent("info", "Unified orchestrator evaluated URL", {
       correlationId,
       inputType: "url",
       scheme: pre.features.scheme,
@@ -90,12 +98,33 @@ export async function orchestrateAnalysis(
       sensitiveParamCount: pre.sensitiveQueryParams.length,
       ruleEngineVersion: detection.engineVersion,
       triggeredRuleCount: detection.triggeredRules.length,
-      processingTimeMs,
     });
   }
 
-  // Final Verdict Engine is not yet connected — transition honestly to awaiting_engine
-  state = assertValidTransition(state, "awaiting_engine");
+  const assessment = assessVerdict({
+    assessmentId: analysisId,
+    detection,
+    inputType: payload.inputType,
+    analysisStatus: "completed",
+    hasSufficientContext,
+  });
+
+  state = assertValidTransition(state, "completed");
+
+  const processingTimeMs = Number(
+    (preTimeMs + detection.processingTimeMs + assessment.processingTimeMs).toFixed(2),
+  );
+  assessment.processingTimeMs = processingTimeMs;
+
+  // Best-effort metadata-only persistence when DATABASE_URL is configured
+  try {
+    await saveAnalysisAssessment({ assessment, detectedLang });
+  } catch {
+    logEvent("warn", "Skipped assessment persistence due to storage error", {
+      correlationId,
+      inputType: payload.inputType,
+    });
+  }
 
   return {
     analysisId,
@@ -103,7 +132,8 @@ export async function orchestrateAnalysis(
     inputType: payload.inputType,
     lifecycleState: state,
     processingTimeMs,
-    engineStatus: "pending_integration",
+    engineStatus: "rule_verdict_active",
     detection,
+    assessment,
   };
 }
