@@ -17,7 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/learn/glossary",
     "/learn/faq",
     "/about",
+    "/how-it-works",
     "/privacy",
+    "/terms",
+    "/help",
     "/report",
   ];
 
