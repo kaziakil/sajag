@@ -1,6 +1,10 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
+import { sql } from "drizzle-orm";
 import { parseServerEnv } from "@/config/env";
+import { getDb } from "@/db";
+import { auditLogs, scamReports } from "@/db/schema";
 import {
   getCorrectionRequests,
   listPublicScamAlerts,
@@ -10,6 +14,11 @@ import {
   assertReportTransition,
   type ReportLifecycleState,
 } from "@/server/reporting/lifecycle";
+import { countVerifiedIndicators } from "@/server/repositories/indicators";
+import {
+  listScamReportsForModeration,
+  updateReportStatusWithAudit,
+} from "@/server/repositories/reports";
 import type { ServerSessionContext } from "@/server/security/auth-boundary";
 import { listAdminAuditLogs, recordAdminAuditEvent } from "./audit";
 import { pushAdminNotification } from "./notifications";
@@ -189,4 +198,133 @@ export function getPlatformHealthStatus(session: ServerSessionContext | null) {
     },
     checkedAt: new Date().toISOString(),
   };
+}
+
+/**
+ * Database-backed admin overview metrics (falls back to in-memory/catalog when DATABASE_URL is unset).
+ */
+export async function getAdminOverviewMetricsAsync(
+  session: ServerSessionContext | null,
+) {
+  assertAdminPermission(session, "dashboard:view");
+  const env = parseServerEnv();
+  if (!env.DATABASE_URL) {
+    return getAdminOverviewMetrics(session);
+  }
+
+  const db = getDb();
+  const [awaitingRows, reviewRows, verifiedIndicatorsCount, auditCountRows] =
+    await Promise.all([
+      db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(scamReports)
+        .where(sql`${scamReports.status} = 'user_reported'`),
+      db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(scamReports)
+        .where(sql`${scamReports.status} = 'under_review'`),
+      countVerifiedIndicators(),
+      db.select({ count: sql<number>`count(*)::int` }).from(auditLogs),
+    ]);
+
+  const alerts = listPublicScamAlerts();
+  const corrections = getCorrectionRequests();
+
+  return {
+    storageConfigured: true,
+    reportsAwaitingReview: awaitingRows[0]?.count ?? 0,
+    reportsUnderReview: reviewRows[0]?.count ?? 0,
+    verifiedPublishedIndicators: verifiedIndicatorsCount,
+    activeScamAlerts: alerts.length,
+    pendingCorrections: corrections.filter((c) => c.status === "pending_review")
+      .length,
+    auditEventCount: auditCountRows[0]?.count ?? 0,
+  };
+}
+
+/**
+ * Database-backed moderation queue listing (falls back to in-memory when DATABASE_URL is unset).
+ */
+export async function listModerationQueueAsync(
+  session: ServerSessionContext | null,
+  params?: {
+    status?: ReportLifecycleState | "all";
+    page?: number;
+    pageSize?: number;
+  },
+) {
+  assertAdminPermission(session, "reports:read");
+  const env = parseServerEnv();
+  if (!env.DATABASE_URL) {
+    return listModerationQueue(session, params);
+  }
+
+  const page = Math.max(1, params?.page ?? 1);
+  const pageSize = Math.min(50, Math.max(1, params?.pageSize ?? 20));
+  const offset = (page - 1) * pageSize;
+
+  const res = await listScamReportsForModeration({
+    status:
+      params?.status && params.status !== "all" ? params.status : undefined,
+    limit: pageSize,
+    offset,
+  });
+
+  return {
+    items: res.items.map((r) => ({
+      id: r.id,
+      category: r.category,
+      channel: r.channel,
+      redactedContent: r.redactedContent,
+      status: r.status as ReportLifecycleState,
+      assignedReviewerId: null,
+      assignmentHistory: [],
+      statusHistory: [],
+      createdAt: r.createdAt.toISOString(),
+    })),
+    total: res.total,
+    page,
+    pageSize,
+  };
+}
+
+/**
+ * Database-backed moderation status transition with atomic audit & history persistence.
+ */
+export async function moderateReportStatusAsync(params: {
+  session: ServerSessionContext | null;
+  reportId: string;
+  currentStatus: ReportLifecycleState;
+  nextStatus: ReportLifecycleState;
+  reason: string;
+}) {
+  const actor = assertAdminPermission(params.session, "reports:moderate");
+  const validatedNext = assertReportTransition(
+    params.currentStatus,
+    params.nextStatus,
+  );
+  const env = parseServerEnv();
+  if (!env.DATABASE_URL) {
+    return moderateReportStatus({
+      session: params.session,
+      reportId: params.reportId,
+      nextStatus: validatedNext,
+      reason: params.reason,
+    });
+  }
+
+  const updated = await updateReportStatusWithAudit({
+    reportId: params.reportId,
+    fromStatus: params.currentStatus,
+    toStatus: validatedNext,
+    actorId: actor.userId,
+    reason: params.reason,
+    correlationId: randomUUID(),
+  });
+
+  if (!updated) {
+    throw new Error(`Report ${params.reportId} not found or state changed.`);
+  }
+
+  return updated;
 }

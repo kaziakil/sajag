@@ -8,6 +8,13 @@
       "when": 1796578345175,
       "tag": "0000_stale_jamie_braddock",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796595484045,
+      "tag": "0001_lowly_hiroim",
+      "breakpoints": true
     }
   ]
 }

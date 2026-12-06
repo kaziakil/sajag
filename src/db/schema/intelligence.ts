@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   index,
+  integer,
   pgEnum,
   pgTable,
   text,
@@ -54,5 +55,31 @@ export const threatIndicators = pgTable(
       .on(t.indicatorType, t.lastReviewedAt)
       .where(sql`status = 'verified'`),
     index("idx_indicators_expires_at").on(t.expiresAt),
+  ],
+);
+
+/**
+ * Version history for threat-indicator lifecycle transitions.
+ */
+export const indicatorVersions = pgTable(
+  "indicator_versions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    indicatorId: uuid("indicator_id")
+      .notNull()
+      .references(() => threatIndicators.id, { onDelete: "cascade" }),
+    versionNumber: integer("version_number").notNull(),
+    status: indicatorStatusEnum("status").notNull(),
+    actorId: text("actor_id"),
+    reason: text("reason").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [
+    index("idx_indicator_versions_indicator").on(
+      t.indicatorId,
+      t.versionNumber,
+    ),
   ],
 );

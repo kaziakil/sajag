@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { apiSuccess } from "@/lib/validation/api";
-import { listAdminAuditLogs } from "@/server/admin/audit";
+import { listAdminAuditLogsAsync } from "@/server/admin/audit";
 import { assertAdminPermission } from "@/server/admin/permissions";
 import { getAdminSessionContext } from "@/server/admin/session";
 import { toSafeErrorResponse } from "@/server/errors/app-error";
@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     assertAdminPermission(session, "audit:read");
     const page = Number(req.nextUrl.searchParams.get("page") ?? "1") || 1;
     const action = req.nextUrl.searchParams.get("action") ?? undefined;
-    return apiSuccess(listAdminAuditLogs({ action, page }));
+    return apiSuccess(await listAdminAuditLogsAsync({ action, page }));
   } catch (err) {
     return toSafeErrorResponse(err);
   }

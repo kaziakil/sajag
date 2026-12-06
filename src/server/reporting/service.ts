@@ -4,6 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { parseServerEnv } from "@/config/env";
 import { AppError } from "@/server/errors/app-error";
 import { logEvent } from "@/server/logging/logger";
+import { sendSafeNotificationEmail } from "@/server/notifications/service";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
 import {
   findDuplicateReportCandidate,
@@ -28,6 +29,8 @@ export interface ReportSubmissionResult {
 export async function submitScamReport(params: {
   input: ReportSubmissionInput;
   clientIdentifier: string;
+  reporterUserId?: string | null;
+  notifyEmail?: string | null;
 }): Promise<ReportSubmissionResult> {
   const correlationId = randomUUID();
   const rl = await checkRateLimit("reports", params.clientIdentifier);
@@ -71,7 +74,17 @@ export async function submitScamReport(params: {
     subjectRef,
     policyVersion: REPORT_TAXONOMY_VERSION,
     duplicateOfId,
+    reporterUserId: params.reporterUserId ?? null,
   });
+
+  if (params.notifyEmail) {
+    await sendSafeNotificationEmail({
+      toEmail: params.notifyEmail,
+      template: "report_received",
+      referenceId: saved.id,
+      userOptedIn: true,
+    });
+  }
 
   logEvent("info", "Scam report submitted", {
     correlationId,

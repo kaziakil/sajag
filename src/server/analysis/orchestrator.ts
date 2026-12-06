@@ -9,6 +9,7 @@ import { logEvent } from "@/server/logging/logger";
 import { preprocessMessage } from "@/server/preprocessing/pipeline";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
 import { saveAnalysisAssessment } from "@/server/repositories/analysis";
+import { recordUserAnalysisHistoryInDb } from "@/server/repositories/dashboard";
 import { preprocessUrl } from "@/server/url-processing/analyzer";
 import { assessVerdict } from "@/server/verdict/engine";
 import type { VerdictAssessment } from "@/server/verdict/types";
@@ -18,12 +19,18 @@ import {
 } from "./lifecycle";
 
 export type AnalysisInputPayload =
-  | { inputType: "message"; text: string; clientIdentifier: string }
+  | {
+      inputType: "message";
+      text: string;
+      clientIdentifier: string;
+      ownerUserId?: string;
+    }
   | {
       inputType: "url";
       originalUrl: string;
       canonicalUrl: string;
       clientIdentifier: string;
+      ownerUserId?: string;
     };
 
 export interface OrchestratedAnalysisResult {
@@ -135,7 +142,17 @@ export async function orchestrateAnalysis(
 
   // Best-effort metadata-only persistence when DATABASE_URL is configured
   try {
-    await saveAnalysisAssessment({ assessment, detectedLang });
+    const saved = await saveAnalysisAssessment({ assessment, detectedLang });
+    if (saved && payload.ownerUserId) {
+      await recordUserAnalysisHistoryInDb({
+        ownerUserId: payload.ownerUserId,
+        analysisId: assessment.assessmentId,
+        inputType: assessment.inputType,
+        verdict: assessment.verdict,
+        summaryBn: assessment.summaryBn,
+        summaryEn: assessment.summaryEn,
+      });
+    }
   } catch {
     logEvent("warn", "Skipped assessment persistence due to storage error", {
       correlationId,

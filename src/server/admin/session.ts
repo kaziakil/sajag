@@ -38,3 +38,27 @@ export async function getAdminSessionContext(): Promise<ServerSessionContext | n
     mfaVerified: Boolean(userWithRole.twoFactorEnabled),
   };
 }
+
+export async function getOptionalAuthenticatedUser(): Promise<{
+  userId: string;
+  email: string | null;
+} | null> {
+  if (!isAuthConfigured()) {
+    return null;
+  }
+
+  try {
+    const session = await getAuth().api.getSession({
+      headers: await headers(),
+    });
+    if (!session?.user) {
+      return null;
+    }
+    return {
+      userId: session.user.id,
+      email: session.user.email ?? null,
+    };
+  } catch {
+    return null;
+  }
+}

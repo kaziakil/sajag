@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { apiError, apiSuccess } from "@/lib/validation/api";
+import { getOptionalAuthenticatedUser } from "@/server/admin/session";
 import { toSafeErrorResponse } from "@/server/errors/app-error";
 import { submitScamReport } from "@/server/reporting/service";
 import { reportSubmissionSchema } from "@/server/reporting/validation";
@@ -36,9 +37,12 @@ export async function POST(req: NextRequest) {
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 
   try {
+    const authUser = await getOptionalAuthenticatedUser();
     const result = await submitScamReport({
       input: parsed.data,
       clientIdentifier: clientIp,
+      reporterUserId: authUser?.userId ?? null,
+      notifyEmail: authUser?.email ?? null,
     });
     return apiSuccess(result, 201);
   } catch (err) {

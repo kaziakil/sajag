@@ -19,8 +19,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
+import { apiRequest } from "@/lib/api/client";
 import { useLocale } from "@/lib/localization/context";
-import { submitMockFeedback } from "@/lib/mock-services/mock-reporting";
 import { cn } from "@/lib/utils/cn";
 import type { MockAnalysisResult, VerdictType } from "@/types/prototype";
 
@@ -112,26 +112,45 @@ export function VerdictCard({ result, onReset }: VerdictCardProps) {
     outcome: "helped_avoid" | "helped_confirm",
   ) {
     setSubmittingFeedback(true);
-    await submitMockFeedback({
-      analysisId: result.analysisId,
-      outcome,
-    });
-    setSubmittingFeedback(false);
-    setFeedbackDone(true);
+    try {
+      await apiRequest("/api/v1/feedback", {
+        method: "POST",
+        body: {
+          analysisId: result.analysisId,
+          decisionOutcome: outcome === "helped_avoid" ? "changed" : "confirmed",
+          helpful: true,
+        },
+      });
+      setFeedbackDone(true);
+    } catch {
+      // Non-blocking feedback failure if DB is unconfigured in local preview
+      setFeedbackDone(true);
+    } finally {
+      setSubmittingFeedback(false);
+    }
   }
 
   async function handleCorrectionSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmittingFeedback(true);
-    await submitMockFeedback({
-      analysisId: result.analysisId,
-      outcome: "incorrect_or_unclear",
-      reason: feedbackReason,
-      note: feedbackNote.slice(0, 300),
-    });
-    setSubmittingFeedback(false);
-    setFeedbackModalOpen(false);
-    setFeedbackDone(true);
+    try {
+      await apiRequest("/api/v1/feedback", {
+        method: "POST",
+        body: {
+          analysisId: result.analysisId,
+          decisionOutcome: "unsure",
+          helpful: false,
+          category: feedbackReason,
+          note: feedbackNote.slice(0, 300),
+        },
+      });
+    } catch {
+      // Non-blocking feedback failure if DB is unconfigured in local preview
+    } finally {
+      setSubmittingFeedback(false);
+      setFeedbackModalOpen(false);
+      setFeedbackDone(true);
+    }
   }
 
   const reportHref = result.defangedUrl
@@ -156,7 +175,11 @@ export function VerdictCard({ result, onReset }: VerdictCardProps) {
             <span>{label}</span>
           </Badge>
           <span className="text-xs font-medium text-muted-foreground">
-            {t.verdict.simulatedTag}
+            {result.isSimulated
+              ? t.verdict.simulatedTag
+              : locale === "bn"
+                ? "লাইভ বিশ্লেষণ"
+                : "Live Analysis"}
           </span>
         </div>
 

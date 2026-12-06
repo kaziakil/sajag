@@ -3,6 +3,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { redactSensitiveTokens } from "@/lib/security/pii-redactor";
 import { AppError } from "@/server/errors/app-error";
+import { recordPartnerUsageInDb } from "@/server/repositories/partners";
 
 export type PartnerScope =
   "check:message" | "check:url" | "intel:read" | "intel:contribute";
@@ -242,6 +243,12 @@ export function checkAndRecordPartnerUsage(
     lastRequestAt: new Date().toISOString(),
   };
   usageStore.set(key, updated);
+  void recordPartnerUsageInDb({
+    partnerId,
+    endpoint,
+    environment: "sandbox",
+    succeeded,
+  }).catch(() => undefined);
   return updated;
 }
 

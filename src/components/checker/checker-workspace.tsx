@@ -12,17 +12,16 @@ import { VerdictCard } from "@/components/results/verdict-card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { submitMessageCheck } from "@/features/message-check/service";
+import { submitUrlCheck } from "@/features/url-check/service";
 import { useLocale } from "@/lib/localization/context";
 import {
   SYNTHETIC_MESSAGE_SAMPLES,
   SYNTHETIC_URL_SAMPLES,
 } from "@/lib/mock-data/synthetic-samples";
-import {
-  detectSensitivePiiWarning,
-  runMockMessageAnalysis,
-  runMockUrlAnalysis,
-} from "@/lib/mock-services/mock-analyzer";
+import { hasLikelySensitiveSecret } from "@/lib/security/pii-redactor";
 import { cn } from "@/lib/utils/cn";
+import type { VerdictAssessment } from "@/server/verdict/types";
 import type { MockAnalysisResult } from "@/types/prototype";
 
 export function CheckerWorkspace() {
@@ -42,7 +41,7 @@ export function CheckerWorkspace() {
 
   const activeText = mode === "message" ? messageText : urlText;
   const hasPiiHint =
-    mode === "message" && detectSensitivePiiWarning(messageText);
+    mode === "message" && hasLikelySensitiveSecret(messageText);
 
   async function handlePaste() {
     setPasteHint(null);
@@ -134,23 +133,68 @@ export function CheckerWorkspace() {
     const slowTimer = setTimeout(() => setSlowLoading(true), 1200);
 
     try {
-      const res =
-        mode === "message"
-          ? await runMockMessageAnalysis(messageText, controller.signal)
-          : await runMockUrlAnalysis(
-              /^https?:\/\//i.test(urlText.trim())
-                ? urlText.trim()
-                : `https://${urlText.trim()}`,
-              controller.signal,
-            );
-      setResult(res);
+      let assessment: VerdictAssessment;
+      let defanged: string | undefined;
+
+      if (mode === "message") {
+        const outcome = await submitMessageCheck(
+          messageText,
+          controller.signal,
+        );
+        if (outcome.status !== "completed") {
+          setNetworkError(outcome.message);
+          return;
+        }
+        assessment = outcome.assessment;
+      } else {
+        const candidateUrl = /^https?:\/\//i.test(urlText.trim())
+          ? urlText.trim()
+          : `https://${urlText.trim()}`;
+        const outcome = await submitUrlCheck(candidateUrl, controller.signal);
+        if (outcome.status !== "completed") {
+          setNetworkError(outcome.message);
+          return;
+        }
+        assessment = outcome.assessment;
+        defanged = candidateUrl.replace(/^http/i, "hxxp").replace(/\./g, "[.]");
+      }
+
+      setResult({
+        analysisId: assessment.assessmentId,
+        mode,
+        verdict: assessment.verdict,
+        summaryBn: assessment.summaryBn,
+        summaryEn: assessment.summaryEn,
+        reasons: assessment.evidence.map((ev) => ({
+          id: ev.evidenceId,
+          textBn: ev.explanationBn,
+          textEn: ev.explanationEn,
+          provenance: ev.ruleVersion.startsWith("intel")
+            ? "verified_indicator"
+            : "pattern_detected",
+        })),
+        recommendedActionsBn: assessment.recommendedActions.map(
+          (a) => a.textBn,
+        ),
+        recommendedActionsEn: assessment.recommendedActions.map(
+          (a) => a.textEn,
+        ),
+        limitationsBn: assessment.limitationsBn,
+        limitationsEn: assessment.limitationsEn,
+        defangedUrl: defanged,
+        modelVersion: assessment.assessmentPolicyVersion,
+        timestamp: new Date().toISOString(),
+        isSimulated: false as unknown as true,
+      });
     } catch (error) {
       if ((error as Error).name === "AbortError") {
         // User cancelled cleanly
-      } else if ((error as Error).message === "SIMULATED_TIMEOUT") {
-        setNetworkError(t.checker.errTimeout);
       } else {
-        setNetworkError(t.checker.errNetwork);
+        setNetworkError(
+          error instanceof Error && error.message
+            ? error.message
+            : t.checker.errNetwork,
+        );
       }
     } finally {
       clearTimeout(slowTimer);

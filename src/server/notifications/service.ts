@@ -1,6 +1,8 @@
 import "server-only";
 
 import { parseServerEnv } from "@/config/env";
+import { getDb } from "@/db";
+import { notificationDeliveryLogs } from "@/db/schema";
 import { logEvent } from "@/server/logging/logger";
 
 export type NotificationTemplateType =
@@ -55,6 +57,29 @@ function buildSafeSubjectAndText(params: SendNotificationParams): {
   }
 }
 
+async function persistDeliveryLog(
+  template: NotificationTemplateType,
+  referenceId: string,
+  result: NotificationDeliveryResult,
+): Promise<void> {
+  const env = parseServerEnv();
+  if (!env.DATABASE_URL) return;
+  try {
+    const db = getDb();
+    await db.insert(notificationDeliveryLogs).values({
+      template,
+      referenceId,
+      mode: result.mode,
+      providerMessageId: result.messageId ?? null,
+    });
+  } catch {
+    logEvent("warn", "Failed to persist notification delivery log", {
+      template,
+      mode: result.mode,
+    });
+  }
+}
+
 /**
  * Privacy-safe transactional notification sender via Resend.
  * Never includes raw message text, URLs, OTPs, or PINs; degrades gracefully when unconfigured.
@@ -66,12 +91,22 @@ export async function sendSafeNotificationEmail(
     params.template !== "account_security_event" &&
     params.userOptedIn === false
   ) {
-    return { delivered: false, mode: "unsubscribed_skipped" };
+    const res: NotificationDeliveryResult = {
+      delivered: false,
+      mode: "unsubscribed_skipped",
+    };
+    await persistDeliveryLog(params.template, params.referenceId, res);
+    return res;
   }
 
   const env = parseServerEnv();
   if (!env.RESEND_API_KEY) {
-    return { delivered: false, mode: "unconfigured_skipped" };
+    const res: NotificationDeliveryResult = {
+      delivered: false,
+      mode: "unconfigured_skipped",
+    };
+    await persistDeliveryLog(params.template, params.referenceId, res);
+    return res;
   }
 
   const { subject, text } = buildSafeSubjectAndText(params);
@@ -97,19 +132,31 @@ export async function sendSafeNotificationEmail(
         template: params.template,
         status: res.status,
       });
-      return { delivered: false, mode: "delivery_failed" };
+      const failedRes: NotificationDeliveryResult = {
+        delivered: false,
+        mode: "delivery_failed",
+      };
+      await persistDeliveryLog(params.template, params.referenceId, failedRes);
+      return failedRes;
     }
 
     const body = (await res.json()) as { id?: string };
-    return {
+    const okRes: NotificationDeliveryResult = {
       delivered: true,
       mode: "resend",
       messageId: body.id,
     };
+    await persistDeliveryLog(params.template, params.referenceId, okRes);
+    return okRes;
   } catch {
     logEvent("warn", "Resend notification request failed", {
       template: params.template,
     });
-    return { delivered: false, mode: "delivery_failed" };
+    const failedRes: NotificationDeliveryResult = {
+      delivered: false,
+      mode: "delivery_failed",
+    };
+    await persistDeliveryLog(params.template, params.referenceId, failedRes);
+    return failedRes;
   }
 }

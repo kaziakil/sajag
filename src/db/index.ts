@@ -1,12 +1,15 @@
 import "server-only";
 
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import { Pool } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-serverless";
 import { parseServerEnv } from "@/config/env";
 import * as schema from "./schema";
 
+let cachedPool: { url: string; pool: Pool } | null = null;
+
 /**
- * Returns a Drizzle ORM client backed by Neon serverless HTTP driver.
+ * Returns a Drizzle ORM client backed by Neon serverless Pool driver.
+ * Supports interactive transactions (`db.transaction(...)`) and pooled connections.
  * Throws explicitly if DATABASE_URL is not configured.
  */
 export function getDb() {
@@ -16,6 +19,15 @@ export function getDb() {
       "DATABASE_URL is not configured. Set it in .env.local or Vercel Environment Variables.",
     );
   }
-  const sql = neon(DATABASE_URL);
-  return drizzle({ client: sql, schema });
+
+  if (!cachedPool || cachedPool.url !== DATABASE_URL) {
+    cachedPool = {
+      url: DATABASE_URL,
+      pool: new Pool({ connectionString: DATABASE_URL }),
+    };
+  }
+
+  return drizzle({ client: cachedPool.pool, schema });
 }
+
+export type SajagDb = ReturnType<typeof getDb>;

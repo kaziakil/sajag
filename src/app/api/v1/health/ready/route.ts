@@ -9,12 +9,33 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const env = parseServerEnv();
 
+  const redisConfigured = Boolean(
+    env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN,
+  );
+  let redisStatus: "not_configured" | "reachable" | "unreachable" =
+    "not_configured";
+
+  if (redisConfigured) {
+    try {
+      const redisRes = await fetch(`${env.UPSTASH_REDIS_REST_URL}/ping`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${env.UPSTASH_REDIS_REST_TOKEN}`,
+        },
+        cache: "no-store",
+        signal: AbortSignal.timeout(2500),
+      });
+      redisStatus = redisRes.ok ? "reachable" : "unreachable";
+    } catch {
+      redisStatus = "unreachable";
+    }
+  }
+
   const checks = {
     database: env.DATABASE_URL ? "configured" : "not_configured",
-    redis:
-      env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN
-        ? "configured"
-        : "not_configured",
+    redis: redisStatus,
+    notifications: env.RESEND_API_KEY ? "configured" : "not_configured",
+    observability: env.SENTRY_DSN ? "configured" : "not_configured",
   } as const;
 
   if (!env.DATABASE_URL) {

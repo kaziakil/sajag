@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { apiError, apiSuccess } from "@/lib/validation/api";
 import { urlInputSchema } from "@/lib/validation/forms";
+import { getOptionalAuthenticatedUser } from "@/server/admin/session";
 import { orchestrateAnalysis } from "@/server/analysis/orchestrator";
 import { toSafeErrorResponse } from "@/server/errors/app-error";
 
@@ -42,11 +43,13 @@ export async function POST(req: NextRequest) {
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 
   try {
+    const authUser = await getOptionalAuthenticatedUser();
     const orchestrated = await orchestrateAnalysis({
       inputType: "url",
       originalUrl: typeof rawUrl === "string" ? rawUrl.trim() : parsed.data,
       canonicalUrl: parsed.data,
       clientIdentifier: clientIp,
+      ownerUserId: authUser?.userId,
     });
 
     return apiSuccess(orchestrated.assessment, 200);

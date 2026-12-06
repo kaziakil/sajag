@@ -55,30 +55,33 @@ export async function saveAnalysisAssessment(params: {
   const db = getDb();
   const { assessment, detectedLang } = params;
 
-  await db.insert(analysisRecords).values({
-    id: assessment.assessmentId,
-    inputType: assessment.inputType,
-    detectedLang,
-    verdict: assessment.verdict,
-    latencyMs: Math.max(0, Math.round(assessment.processingTimeMs)),
-  });
+  await db.transaction(async (tx) => {
+    await tx.insert(analysisRecords).values({
+      id: assessment.assessmentId,
+      inputType: assessment.inputType,
+      detectedLang,
+      verdict: assessment.verdict,
+      latencyMs: Math.max(0, Math.round(assessment.processingTimeMs)),
+    });
 
-  if (assessment.reasons.length > 0) {
-    await db.insert(detectionSignals).values(
-      assessment.reasons.map((r) => ({
-        analysisId: assessment.assessmentId,
-        reasonCode: r.signalId,
-        engine: assessment.inputType === "message" ? "rules_v1" : "url_static",
-        severity:
-          r.severity === "high" || r.severity === "critical"
-            ? "high"
-            : r.severity === "moderate"
-              ? "medium"
-              : "low",
-        verificationStatus: "pattern_detected",
-      })),
-    );
-  }
+    if (assessment.reasons.length > 0) {
+      await tx.insert(detectionSignals).values(
+        assessment.reasons.map((r) => ({
+          analysisId: assessment.assessmentId,
+          reasonCode: r.signalId,
+          engine:
+            assessment.inputType === "message" ? "rules_v1" : "url_static",
+          severity:
+            r.severity === "high" || r.severity === "critical"
+              ? "high"
+              : r.severity === "moderate"
+                ? "medium"
+                : "low",
+          verificationStatus: "pattern_detected",
+        })),
+      );
+    }
+  });
 
   return true;
 }
