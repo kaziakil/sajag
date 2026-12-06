@@ -87,6 +87,7 @@
 | **ST06-PH26-WP01** | Sprint 13: User Feedback, Corrections, Trust Signals & Notifications (Prompt 69) | Audited `/api/v1/feedback`, `/api/v1/dashboard/{notifications,settings}`, `ResultFeedbackSection` & IDOR guards, verified `120/120` suite & build, wrote 16 docs in `docs/60-feedback-and-trust/`. |
 | **ST06-PH27-WP01** | Sprint 14: Awareness Centre, Scam Alerts & Editorial Governance (Prompt 70) | Audited `/learn/*`, `src/server/awareness/`, `/api/v1/awareness`, draft exclusion & RBAC publishing, verified `120/120` suite & build, wrote 16 docs in `docs/61-awareness-and-content/`. |
 | **ST06-PH28-WP01** | Sprint 15: End-to-End Integration & Acceptance Testing (Prompt 71) | Audited full modular monolith & 7 user journeys, verified `120/120` web + `5/5` Android + `12/12` Playwright E2E + build, wrote 17 docs in `docs/62-integration-and-acceptance/`. |
+| **ST06-PH29-WP01** | Sprint 16: Comprehensive QA, Detection Evaluation & Release Gates (Prompt 72) | Ran synthetic benchmarks, security/privacy QA, failure injection & release-gate matrix (`Gates A–F`), verified `120/120` suite & build, wrote 18 docs in `docs/63-comprehensive-qa/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
