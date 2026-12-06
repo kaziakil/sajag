@@ -34,6 +34,7 @@
 | **ST03-PH05-WP01** | AI/ML Detection Engine, Threat Intel & Model Governance (Prompt 16) | 18 AI/ML, Bangla/Banglish, rule-engine, URL intel, evaluation & drift docs (`d9c2162`). |
 | **ST03-PH06-WP01** | Security Engineering, Privacy Controls & AppSec Blueprint (Prompt 17) | 20 security, STRIDE, CSP/headers, RBAC/MFA, SSRF, SDLC, IR & `SEC-TASK-*` backlog docs in `docs/08-security-and-privacy/`. |
 | **ST04-PH01-WP02** | Complete UX Strategy, IA, User Journeys & Experience Design (Prompt 18) | 22 UX strategy, IA, journey, wireframe, Bangla-first, a11y, trust, analytics, test-plan & backlog docs in `docs/09-ux/`. |
+| **ST04-PH01-WP03** | Brand Identity, Visual Direction, Design System & UI Components (Prompt 19) | 17 brand strategy, visual direction, logo, colour, typography, token, icon, component, verdict, screen, responsive, motion, a11y, voice, handoff & decision docs in `docs/10-brand/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
