@@ -49,6 +49,7 @@
 | **ST05-PH08-WP01** | Rule-Based Scam Detection Engine, Risk Signals & Evidence Generation (Prompt 31) | `src/server/detection/` (`rules-1.0.0`, `agg-1.0.0`, 17 signals, 17 active + 1 inactive rule, 29-sample synthetic corpus), integrated into `orchestrateAnalysis`, `51/51` unit tests, `10/10` Playwright tests & 21 docs in `docs/22-rule-engine/`. |
 | **ST05-PH09-WP01** | Detection Verdict Engine, Risk Assessment & 4-Category UI Integration (Prompt 32) | `src/server/verdict/` (`policy-1.0.0`), `VerdictResultCard`, `POST /api/v1/analyze/{message,url}` (`200 OK`), `POST /api/v1/feedback`, `58/58` unit tests, `10/10` Playwright+`axe-core` tests & 20 docs in `docs/23-verdict-engine/`. |
 | **ST05-PH10-WP01** | Production Result Dashboard, Evidence Presentation & Guidance Experience (Prompt 33) | `src/components/results/` (`VerdictSummary`, `EvidenceList`, `AssessmentExplanation`, `RecommendedActions`, `ResultFeedbackSection`, `ResultDashboard`), `/results/[id]`, `trackResultEvent`, `61/61` unit tests, `10/10` Playwright+`axe-core` tests & 20 docs in `docs/24-results-experience/`. |
+| **ST05-PH11-WP01** | Scam Reporting System, Taxonomy, Redaction & Lifecycle API (Prompt 34) | `src/server/reporting/` (`report-tax-1.0.0`, 14 categories, 7 channels, lifecycle, redaction, dedup fingerprint), `src/server/repositories/reports.ts`, `POST /api/v1/reports`, `GET /api/v1/reports/[id]/status`, `/report` production UI, `66/66` unit tests, `10/10` Playwright tests & 21 docs in `docs/25-reporting/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
