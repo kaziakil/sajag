@@ -56,6 +56,7 @@
 | **ST05-PH15-WP01** | Unified Detection Intelligence Fusion & Final Verdict Orchestration (Prompt 38) | `src/server/fusion/` (`fusion-1.0.0`, rules + verified intel + fail-safe ML), unified `orchestrateAnalysis` (`componentStatus`, `versions`), admin version visibility, `83/83` unit tests, `10/10` Playwright tests & 22 docs in `docs/29-unified-detection/`. |
 | **ST05-PH16-WP01** | Awareness & Education Centre, Guides, Quizzes, Glossary & FAQ (Prompt 39) | `src/server/awareness/` (published-only filtering, RBAC publishing), `/learn`, `/learn/[slug]`, `/learn/what-to-do`, `/learn/quizzes`, `/learn/glossary`, `/learn/faq`, `sitemap.ts`, `86/86` unit tests, `10/10` Playwright+`axe-core` tests & 23 docs in `docs/30-awareness/`. |
 | **ST05-PH17-WP01** | User Accounts, Personal Dashboard, History, Saved Resources, Notifications & Privacy Controls (Prompt 40) | `src/server/dashboard/` (strict `ownerUserId` IDOR checks), 10 `/dashboard/*` pages, 6 `/api/v1/dashboard/*` endpoints (`401` unauth, `Cache-Control: no-store`), data export/deletion, `90/90` unit tests, `10/10` Playwright tests & 20 docs in `docs/31-user-dashboard/`. |
+| **ST05-PH18-WP01** | Android Application, Share-to-Check & Mobile-First Experience (Prompt 41) | `android-app/` (Expo React Native + `withSajagShareIntent.js` for `ACTION_SEND`/`ACTION_SEND_MULTIPLE`), `GET /api/v1/awareness`, `5/5` Android Vitest tests, `90/90` web tests & 22 docs in `docs/32-android/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
