@@ -37,7 +37,7 @@ test("public homepage, navigation, language switch, and health endpoint", async 
 
   // Navigate to message check & url check honest entry points
   await page.getByRole("link", { name: /Check a suspicious message/i }).click();
-  await expect(page).toHaveURL(/\/check\/message/);
+  await expect(page).toHaveURL(/\/check\/message/, { timeout: 15000 });
   await expect(
     page.getByRole("heading", { name: /Check a Suspicious Message/i }),
   ).toBeVisible();

@@ -43,6 +43,7 @@
 | **ST05-PH02-WP01** | Complete Database Schema Implementation, Relationships & Validation (Prompt 25) | All 15 Drizzle PostgreSQL tables (`src/db/schema/`), clean baseline migration `0000_stale_jamie_braddock.sql`, synthetic fixtures (`src/db/fixtures/`), `22/22` unit tests, `8/8` Playwright tests & 18 docs in `docs/16-database/`. |
 | **ST05-PH03-WP01** | Authentication, Session Management, RBAC & Account Security (Prompt 26) | Better Auth `1.7.29` (`drizzleAdapter`, `twoFactor`, `nextCookies`), `/api/auth/[...all]`, `/admin/login`, server-enforced `/admin` guard, 5-role RBAC matrix, `25/25` unit tests, `10/10` Playwright tests & 19 docs in `docs/17-auth/`. |
 | **ST05-PH04-WP01** | Message Checking Interface, Submission Workflow & Input Processing (Prompt 27) | `/check/message`, `MessageCheckerForm`, `submitMessageCheck`, `pii-redactor.ts`, `POST /api/v1/analyze/message` (`501 DETECTION_ENGINE_PENDING` honest boundary), `28/28` unit tests, `10/10` Playwright tests & 15 docs in `docs/18-message-checker/`. |
+| **ST05-PH05-WP01** | Text Preprocessing Pipeline, Bangla/Banglish Processing & Redaction (Prompt 28) | `preproc-1.0.0` (`src/server/preprocessing/`): NFC Unicode + anomaly detection, Bangla/Banglish/English/Mixed/Uncertain ID, 6-category redaction, structural/URL/entity extraction, integrated into `/api/v1/analyze/message`, `33/33` unit tests, `10/10` Playwright tests & 16 docs in `docs/19-preprocessing/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |

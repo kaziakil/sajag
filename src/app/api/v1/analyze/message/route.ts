@@ -2,12 +2,13 @@ import { NextRequest } from "next/server";
 import { apiError } from "@/lib/validation/api";
 import { messageInputSchema } from "@/lib/validation/forms";
 import { logEvent } from "@/server/logging/logger";
+import { preprocessMessage } from "@/server/preprocessing/pipeline";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Authoritative validation & rate-limit boundary for POST /api/v1/analyze/message.
+ * Authoritative validation, rate-limit, and preprocessing boundary for POST /api/v1/analyze/message.
  * Live detection engine is deferred to Stage 5/Prompt 29+; returns honest 501 status
  * without logging raw submitted message content or returning fake verdicts.
  */
@@ -48,10 +49,16 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Log only non-PII operational metadata (never raw text)
-  logEvent("info", "Message check request validated (engine pending)", {
+  const preprocessed = preprocessMessage(parsed.data.text);
+
+  // Log only non-PII operational metadata (never raw or unredacted text)
+  logEvent("info", "Message preprocessed (detection engine pending)", {
     route: "/api/v1/analyze/message",
-    charLength: parsed.data.text.length,
+    preprocessingVersion: preprocessed.version,
+    language: preprocessed.language,
+    charLength: preprocessed.structuralFeatures.charCount,
+    redactedCount: preprocessed.redactedCount,
+    processingTimeMs: preprocessed.processingTimeMs,
   });
 
   return apiError(
