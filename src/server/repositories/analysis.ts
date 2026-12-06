@@ -24,6 +24,21 @@ export async function findAnalysisRecordById(id: string) {
   return rows[0] ?? null;
 }
 
+export async function findDetectionSignalsByAnalysisId(analysisId: string) {
+  const db = getDb();
+  return db
+    .select({
+      id: detectionSignals.id,
+      reasonCode: detectionSignals.reasonCode,
+      engine: detectionSignals.engine,
+      severity: detectionSignals.severity,
+      verificationStatus: detectionSignals.verificationStatus,
+      createdAt: detectionSignals.createdAt,
+    })
+    .from(detectionSignals)
+    .where(eq(detectionSignals.analysisId, analysisId));
+}
+
 /**
  * Persists minimal assessment metadata and signal codes when DATABASE_URL is configured.
  * Never persists raw submitted messages, raw URLs, or personal credentials.

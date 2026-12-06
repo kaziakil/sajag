@@ -48,6 +48,7 @@
 | **ST05-PH07-WP01** | Unified Analysis Backend, Lifecycle State Machine & Retrieval API (Prompt 30) | `src/server/analysis/` (`lifecycle.ts`, `orchestrator.ts`), `src/server/repositories/analysis.ts`, unified `/api/v1/analyze/{message,url}`, `/api/v1/analysis/[id]/status`, `/api/v1/results/[id]`, `44/44` unit tests, `10/10` Playwright tests & 19 docs in `docs/21-analysis-backend/`. |
 | **ST05-PH08-WP01** | Rule-Based Scam Detection Engine, Risk Signals & Evidence Generation (Prompt 31) | `src/server/detection/` (`rules-1.0.0`, `agg-1.0.0`, 17 signals, 17 active + 1 inactive rule, 29-sample synthetic corpus), integrated into `orchestrateAnalysis`, `51/51` unit tests, `10/10` Playwright tests & 21 docs in `docs/22-rule-engine/`. |
 | **ST05-PH09-WP01** | Detection Verdict Engine, Risk Assessment & 4-Category UI Integration (Prompt 32) | `src/server/verdict/` (`policy-1.0.0`), `VerdictResultCard`, `POST /api/v1/analyze/{message,url}` (`200 OK`), `POST /api/v1/feedback`, `58/58` unit tests, `10/10` Playwright+`axe-core` tests & 20 docs in `docs/23-verdict-engine/`. |
+| **ST05-PH10-WP01** | Production Result Dashboard, Evidence Presentation & Guidance Experience (Prompt 33) | `src/components/results/` (`VerdictSummary`, `EvidenceList`, `AssessmentExplanation`, `RecommendedActions`, `ResultFeedbackSection`, `ResultDashboard`), `/results/[id]`, `trackResultEvent`, `61/61` unit tests, `10/10` Playwright+`axe-core` tests & 20 docs in `docs/24-results-experience/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |

@@ -72,6 +72,12 @@ test("public homepage, navigation, language switch, and health endpoint", async 
   await page.getByRole("button", { name: /Check Link/i }).click();
   await expect(page.getByTestId("verdict-result-card")).toBeVisible();
 
+  await page.goto("/results/550e8400-e29b-41d4-a716-446655440000");
+  await expect(
+    page.getByRole("heading", { name: /Analysis Result Unavailable|যাচাইয়ের ফলাফল পাওয়া যায়নি/i }),
+  ).toBeVisible();
+  await runAxe(page);
+
   const res = await request.get("/api/v1/health");
   expect(res.status()).toBe(200);
   const body = await res.json();
