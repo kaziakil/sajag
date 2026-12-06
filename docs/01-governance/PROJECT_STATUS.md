@@ -94,6 +94,7 @@
 | **ST06-PH33-WP01** | Sprint 20: Controlled Pilot Execution & Evidence Framework (Prompt 76) | Verified pre-execution gates (Stages B–D blocked on `DEC-012`/`EX-04`/`EX-05`/Gate E); wrote 18 execution, monitoring & reporting docs in `docs/67-pilot-execution/`. |
 | **ST06-PH34-WP01** | Sprint 21: Pilot Evaluation & Expansion Decision (Prompt 77) | Conducted honest evidence gap audit, verified `31/31` detection/verdict baseline (`rules-1.0.0`/`fusion-1.0.0`), recommended Option C (Hold before expansion); wrote 21 docs in `docs/68-pilot-evaluation/`. |
 | **ST06-PH35-WP01** | Sprint 22: Release Hardening & Controlled Expansion Prep (Prompt 78) | Verified full RC1 regression (`120/120` web, `5/5` Android, `0` prod vulns, clean build), prepared 8 runbooks, release manifest & Stage B expansion plan in `docs/69-release-hardening/`. |
+| **ST06-PH36-WP01** | Sprint 23: Controlled Expansion & Multi-Cohort Framework (Prompt 79) | Prepared multi-cohort design (`10–20` -> `200–300` -> `500–1,000` proposed), safety/scaling plans & Option C hold decision across 19 docs in `docs/70-controlled-expansion/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
