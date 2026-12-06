@@ -67,6 +67,7 @@
 | **ST06-PH06-WP01** | Threat Intelligence Expansion, Partnerships & Ecosystem Integration (Prompt 49) | `src/server/ecosystem/partner-sandbox.ts` (scoped auth, PII screening, cross-partner isolation), `tests/unit/ecosystem-partner.test.ts` (`107/107` web tests, `5/5` Android tests), ScamCheck/CIRT audit & 25 docs in `docs/40-ecosystem/`. |
 | **ST06-PH07-WP01** | Product Growth Strategy, User Acquisition, Community & Retention (Prompt 50) | Hardened `src/app/robots.ts`, `tests/unit/growth-seo-analytics.test.ts` (`110/110` web tests, `5/5` Android tests), SEO/editorial/ambassador/budget/crisis plans & 25 docs in `docs/41-growth/`. |
 | **ST06-PH08-WP01** | Funding Strategy, Grant Research, Financial Modelling & Sustainability (Prompt 51) | 11-sheet formula-linked `docs/42-funding/SAJAG-FINANCIAL-MODEL.xlsx`, `iDEA`/`Startup BD`/`ISOC`/`Mozilla` grant research, grant/pitch packages & 23 docs in `docs/42-funding/`. |
+| **ST06-PH09-WP01** | Legal Structure, Organisational Governance, IP & Compliance Readiness (Prompt 52) | Legal readiness audit, Companies Act 1994 / Copyright Act 2023 / Trademarks Act 2009 / 2025 Ordinances research, draft legal notices, compliance register & 21 docs in `docs/43-legal-governance/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
