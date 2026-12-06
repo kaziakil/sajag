@@ -89,6 +89,7 @@
 | **ST06-PH28-WP01** | Sprint 15: End-to-End Integration & Acceptance Testing (Prompt 71) | Audited full modular monolith & 7 user journeys, verified `120/120` web + `5/5` Android + `12/12` Playwright E2E + build, wrote 17 docs in `docs/62-integration-and-acceptance/`. |
 | **ST06-PH29-WP01** | Sprint 16: Comprehensive QA, Detection Evaluation & Release Gates (Prompt 72) | Ran synthetic benchmarks, security/privacy QA, failure injection & release-gate matrix (`Gates A–F`), verified `120/120` suite & build, wrote 18 docs in `docs/63-comprehensive-qa/`. |
 | **ST06-PH30-WP01** | Sprint 17: Security Hardening, Privacy Engineering & Pentest Readiness (Prompt 73) | Verified `7/7` security/RBAC tests, `pnpm audit` (`0` high/crit), `120/120` suite & build; wrote 23 docs in `docs/64-security-hardening/`. |
+| **ST06-PH31-WP01** | Sprint 18: Production Infrastructure Validation & RC Preparation (Prompt 74) | Audited deployment/DB/Redis/health/CI configs, verified `14/14` infra/DB/env/health tests, wrote 20 docs in `docs/65-production-infrastructure/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
