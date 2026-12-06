@@ -82,6 +82,7 @@
 | **ST06-PH21-WP01** | Sprint 8: ML Classification Pipeline, Dataset Governance & Safe Integration (Prompt 64) | Audited `ml/`, `src/server/ml/`, `/api/internal/ml/classify` & `ml-pipeline.test.ts` (`4/4` tests), verified `120/120` suite & build, wrote 24 docs in `docs/55-ml-classification/`. |
 | **ST06-PH22-WP01** | Sprint 9: Verified Threat Intelligence Integration & Provenance (Prompt 65) | Audited `src/server/intelligence/`, normalisation, lifecycle & external licensing, verified `4/4` intel + `120/120` suite & build, wrote 21 docs in `docs/56-threat-intelligence-integration/`. |
 | **ST06-PH23-WP01** | Sprint 10: Evidence Fusion, Explanation Engine & Verdict Orchestration (Prompt 66) | Audited `src/server/fusion/`, `src/server/verdict/`, `explanations.ts` & `policy.ts`, verified `120/120` suite & build, wrote 20 docs in `docs/57-evidence-fusion/`. |
+| **ST06-PH24-WP01** | Sprint 11: Production Results Experience, Evidence UI & Feedback (Prompt 67) | Audited `/results/[id]`, `ResultDashboard`, `ResultPageClient` & `ResultFeedbackSection`, verified `120/120` suite & build, wrote 22 docs in `docs/58-production-results/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
