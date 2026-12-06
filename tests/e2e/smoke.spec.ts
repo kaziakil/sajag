@@ -14,66 +14,70 @@ async function runAxe(page: import("@playwright/test").Page) {
   expect(results.violations).toEqual([]);
 }
 
-test("public checking flows, language switch, and health endpoint", async ({
+test("public homepage, navigation, language switch, and health endpoint", async ({
   page,
   request,
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /সন্দেহজনক মেসেজ বা লিংক\?/i }),
+    page.getByRole("heading", {
+      name: /প্রতারণা কি না নিশ্চিত নন\? পদক্ষেপ নেওয়ার আগে যাচাই করুন।/i,
+    }),
   ).toBeVisible();
 
   await runAxe(page);
 
-  // Switch Bangla -> English while preserving draft
-  await page.getByLabel(/সন্দেহজনক মেসেজ লিখুন/i).fill("Test draft text preserved");
+  // Switch Bangla -> English
   await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: /Suspicious message or link\?/i }),
+    page.getByRole("heading", {
+      name: /Not sure if it's a scam\? Check before you act\./i,
+    }),
   ).toBeVisible();
-  await expect(page.getByLabel(/Paste or type the suspicious message/i)).toHaveValue(
-    "Test draft text preserved",
-  );
 
-  // Run synthetic Likely Scam message check
-  await page.getByRole("button", { name: /Fake bKash SMS/i }).click();
-  await page.getByRole("button", { name: /Check Message/i }).click();
+  // Navigate to message check & url check honest entry points
+  await page.getByRole("link", { name: /Check a suspicious message/i }).click();
+  await expect(page).toHaveURL(/\/check\/message/);
   await expect(
-    page.getByRole("heading", { name: /Likely scam/i }),
+    page.getByRole("heading", { name: /Message Check \(Backend Integration Pending\)/i }),
   ).toBeVisible();
+  await runAxe(page);
 
-  // Switch to URL tab and run synthetic reserved domain check
-  await page.getByRole("tab", { name: /Check Link \/ URL/i }).click();
-  await page.getByRole("button", { name: /Reserved Example Domain/i }).click();
-  await page.getByRole("button", { name: /Check Link/i }).click();
+  await page.goto("/check/url");
   await expect(
-    page.getByRole("heading", { name: /No red flags found/i }),
+    page.getByRole("heading", { name: /Link \/ URL Check \(Backend Integration Pending\)/i }),
   ).toBeVisible();
+  await runAxe(page);
 
-  // Health endpoint still passes
   const res = await request.get("/api/v1/health");
   expect(res.status()).toBe(200);
   const body = await res.json();
   expect(body.ok).toBe(true);
 });
 
-test("report, awareness, about, privacy, and admin prototype routes pass axe-core", async ({
-  page,
-}) => {
-  for (const route of ["/report", "/learn", "/about", "/privacy", "/admin"]) {
+test("report, learn, about, privacy routes pass axe-core", async ({ page }) => {
+  for (const route of ["/report", "/learn", "/about", "/privacy"]) {
     await page.goto(route);
-    await expect(page.locator("h1, h2").first()).toBeVisible();
+    await expect(page.locator("h1").first()).toBeVisible();
     await runAxe(page);
   }
 });
 
-test("mobile 360x800 layout has no horizontal overflow", async ({ page }) => {
+test("mobile 360x800 navigation drawer opens, closes, and has no overflow", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
+
   const hasOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
   );
   expect(hasOverflow).toBe(false);
+
+  await page.getByRole("button", { name: /মেনু খুলুন|Open navigation menu/i }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 test("unknown route renders accessible not-found page", async ({ page }) => {

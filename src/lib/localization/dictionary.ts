@@ -3,36 +3,181 @@ import type { Locale } from "@/types/prototype";
 export const UI_COPY = {
   bn: {
     brandName: "সজাগ | SAJAG",
-    protoBanner: "সিমুলেটেড ইন্টারঅ্যাক্টিভ প্রোটোটাইপ • শুধুমাত্র নমুনা তথ্য (লাইভ প্রোডাকশন নয়)",
     skipToMain: "মূল অংশে যান",
     nav: {
       home: "হোম",
+      checkMessage: "মেসেজ চেক",
+      checkUrl: "লিংক চেক",
       check: "চেক করুন",
       report: "রিপোর্ট করুন",
       learn: "সচেতনতা",
-      about: "সম্পর্কে ও সাহায্য",
+      about: "সম্পর্কে",
       privacy: "গোপনীয়তা",
-      admin: "অ্যাডমিন প্রোটোটাইপ",
+      admin: "অ্যাডমিন",
     },
     hero: {
-      headline: "সন্দেহজনক মেসেজ বা লিংক? যাচাই করুন SAJAG-এ।",
-      subheadline: "টাকা পাঠানোর বা কোড দেওয়ার আগে এখানে যাচাই করুন। (লগইন ছাড়াই সম্পূর্ণ বেনামে ব্যবহারযোগ্য)",
+      badge: "বাংলাদেশ-কেন্দ্রিক ডিজিটাল নিরাপত্তা সহায়িকা",
+      headline: "প্রতারণা কি না নিশ্চিত নন? পদক্ষেপ নেওয়ার আগে যাচাই করুন।",
+      subheadline:
+        "টাকা পাঠানোর বা গোপন কোড দেওয়ার আগে সন্দেহজনক মেসেজ ও লিংকের সতর্কতামূলক লক্ষণ বুঝুন এবং সচেতন সিদ্ধান্ত নিন।",
+      primaryCta: "সন্দেহজনক মেসেজ চেক করুন",
+      secondaryCta: "সন্দেহজনক লিংক চেক করুন",
+    },
+    quickCheck: {
+      heading: "কী যাচাই করতে চান?",
+      subheading:
+        "সহজ দুইটি পথ—আপনার হাতে থাকা মেসেজ বা ওয়েব লিংক অনুযায়ী বেছে নিন।",
+      statusTag: "পরবর্তী ধাপে সক্রিয় হবে (ব্যাকএন্ড সংযোগ বাকি)",
+      msgTitle: "মেসেজ চেক করুন",
+      msgDesc:
+        "SMS, WhatsApp বা Messenger-এ পাওয়া বাংলা, বাংলিশ বা ইংরেজি বার্তা পরীক্ষা করার প্রবেশপথ।",
+      msgCta: "মেসেজ চেকারে যান",
+      urlTitle: "লিংক / URL চেক করুন",
+      urlDesc:
+        "অচেনা ওয়েবসাইট বা সংক্ষিপ্ত লিংকে ক্লিক করার আগে ঝুঁকির লক্ষণ দেখার প্রবেশপথ।",
+      urlCta: "লিংক চেকারে যান",
+    },
+    howItWorks: {
+      heading: "SAJAG কীভাবে কাজ করে",
+      steps: [
+        {
+          num: "১",
+          title: "সন্দেহজনক মেসেজ বা লিংক দিন",
+          desc: "আপনার ব্যক্তিগত পিন বা ওটিপি বাদ দিয়ে সন্দেহজনক বার্তা বা লিংক জমা দিন।",
+        },
+        {
+          num: "২",
+          title: "লক্ষণ ও তথ্য মিলিয়ে দেখা",
+          desc: "SAJAG পরিচিত প্রতারণার কৌশল ও থ্রেট-ইন্টেলিজেন্স লক্ষণ পরীক্ষা করে।",
+        },
+        {
+          num: "৩",
+          title: "ফলাফল, কারণ ও সীমাবদ্ধতা দেখুন",
+          desc: "কেন ঝুঁকিপূর্ণ বা অনিশ্চিত মনে হয়েছে তা সহজ ভাষায় ও সীমাবদ্ধতাসহ জানুন।",
+        },
+        {
+          num: "৪",
+          title: "প্রস্তাবিত করণীয় অনুসরণ করুন",
+          desc: "টাকা পাঠানো বা কোড দেওয়ার আগে নিরাপদ পরবর্তী পদক্ষেপ বেছে নিন।",
+        },
+      ],
+    },
+    verdictsExplain: {
+      heading: "SAJAG-এর চারটি ফলাফল বুঝুন",
+      disclaimerTitle: "গুরুত্বপূর্ণ: 'কোনো ঝুঁকির চিহ্ন পাওয়া যায়নি' মানে 'নিরাপদ' নয়।",
+      disclaimerBody:
+        "প্রতারকরা প্রতিনিয়ত নতুন কৌশল তৈরি করে। তাই কোনো মেসেজে পরিচিত ঝুঁকি না মিললেও শতভাগ নিরাপদ ধরে নেবেন না।",
+      items: [
+        {
+          key: "likely_scam" as const,
+          label: "প্রতারণার উচ্চ ঝুঁকি (Likely scam)",
+          desc: "উপলব্ধ প্রমাণে প্রতারণার একাধিক শক্তিশালী লক্ষণ পাওয়া গেছে।",
+        },
+        {
+          key: "suspicious" as const,
+          label: "সন্দেহজনক (Suspicious)",
+          desc: "এক বা একাধিক সতর্কতামূলক লক্ষণ আছে; আলাদাভাবে যাচাই করা প্রয়োজন।",
+        },
+        {
+          key: "no_red_flags_found" as const,
+          label: "কোনো ঝুঁকির চিহ্ন পাওয়া যায়নি",
+          desc: "প্রচলিত পরীক্ষায় ঝুঁকির চিহ্ন মেলেনি—তবে এটি নিরাপত্তার নিশ্চয়তা নয়।",
+        },
+        {
+          key: "cant_tell" as const,
+          label: "নিশ্চিত হওয়া যায়নি (Can't tell)",
+          desc: "তথ্য অপর্যাপ্ত বা অস্পষ্ট হওয়ায় নির্ভরযোগ্য সিদ্ধান্ত নেওয়া যায়নি।",
+        },
+      ],
+    },
+    commonScams: {
+      heading: "বাংলাদেশে প্রচলিত প্রতারণার ধরন",
+      subheading:
+        "কোনো বৈধ প্রতিষ্ঠানকে প্রতারক হিসেবে দেখানো নয়—বরং ছদ্মবেশী কৌশলগুলো চিনতে শিখুন।",
+      cta: "সচেতনতা কেন্দ্র দেখুন",
+      items: [
+        {
+          title: "ভুয়া বিকাশ বা নগদ সহায়তা বার্তা",
+          desc: "অ্যাকাউন্ট বন্ধের ভয় দেখিয়ে ভুয়া লিংক বা কলব্যাক চাওয়া।",
+        },
+        {
+          title: "OTP ও PIN চুরির চেষ্টা",
+          desc: "ভুল করে কোড গেছে বা আপডেটের কথা বলে গোপন নম্বর চাওয়া।",
+        },
+        {
+          title: "ভুয়া পুরস্কার ও লটারি",
+          desc: "অপ্রত্যাশিত পুরস্কার জেতার লোভ দেখিয়ে অগ্রিম ফি চাওয়া।",
+        },
+        {
+          title: "ভুয়া চাকরি ও অনলাইন টাস্ক",
+          desc: "সহজ আয়ের প্রলোভন দেখিয়ে অগ্রিম জামানত জমা দিতে বলা।",
+        },
+        {
+          title: "সন্দেহজনক বিনিয়োগ প্রস্তাব",
+          desc: "অস্বাভাবিক দ্রুত ও নিশ্চিত মুনাফার প্রতিশ্রুতি।",
+        },
+        {
+          title: "ভুয়া ডেলিভারি বা কাস্টমস ফি",
+          desc: "অচেনা পার্সেল ছাড়াতে ছোট অঙ্কের পেমেন্ট লিংক পাঠানো।",
+        },
+        {
+          title: "প্রতিষ্ঠান বা সরকারি দপ্তরের ছদ্মবেশ",
+          desc: "অফিসিয়াল পরিচয়ের ভান করে তাৎক্ষণিক টাকা বা তথ্য চাওয়া।",
+        },
+      ],
+    },
+    reportCallout: {
+      heading: "সন্দেহজনক প্রতারণা রিপোর্ট করুন",
+      body: "আপনার রিপোর্ট কমিউনিটি সচেতনতা ও থ্রেট-ইন্টেলিজেন্স উন্নত করতে সাহায্য করে।",
+      bullets: [
+        "রিপোর্ট জমা দিলেই তা স্বয়ংক্রিয়ভাবে যাচাইকৃত তথ্য হিসেবে ধরে নেওয়া হয় না।",
+        "অপ্রয়োজনীয় ব্যক্তিগত তথ্য (নাম, পিন, ওটিপি, NID) দেবেন না।",
+        "রিপোর্ট করা মানে হারানো টাকা ফেরতের নিশ্চয়তা নয়।",
+        "জরুরি আর্থিক ক্ষতির ক্ষেত্রে অবিলম্বে সংশ্লিষ্ট প্রতিষ্ঠান বা ৯৯৯-এ জানান।",
+      ],
+      cta: "রিপোর্ট পাতায় যান",
+    },
+    privacyTrust: {
+      heading: "গোপনীয়তা ও দায়িত্বশীল ব্যবহার",
+      bullets: [
+        "কখনোই আপনার পাসওয়ার্ড, OTP, PIN বা অ্যাকাউন্টের গোপন তথ্য দেবেন না।",
+        "প্রয়োজন ছাড়া ব্যক্তিগত পরিচয় বা সংবেদনশীল তথ্য শেয়ার করা থেকে বিরত থাকুন।",
+        "তথ্য প্রক্রিয়াকরণ প্রকাশিত গোপনীয়তা নীতির অধীনে পরিচালিত হওয়ার জন্য পরিকল্পিত।",
+        "উপলব্ধ প্রমাণের ওপর ভিত্তি করে ফলাফল সীমিত হতে পারে এবং কিছু রিপোর্টে মানবিক যাচাই প্রয়োজন হয়।",
+      ],
+      cta: "গোপনীয়তা নীতি পড়ুন",
+    },
+    finalCta: {
+      heading: "টাকা পাঠানো বা কোড দেওয়ার আগে এক মুহূর্ত থামুন",
+      body: "সন্দেহ হলে তাড়াহুড়ো করবেন না—যাচাই করুন অথবা পরিচিত প্রতারণার কৌশলগুলো দেখে নিন।",
+      primary: "মেসেজ চেক করুন",
+      secondary: "সচেতনতা গাইড পড়ুন",
+    },
+    checkStub: {
+      msgTitle: "মেসেজ যাচাই (ব্যাকএন্ড সংযোগ অপেক্ষমাণ)",
+      urlTitle: "লিংক / URL যাচাই (ব্যাকএন্ড সংযোগ অপেক্ষমাণ)",
+      notice:
+        "প্রকৃত প্রতারণা শনাক্তকরণ ইঞ্জিন ও থ্রেট-ইন্টেলিজেন্স সার্ভিস পরবর্তী ধাপে যুক্ত হবে। এই মুহূর্তে কোনো ভুয়া বা কাল্পনিক ফলাফল দেখানো হচ্ছে না।",
+      backHome: "হোমে ফিরে যান",
+      goLearn: "সচেতনতা গাইড দেখুন",
     },
     checker: {
       tabMessage: "মেসেজ চেক করুন",
       tabUrl: "লিংক / URL চেক করুন",
       messageLabel: "সন্দেহজনক মেসেজ লিখুন বা পেস্ট করুন",
-      messagePlaceholder: "যেমন: আপনার বিকাশ একাউন্ট বন্ধ হবে, সচল করতে এই লিংকে পিন দিন...",
+      messagePlaceholder:
+        "যেমন: আপনার বিকাশ একাউন্ট বন্ধ হবে, সচল করতে এই লিংকে পিন দিন...",
       urlLabel: "সন্দেহজনক ওয়েব লিংক (URL) দিন",
       urlPlaceholder: "যেমন: https://example.com বা সন্দেহজনক কোনো লিংক",
       pasteBtn: "পেস্ট করুন",
       clearBtn: "মুছুন",
       pasteFallback: "ব্রাউজার অনুমতি না দিলে বক্সে চেপে ধরে Paste করুন।",
       privacyNote: "আপনার ব্যক্তিগত PIN, OTP বা NID নম্বর এখানে দেবেন না।",
-      piiWarning: "সতর্কতা: আপনার লেখায় ব্যক্তিগত PIN/OTP বা NID-এর মতো তথ্য থাকতে পারে—অনুগ্রহ করে তা মুছে তারপর যাচাই করুন।",
+      piiWarning:
+        "সতর্কতা: আপনার লেখায় ব্যক্তিগত PIN/OTP বা NID-এর মতো তথ্য থাকতে পারে—অনুগ্রহ করে তা মুছে তারপর যাচাই করুন।",
       submitMsg: "মেসেজ যাচাই করুন",
       submitUrl: "লিংক যাচাই করুন",
-      checking: "সিমুলেটেড যাচাই করা হচ্ছে...",
+      checking: "যাচাই করা হচ্ছে...",
       slowChecking: "একটু সময় লাগছে — পরিচিত প্রতারণার ধরন মিলিয়ে দেখা হচ্ছে...",
       cancelBtn: "বাতিল করুন",
       retryBtn: "আবার চেষ্টা করুন",
@@ -43,7 +188,8 @@ export const UI_COPY = {
       errSchemeUrl: "শুধুমাত্র http:// বা https:// ওয়েব লিংক যাচাই করা যায়।",
       errPrivateUrl: "স্থানীয় বা প্রাইভেট নেটওয়ার্ক ঠিকানা যাচাইযোগ্য নয়।",
       errInvalidUrl: "সঠিক ওয়েব লিংক ফরম্যাট দিন।",
-      errNetwork: "সিমুলেটেড নেটওয়ার্ক ত্রুটি হয়েছে। আপনার লেখা নিরাপদ আছে—আবার চেষ্টা করুন।",
+      errNetwork:
+        "নেটওয়ার্ক ত্রুটি হয়েছে। আপনার লেখা নিরাপদ আছে—আবার চেষ্টা করুন।",
       errTimeout: "যাচাই করতে বেশি সময় লাগছে। তাড়াহুড়ো না করে আবার চেষ্টা করুন।",
       switchMsgHint: "এটি একটি মেসেজ মনে হচ্ছে—মেসেজ হিসেবে চেক করতে চান?",
       switchToMsgBtn: "মেসেজ মোডে যান",
@@ -74,46 +220,199 @@ export const UI_COPY = {
       fbHelpedAvoid: "হ্যাঁ, সতর্ক হয়েছি",
       fbHelpedConfirm: "নিশ্চিত হতে সাহায্য করেছে",
       fbIncorrect: "ফলাফল ভুল / অস্পষ্ট",
-      fbThanks: "ধন্যবাদ! আপনার মতামত (সিমুলেটেড) সংরক্ষণ করা হয়েছে।",
+      fbThanks: "ধন্যবাদ! আপনার মতামত সংরক্ষণ করা হয়েছে।",
     },
     footer: {
-      disclaimer: "SAJAG একটি স্বাধীন জনস্বার্থমূলক ডিজিটাল নিরাপত্তা উদ্যোগ (সরকারি সংস্থা নয়)।",
-      emergency: "জরুরি সহায়তা: জাতীয় জরুরি সেবা ৯৯৯ • বিকাশ ১৬২৪৭ • নগদ ১৬১৬৭",
+      exploreTitle: "ব্যবহার করুন",
+      aboutTitle: "SAJAG সম্পর্কে",
+      trustTitle: "বিশ্বাস ও গোপনীয়তা",
+      description:
+        "SAJAG (সজাগ) একটি স্বাধীন, বাংলা-প্রথম ডিজিটাল প্রতারণা যাচাই ও সচেতনতা প্ল্যাটফর্ম (সরকারি সংস্থা নয়)।",
+      howItWorks: "কীভাবে কাজ করে",
+      termsNotice: "দায়িত্বশীল ব্যবহার নির্দেশিকা",
+      emergency: "জরুরি সহায়তা: ৯৯৯ • বিকাশ ১৬২৪৭ • নগদ ১৬১৬৭",
+      copyright: "© ২০২৬ SAJAG (সজাগ)। সর্বস্বত্ব সংরক্ষিত।",
     },
   },
   en: {
     brandName: "SAJAG | সজাগ",
-    protoBanner: "Simulated Interactive Prototype • Synthetic Sample Data Only (Not Live Production)",
     skipToMain: "Skip to main content",
     nav: {
       home: "Home",
+      checkMessage: "Check Message",
+      checkUrl: "Check Link",
       check: "Check",
-      report: "Report",
-      learn: "Scam Guides",
-      about: "About & Help",
+      report: "Report a Scam",
+      learn: "Awareness",
+      about: "About SAJAG",
       privacy: "Privacy",
-      admin: "Admin Prototype",
+      admin: "Admin",
     },
     hero: {
-      headline: "Suspicious message or link? Check it on SAJAG.",
-      subheadline: "Before you send money or share a code, check it here. (Anonymous, no login required)",
+      badge: "Bangladesh-Focused Digital Safety Initiative",
+      headline: "Not sure if it's a scam? Check before you act.",
+      subheadline:
+        "Check suspicious messages and links, understand the warning signs, and make more informed decisions before sending money or sharing sensitive information.",
+      primaryCta: "Check a suspicious message",
+      secondaryCta: "Check a suspicious link",
+    },
+    quickCheck: {
+      heading: "What would you like to check?",
+      subheading:
+        "Choose the option that matches what you received—no account required.",
+      statusTag: "Backend Integration Pending (Next Stage)",
+      msgTitle: "Check a message",
+      msgDesc:
+        "Entry point for inspecting suspicious Bangla, Banglish, or English SMS and chat messages.",
+      msgCta: "Go to message check",
+      urlTitle: "Check a link",
+      urlDesc:
+        "Entry point for checking unfamiliar web addresses or shortened links before tapping.",
+      urlCta: "Go to link check",
+    },
+    howItWorks: {
+      heading: "How SAJAG Works",
+      steps: [
+        {
+          num: "1",
+          title: "Submit a suspicious message or link",
+          desc: "Paste the suspicious text or URL after removing your own PIN or OTP.",
+        },
+        {
+          num: "2",
+          title: "Examine warning signs & intelligence",
+          desc: "SAJAG checks known scam patterns and threat-intelligence indicators.",
+        },
+        {
+          num: "3",
+          title: "Review verdict, reasons & limitations",
+          desc: "See plain-language reasons and honest limits so you know why.",
+        },
+        {
+          num: "4",
+          title: "Follow recommended next steps",
+          desc: "Take calm, practical action before sending money or codes.",
+        },
+      ],
+    },
+    verdictsExplain: {
+      heading: "Understanding SAJAG Verdicts",
+      disclaimerTitle: "\"No red flags found\" does not mean \"safe.\"",
+      disclaimerBody:
+        "Scammers create new scripts daily. Absence of known warning signs is never a guarantee of legitimacy.",
+      items: [
+        {
+          key: "likely_scam" as const,
+          label: "Likely scam",
+          desc: "Available evidence strongly supports a scam classification.",
+        },
+        {
+          key: "suspicious" as const,
+          label: "Suspicious",
+          desc: "One or more meaningful warning signs exist; verify independently.",
+        },
+        {
+          key: "no_red_flags_found" as const,
+          label: "No red flags found",
+          desc: "Available checks found no known warning signs—not a safety guarantee.",
+        },
+        {
+          key: "cant_tell" as const,
+          label: "Can't tell",
+          desc: "Information is insufficient or unclear to reach a reliable verdict.",
+        },
+      ],
+    },
+    commonScams: {
+      heading: "Common Scam Patterns in Bangladesh",
+      subheading:
+        "Educational guides on impersonation tactics—never portraying legitimate providers as fraudulent.",
+      cta: "Visit Awareness Centre",
+      items: [
+        {
+          title: "Fake bKash or Nagad support messages",
+          desc: "Claims your account is blocked to trick you into tapping links or calling scammers.",
+        },
+        {
+          title: "OTP and PIN theft attempts",
+          desc: "Asking for SMS verification codes under false 'mistake' or 'update' pretexts.",
+        },
+        {
+          title: "Fake prizes and rewards",
+          desc: "Unexpected lottery or gift notices demanding advance processing fees.",
+        },
+        {
+          title: "Fraudulent job offers",
+          desc: "Online task or job promises requiring upfront deposits.",
+        },
+        {
+          title: "Suspicious investment schemes",
+          desc: "Promises of guaranteed, unrealistically high daily returns.",
+        },
+        {
+          title: "Fake delivery or payment messages",
+          desc: "Unfamiliar parcel or customs fee payment links.",
+        },
+        {
+          title: "Institutional impersonation",
+          desc: "Pretending to be an official body to demand urgent money or codes.",
+        },
+      ],
+    },
+    reportCallout: {
+      heading: "Report a Suspected Scam",
+      body: "Reporting suspicious activity helps improve community awareness and threat intelligence.",
+      bullets: [
+        "A submitted report is not automatically a verified finding.",
+        "Do not include unnecessary personal information (PIN, OTP, NID).",
+        "Submitting a report does not guarantee recovery of lost funds.",
+        "Report urgent financial losses directly to your provider or authorities (999).",
+      ],
+      cta: "Go to Report Page",
+    },
+    privacyTrust: {
+      heading: "Trust & Privacy First",
+      bullets: [
+        "Never submit passwords, OTPs, PINs, or account credentials.",
+        "Avoid sharing unnecessary personal information.",
+        "Submissions are designed to be handled under our published privacy policy.",
+        "Results depend on available evidence; some reports require human review.",
+      ],
+      cta: "Read Privacy Policy",
+    },
+    finalCta: {
+      heading: "Before you send money or share a code, pause and check",
+      body: "Never rush under pressure—verify the signs or learn common tactics first.",
+      primary: "Check a message",
+      secondary: "Explore Awareness Centre",
+    },
+    checkStub: {
+      msgTitle: "Message Check (Backend Integration Pending)",
+      urlTitle: "Link / URL Check (Backend Integration Pending)",
+      notice:
+        "The live detection engine and threat-intelligence backend will be connected in the next implementation stage. No fabricated analysis results are displayed here.",
+      backHome: "Return to Homepage",
+      goLearn: "Explore Scam Guides",
     },
     checker: {
       tabMessage: "Check Message",
       tabUrl: "Check Link / URL",
       messageLabel: "Paste or type the suspicious message",
-      messagePlaceholder: "e.g., Your bKash account will be suspended, click this link to verify...",
+      messagePlaceholder:
+        "e.g., Your bKash account will be suspended, click this link to verify...",
       urlLabel: "Enter the suspicious web link (URL)",
       urlPlaceholder: "e.g., https://example.com or a suspicious link",
       pasteBtn: "Paste",
       clearBtn: "Clear",
-      pasteFallback: "If clipboard access is blocked, long-press inside the box and tap Paste.",
+      pasteFallback:
+        "If clipboard access is blocked, long-press inside the box and tap Paste.",
       privacyNote: "Do not paste your personal PIN, OTP, or NID number.",
-      piiWarning: "Notice: Your text may contain a personal PIN, OTP, or NID—please remove sensitive secrets before checking.",
+      piiWarning:
+        "Notice: Your text may contain a personal PIN, OTP, or NID—please remove sensitive secrets before checking.",
       submitMsg: "Check Message",
       submitUrl: "Check Link",
-      checking: "Running simulated check...",
-      slowChecking: "Taking a moment — checking simulated scam patterns...",
+      checking: "Checking...",
+      slowChecking: "Taking a moment — checking scam patterns...",
       cancelBtn: "Cancel",
       retryBtn: "Try Again",
       sampleLabel: "Try a synthetic sample:",
@@ -123,8 +422,8 @@ export const UI_COPY = {
       errSchemeUrl: "Only http:// or https:// web links can be checked.",
       errPrivateUrl: "Local or private network addresses cannot be checked.",
       errInvalidUrl: "Please enter a valid web link format.",
-      errNetwork: "Simulated network error occurred. Your text is preserved—please try again.",
-      errTimeout: "Simulated check timed out. Pause before acting and try again.",
+      errNetwork: "Network error occurred. Your text is preserved—please try again.",
+      errTimeout: "Check timed out. Pause before acting and try again.",
       switchMsgHint: "This looks like a text message—switch to Message mode?",
       switchToMsgBtn: "Switch to Message Mode",
     },
@@ -154,11 +453,18 @@ export const UI_COPY = {
       fbHelpedAvoid: "Yes, stayed cautious",
       fbHelpedConfirm: "Helped confirm",
       fbIncorrect: "Result seems wrong / unclear",
-      fbThanks: "Thank you! Your feedback has been recorded (simulated).",
+      fbThanks: "Thank you! Your feedback has been recorded.",
     },
     footer: {
-      disclaimer: "SAJAG is an independent public-interest digital safety initiative (not a government agency).",
-      emergency: "Official Emergency Help: 999 • bKash 16247 • Nagad 16167",
+      exploreTitle: "Explore",
+      aboutTitle: "About",
+      trustTitle: "Trust & Privacy",
+      description:
+        "SAJAG (সজাগ) is an independent, Bangla-first digital scam verification and awareness platform (not a government agency).",
+      howItWorks: "How it works",
+      termsNotice: "Responsible use guidance",
+      emergency: "Official Help: 999 • bKash 16247 • Nagad 16167",
+      copyright: "© 2026 SAJAG (সজাগ). All rights reserved.",
     },
   },
 } as const satisfies Record<Locale, unknown>;

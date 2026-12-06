@@ -38,6 +38,7 @@
 | **ST04-PH01-WP04** | Detailed UX Wireframes, Screen Layouts & Interaction Specs (Prompt 20) | 22 screen-by-screen wireframe, global interaction, responsive, a11y, API-traceability & prototype blueprint docs in `docs/11-wireframes/`. |
 | **ST04-PH01-WP05** | Interactive UI Prototype, End-to-End Flows & Design Validation (Prompt 21) | Working Next.js UI prototype (`/` , `/report`, `/learn`, `/about`, `/privacy`, `/admin`) with synthetic mocks + 17 docs in `docs/12-prototype/`. |
 | **ST04-PH02-WP01** | Frontend Engineering Foundation, Production Architecture & Design System (Prompt 22) | Typed API client, Zod form schemas, security helpers, `ui/` primitives, `AdminShell`, `robots.ts`/`sitemap.ts`, `15/15` unit tests, `8/8` Playwright+`axe-core` tests & 20 docs in `docs/13-frontend/`. |
+| **ST04-PH03-WP01** | Public Application Shell, Homepage & Core Navigation (Prompt 23) | Structured 8-section bilingual homepage, `SiteHeader` + `Esc` mobile drawer, 4-column `SiteFooter`, `/check/message` & `/check/url` honest entry points, `14/14` unit tests, `8/8` Playwright+`axe-core` tests & 13 docs in `docs/14-public-app/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
