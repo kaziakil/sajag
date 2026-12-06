@@ -11,6 +11,13 @@ const REDACTED_KEYS = new Set([
   "authorization",
   "database_url",
   "rawtext",
+  "rawurl",
+  "url",
+  "cookie",
+  "session",
+  "email",
+  "phone",
+  "description",
   "content",
   "text",
 ]);

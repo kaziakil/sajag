@@ -63,6 +63,7 @@
 | **ST06-PH02-WP01** | Controlled Pilot Programme, Beta Governance & Phase A Alpha Benchmark (Prompt 45) | `tests/unit/pilot-benchmark.test.ts` (Phase A 10-scenario synthetic benchmark + feedback API), Bangla/English recruitment & consent templates, experiment register & 22 docs in `docs/36-pilot/`. |
 | **ST06-PH03-WP01** | Pilot Analysis, Detection Calibration & Release Candidate Validation (Prompt 46) | `v1.0.0-rc.1` record, `tests/unit/release-candidate-benchmark.test.ts` (`10` holdout scenarios, `0` FP), `103/103` web tests, `5/5` Android tests, `12/12` Playwright & 20 docs in `docs/37-refinement/`. |
 | **ST06-PH04-WP01** | Production Launch Strategy, Public Release Prep & GTM Communications (Prompt 47) | Web-first gradual rollout strategy, approved claims register, competitive positioning, Bangla/English launch drafts, budget, risk register & 20 docs in `docs/38-launch/`. |
+| **ST06-PH05-WP01** | Post-Launch Operations, Monitoring, Incident Management & Support (Prompt 48) | Hardened `src/server/logging/logger.ts`, `src/server/operations/telemetry.ts`, `tests/unit/operations-observability.test.ts` (`106/106` web tests, `5/5` Android tests) & 33 operational docs in `docs/39-operations/`. |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
