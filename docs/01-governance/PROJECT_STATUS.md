@@ -23,7 +23,8 @@
 | **ST02-PH01-WP05** | Target User Research, Personas, JTBD & Requirements Catalogue (Prompt 05) | 6 user-research docs + `USER_REQUIREMENTS_CATALOGUE.md` (`167ed52`). |
 | **ST02-PH01-WP06** | Competitor Analysis, Benchmarking & Strategic Positioning (Prompt 06) | 8 competitive-strategy docs (`f96c82a`). |
 | **ST02-PH01-WP07** | Stakeholder Mapping, Ecosystem & Partnership Strategy (Prompt 07) | 10 stakeholder/partnership docs (`9a60180`). |
-| **ST02-PH01-WP08** | Market Analysis, TAM/SAM/SOM, Business Validation & GTM (Prompt 08) | 9 market, business-model, GTM, and financial docs across `docs/02-research-and-validation/` & `docs/03-product-requirements/`. |
+| **ST02-PH01-WP08** | Market Analysis, TAM/SAM/SOM, Business Validation & GTM (Prompt 08) | 9 market, business-model, GTM, and financial docs (`5cd9f3b`). |
+| **ST02-PH01-WP09** | Data Availability, Acquisition, Governance & Annotation Framework (Prompt 09) | 10 data-strategy, taxonomy, privacy, schema, and readiness docs (`DATA_SOURCE_INVENTORY.md`, `DATASET_DECISION_BRIEF.md`, etc.). |
 
 ### Pending Work Packages
 | WP ID | Title | Dependencies |
