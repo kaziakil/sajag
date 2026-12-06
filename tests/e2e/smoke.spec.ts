@@ -133,6 +133,9 @@ test("unauthenticated /admin redirects to accessible staff login", async ({
   ).toBeVisible();
   await runAxe(page);
 
+  await page.goto("/dashboard");
+  await expect(page).toHaveURL(/\/admin\/login/);
+
   const authRes = await request.get("/api/auth/get-session");
   expect([200, 401, 503]).toContain(authRes.status());
 });
