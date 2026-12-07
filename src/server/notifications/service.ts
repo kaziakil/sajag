@@ -100,7 +100,10 @@ export async function sendSafeNotificationEmail(
   }
 
   const env = parseServerEnv();
-  if (!env.RESEND_API_KEY) {
+  if (
+    !env.RESEND_API_KEY ||
+    (env.APP_ENV === "local" && env.NODE_ENV === "development")
+  ) {
     const res: NotificationDeliveryResult = {
       delivered: false,
       mode: "unconfigured_skipped",

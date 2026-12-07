@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sajag-local-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sajag
+      POSTGRES_PASSWORD: sajag_local_dev
+      POSTGRES_DB: sajag_local
+    ports:
+      - "5432:5432"
+    volumes:
+      - sajag_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sajag -d sajag_local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sajag_pgdata:

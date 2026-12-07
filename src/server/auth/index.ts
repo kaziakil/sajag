@@ -42,7 +42,8 @@ function createBetterAuth() {
     }),
     emailAndPassword: {
       enabled: true,
-      requireEmailVerification: true,
+      requireEmailVerification:
+        env.APP_ENV === "staging" || env.APP_ENV === "production",
       minPasswordLength: 12,
       maxPasswordLength: 128,
     },
