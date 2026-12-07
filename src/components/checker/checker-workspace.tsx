@@ -214,6 +214,21 @@ export function CheckerWorkspace() {
     abortRef.current?.abort();
   }
 
+  function switchMode(nextMode: "message" | "url") {
+    setMode(nextMode);
+    setValidationError(null);
+    setSuggestSwitchToMessage(false);
+    setNetworkError(null);
+    setResult(null);
+  }
+
+  function handleTabKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      switchMode(mode === "message" ? "url" : "message");
+    }
+  }
+
   return (
     <div className="space-y-6">
       <Card variant="elevated" className="border-t-4 border-t-secondary">
@@ -227,12 +242,11 @@ export function CheckerWorkspace() {
             <button
               type="button"
               role="tab"
+              id="checker-tab-message"
               aria-selected={mode === "message"}
-              onClick={() => {
-                setMode("message");
-                setValidationError(null);
-                setSuggestSwitchToMessage(false);
-              }}
+              aria-controls="checker-panel"
+              onClick={() => switchMode("message")}
+              onKeyDown={handleTabKeyDown}
               className={cn(
                 "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-all duration-150",
                 mode === "message"
@@ -249,12 +263,11 @@ export function CheckerWorkspace() {
             <button
               type="button"
               role="tab"
+              id="checker-tab-url"
               aria-selected={mode === "url"}
-              onClick={() => {
-                setMode("url");
-                setValidationError(null);
-                setSuggestSwitchToMessage(false);
-              }}
+              aria-controls="checker-panel"
+              onClick={() => switchMode("url")}
+              onKeyDown={handleTabKeyDown}
               className={cn(
                 "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-all duration-150",
                 mode === "url"
@@ -267,7 +280,15 @@ export function CheckerWorkspace() {
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form
+            id="checker-panel"
+            role="tabpanel"
+            aria-labelledby={
+              mode === "message" ? "checker-tab-message" : "checker-tab-url"
+            }
+            onSubmit={handleSubmit}
+            className="space-y-3"
+          >
             <div>
               <Label htmlFor="checker-input" className="mb-1.5 block">
                 {mode === "message"

@@ -22,6 +22,7 @@ export const UI_COPY = {
         "টাকা পাঠানোর বা গোপন কোড দেওয়ার আগে সন্দেহজনক মেসেজ ও লিংকের সতর্কতামূলক লক্ষণ বুঝুন এবং সচেতন সিদ্ধান্ত নিন।",
       primaryCta: "সন্দেহজনক মেসেজ চেক করুন",
       secondaryCta: "সন্দেহজনক লিংক চেক করুন",
+      learnCta: "প্রতারণা চেনার উপায় শিখুন",
     },
     quickCheck: {
       heading: "কী যাচাই করতে চান?",
@@ -38,7 +39,9 @@ export const UI_COPY = {
       urlCta: "লিংক চেকারে যান",
     },
     howItWorks: {
-      heading: "SAJAG কীভাবে কাজ করে",
+      heading: "SAJAG কীভাবে সাহায্য করে",
+      subheading:
+        "কোনো অ্যাকাউন্ট বা লগইন ছাড়াই চারটি সহজ ধাপে সন্দেহজনক বার্তা ও লিংকের ঝুঁকি বুঝুন।",
       steps: [
         {
           num: "১",
@@ -74,57 +77,77 @@ export const UI_COPY = {
           key: "likely_scam" as const,
           label: "প্রতারণার উচ্চ ঝুঁকি (Likely scam)",
           desc: "উপলব্ধ প্রমাণে প্রতারণার একাধিক শক্তিশালী লক্ষণ পাওয়া গেছে।",
+          action: "লিংকে ক্লিক, রিপ্লাই বা টাকা পাঠানো থেকে বিরত থাকুন।",
         },
         {
           key: "suspicious" as const,
           label: "সন্দেহজনক (Suspicious)",
           desc: "এক বা একাধিক সতর্কতামূলক লক্ষণ আছে; আলাদাভাবে যাচাই করা প্রয়োজন।",
+          action:
+            "সংশ্লিষ্ট প্রতিষ্ঠানের অফিসিয়াল অ্যাপ বা নম্বরে যোগাযোগ করে নিশ্চিত হোন।",
         },
         {
           key: "no_red_flags_found" as const,
           label: "কোনো ঝুঁকির চিহ্ন পাওয়া যায়নি",
           desc: "প্রচলিত পরীক্ষায় ঝুঁকির চিহ্ন মেলেনি—তবে এটি নিরাপত্তার নিশ্চয়তা নয়।",
+          action: "তবুও সতর্ক থাকুন; কখনোই অপরিচিত কাউকে পিন বা ওটিপি দেবেন না।",
         },
         {
           key: "cant_tell" as const,
           label: "নিশ্চিত হওয়া যায়নি (Can't tell)",
           desc: "তথ্য অপর্যাপ্ত বা অস্পষ্ট হওয়ায় নির্ভরযোগ্য সিদ্ধান্ত নেওয়া যায়নি।",
+          action:
+            "আরও প্রেক্ষাপট দেখুন অথবা অফিসিয়াল চ্যানেল থেকে সরাসরি যাচাই করুন।",
         },
       ],
     },
     commonScams: {
       heading: "বাংলাদেশে প্রচলিত প্রতারণার ধরন",
       subheading:
-        "বৈধ প্রতিষ্ঠানের নাম ভাঙিয়ে প্রতারকরা কীভাবে ফাঁদ পাতে তা আগেভাগেই চিনতে শিখুন।",
+        "বৈধ প্রতিষ্ঠানের নাম ভাঙিয়ে প্রতারকরা কীভাবে ফাঁদ পাতে তা বাস্তবসম্মত নমুনার মাধ্যমে চিনতে শিখুন।",
       cta: "সচেতনতা কেন্দ্র দেখুন",
       items: [
         {
-          title: "ভুয়া বিকাশ বা নগদ সহায়তা বার্তা",
-          desc: "অ্যাকাউন্ট বন্ধের ভয় দেখিয়ে ভুয়া লিংক বা কলব্যাক চাওয়া।",
+          title: "ভুয়া বিকাশ, নগদ বা রকেট সহায়তা বার্তা",
+          desc: "অ্যাকাউন্ট বন্ধের ভয় দেখিয়ে ভুয়া কাস্টমার কেয়ার লিংক বা কলব্যাক চাওয়া।",
+          signal: "জরুরি ভয় + ভুয়া ডোমেইন",
+          example: "“অ্যাকাউন্ট সাময়িক বন্ধ হয়েছে, চালু করতে [লিংক]-এ তথ্য দিন”",
         },
         {
           title: "OTP ও PIN চুরির চেষ্টা",
-          desc: "ভুল করে কোড গেছে বা আপডেটের কথা বলে গোপন নম্বর চাওয়া।",
+          desc: "ভুল করে কোড গেছে বা অ্যাকাউন্ট আপডেটের কথা বলে গোপন নম্বর চাওয়া।",
+          signal: "৬ সংখ্যার কোড চাওয়া",
+          example: "“ভুলে আপনার নম্বরে ৬ সংখ্যার কোড গেছে, দয়া করে পাঠান”",
         },
         {
           title: "ভুয়া পুরস্কার ও লটারি",
           desc: "অপ্রত্যাশিত পুরস্কার জেতার লোভ দেখিয়ে অগ্রিম ফি চাওয়া।",
+          signal: "অগ্রিম চার্জ দাবি",
+          example: "“আপনি পুরস্কার জিতেছেন, কুরিয়ার চার্জ ৫০০ টাকা পাঠান”",
         },
         {
           title: "ভুয়া চাকরি ও অনলাইন টাস্ক",
           desc: "সহজ আয়ের প্রলোভন দেখিয়ে অগ্রিম জামানত জমা দিতে বলা।",
+          signal: "আয়ের আগে টাকা জমা",
+          example: "“বাসায় বসে দৈনিক আয়—রেজিস্ট্রেশনের জন্য অগ্রিম জমা দিন”",
         },
         {
           title: "সন্দেহজনক বিনিয়োগ প্রস্তাব",
           desc: "অস্বাভাবিক দ্রুত ও নিশ্চিত মুনাফার প্রতিশ্রুতি।",
+          signal: "অবাস্তব নিশ্চিত লাভ",
+          example: "“প্রতি সপ্তাহে নিশ্চিত ৩০% মুনাফা—আজই বিনিয়োগ করুন”",
         },
         {
           title: "ভুয়া ডেলিভারি বা কাস্টমস ফি",
           desc: "অচেনা পার্সেল ছাড়াতে ছোট অঙ্কের পেমেন্ট লিংক পাঠানো।",
+          signal: "অজানা পার্সেল ও পেমেন্ট লিংক",
+          example: "“আপনার পার্সেল আটকে আছে, কাস্টমস ফি দিতে ক্লিক করুন”",
         },
         {
-          title: "প্রতিষ্ঠান বা সরকারি দপ্তরের ছদ্মবেশ",
-          desc: "অফিসিয়াল পরিচয়ের ভান করে তাৎক্ষণিক টাকা বা তথ্য চাওয়া।",
+          title: "সরকারি ভাতা বা দপ্তরের ছদ্মবেশ",
+          desc: "অফিসিয়াল পরিচয়ের ভান করে তাৎক্ষণিক ফি বা তথ্য চাওয়া।",
+          signal: "ভুয়া অফিসিয়াল জরুরি নোটিশ",
+          example: "“সরকারি ভাতা বা এনআইডি যাচাই করতে জরুরি ফি পাঠান”",
         },
       ],
     },
@@ -256,6 +279,7 @@ export const UI_COPY = {
         "Check suspicious messages and links, understand the warning signs, and make more informed decisions before sending money or sharing sensitive information.",
       primaryCta: "Check a suspicious message",
       secondaryCta: "Check a suspicious link",
+      learnCta: "Learn how to spot scams",
     },
     quickCheck: {
       heading: "What would you like to check?",
@@ -272,7 +296,9 @@ export const UI_COPY = {
       urlCta: "Go to link check",
     },
     howItWorks: {
-      heading: "How SAJAG Works",
+      heading: "How SAJAG Helps",
+      subheading:
+        "Four transparent steps from a suspicious message or link to calm, practical next actions—no account required.",
       steps: [
         {
           num: "1",
@@ -307,57 +333,77 @@ export const UI_COPY = {
           key: "likely_scam" as const,
           label: "Likely scam",
           desc: "Available evidence strongly supports a scam classification.",
+          action: "Do not reply, tap links, or send money.",
         },
         {
           key: "suspicious" as const,
           label: "Suspicious",
           desc: "One or more meaningful warning signs exist; verify independently.",
+          action:
+            "Confirm directly through an official app or verified helpline.",
         },
         {
           key: "no_red_flags_found" as const,
           label: "No red flags found",
           desc: "Available checks found no known warning signs—not a safety guarantee.",
+          action: "Stay cautious and never share a PIN, OTP, or password.",
         },
         {
           key: "cant_tell" as const,
           label: "Can't tell",
           desc: "Information is insufficient or unclear to reach a reliable verdict.",
+          action: "Seek more context or verify through an official channel.",
         },
       ],
     },
     commonScams: {
       heading: "Common Scam Patterns in Bangladesh",
       subheading:
-        "Learn how scammers impersonate trusted services so you can spot the warning signs early.",
+        "Recognize realistic warning signs when scammers impersonate trusted services or offer urgent rewards.",
       cta: "Visit Awareness Centre",
       items: [
         {
-          title: "Fake bKash or Nagad support messages",
-          desc: "Claims your account is blocked to trick you into tapping links or calling scammers.",
+          title: "Fake bKash, Nagad, or Rocket support",
+          desc: "Claims your account is restricted to trick you into tapping fake links or calling scammers.",
+          signal: "Urgent fear + lookalike link",
+          example: "“Account restricted—verify immediately via [link]”",
         },
         {
           title: "OTP and PIN theft attempts",
-          desc: "Asking for SMS verification codes under false 'mistake' or 'update' pretexts.",
+          desc: "Asking for SMS verification codes under false 'mistake' or 'account update' pretexts.",
+          signal: "Request for 6-digit code",
+          example: "“Sent a 6-digit code by mistake, please forward it”",
         },
         {
           title: "Fake prizes and rewards",
           desc: "Unexpected lottery or gift notices demanding advance processing fees.",
+          signal: "Upfront fee to claim prize",
+          example: "“You won a reward—send a small processing fee to claim”",
         },
         {
           title: "Fraudulent job offers",
           desc: "Online task or job promises requiring upfront deposits.",
+          signal: "Deposit required for work",
+          example: "“Guaranteed daily income—pay a registration deposit first”",
         },
         {
           title: "Suspicious investment schemes",
-          desc: "Promises of guaranteed, unrealistically high daily returns.",
+          desc: "Promises of guaranteed, unrealistically high daily or weekly returns.",
+          signal: "Unrealistic fixed returns",
+          example: "“Fixed 30% weekly returns—join our verified group today”",
         },
         {
-          title: "Fake delivery or payment messages",
+          title: "Fake delivery or parcel messages",
           desc: "Unfamiliar parcel or customs fee payment links.",
+          signal: "Unexpected parcel fee link",
+          example: "“Parcel held at customs—tap [link] to pay clearance fee”",
         },
         {
-          title: "Institutional impersonation",
-          desc: "Pretending to be an official body to demand urgent money or codes.",
+          title: "Government benefit or official impersonation",
+          desc: "Pretending to be an official body to demand urgent money or personal details.",
+          signal: "Fake official deadline",
+          example:
+            "“Official allowance notice—submit verification fee before deadline”",
         },
       ],
     },
