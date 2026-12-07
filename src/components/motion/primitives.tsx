@@ -1,10 +1,36 @@
 "use client";
 
-import type { ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils/cn";
 
-const hasIntersectionObserver = typeof IntersectionObserver !== "undefined";
+const StaggerAnimateContext = createContext(false);
+
+function useBelowFoldMotion(
+  ref: React.RefObject<HTMLDivElement | null>,
+): boolean {
+  const [shouldAnimate, setShouldAnimate] = useState(false);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const el = ref.current;
+    if (!el) return;
+    // Only enable entrance opacity animation for sections below the initial fold
+    // so above-the-fold content never flashes invisible after hydration.
+    if (el.getBoundingClientRect().top >= window.innerHeight) {
+      setShouldAnimate(true);
+    }
+  }, [ref]);
+
+  return shouldAnimate;
+}
 
 export function FadeInSection({
   children,
@@ -15,12 +41,20 @@ export function FadeInSection({
   className?: string;
   delay?: number;
 }) {
-  if (!hasIntersectionObserver) {
-    return <div className={className}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  const shouldAnimate = useBelowFoldMotion(ref);
+
+  if (!shouldAnimate) {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.1 }}
@@ -39,27 +73,39 @@ export function StaggerGrid({
   children: ReactNode;
   className?: string;
 }) {
-  if (!hasIntersectionObserver) {
-    return <div className={className}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  const shouldAnimate = useBelowFoldMotion(ref);
+
+  if (!shouldAnimate) {
+    return (
+      <StaggerAnimateContext.Provider value={false}>
+        <div ref={ref} className={className}>
+          {children}
+        </div>
+      </StaggerAnimateContext.Provider>
+    );
   }
 
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: 0.06,
+    <StaggerAnimateContext.Provider value={true}>
+      <motion.div
+        ref={ref}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.08 }}
+        variants={{
+          hidden: {},
+          visible: {
+            transition: {
+              staggerChildren: 0.06,
+            },
           },
-        },
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
+        }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    </StaggerAnimateContext.Provider>
   );
 }
 
@@ -70,7 +116,9 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
-  if (!hasIntersectionObserver) {
+  const shouldAnimate = useContext(StaggerAnimateContext);
+
+  if (!shouldAnimate) {
     return <div className={cn("h-full", className)}>{children}</div>;
   }
 
