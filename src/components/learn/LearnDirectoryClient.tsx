@@ -25,6 +25,16 @@ interface LearnDirectoryClientProps {
   alerts: ScamAlertItem[];
 }
 
+const CONTENT_TYPE_LABELS: Record<
+  AwarenessContentType,
+  { bn: string; en: string }
+> = {
+  scam_category: { bn: "প্রতারণার ধরন", en: "Scam Type" },
+  safety_guide: { bn: "সুরক্ষা গাইড", en: "Safety Guide" },
+  explainer: { bn: "কীভাবে কাজ করে", en: "How Scams Work" },
+  incident_response: { bn: "জরুরি করণীয়", en: "Incident Response" },
+};
+
 export function LearnDirectoryClient({
   articles,
   alerts,
@@ -186,9 +196,20 @@ export function LearnDirectoryClient({
               className="hover:border-primary/50 transition-colors"
             >
               <CardContent className="space-y-2 p-5">
-                <span className="font-mono text-[11px] uppercase text-muted-foreground">
-                  {art.contentType} · {art.lastReviewedAt}
-                </span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center rounded-full border border-border bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-foreground">
+                    {isBn
+                      ? (CONTENT_TYPE_LABELS[art.contentType]?.bn ??
+                        art.contentType)
+                      : (CONTENT_TYPE_LABELS[art.contentType]?.en ??
+                        art.contentType)}
+                  </span>
+                  <span>
+                    {isBn
+                      ? `হালনাগাদ: ${art.lastReviewedAt}`
+                      : `Reviewed: ${art.lastReviewedAt}`}
+                  </span>
+                </div>
                 <h3 className="text-base font-bold text-foreground">
                   <Link href={`/learn/${art.slug}`} className="hover:underline">
                     {isBn ? art.titleBn : art.titleEn}

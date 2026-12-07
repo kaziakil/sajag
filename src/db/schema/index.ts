@@ -1,3 +1,4 @@
+export * from "./auth";
 export * from "./identity";
 export * from "./models";
 export * from "./consent";

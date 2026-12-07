@@ -9,10 +9,14 @@ describe("Public informational routes (/how-it-works, /terms, /help)", () => {
   it("renders HowItWorksPage with limitations and checker links", () => {
     render(<HowItWorksPage />);
     expect(
-      screen.getByRole("heading", { name: /How SAJAG Works/i }),
+      screen.getByRole("heading", {
+        name: /সজাগ \(SAJAG\) কীভাবে কাজ করে|How SAJAG Works/i,
+      }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/never a guarantee of safety/i),
+      screen.getByText(
+        /কখনোই শতভাগ নিরাপত্তার নিশ্চয়তা নয়|never a guarantee of safety/i,
+      ),
     ).toBeInTheDocument();
   });
 

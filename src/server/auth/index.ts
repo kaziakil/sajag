@@ -40,6 +40,16 @@ function createBetterAuth() {
       provider: "pg",
       schema,
     }),
+    user: {
+      additionalFields: {
+        role: {
+          type: "string",
+          required: false,
+          defaultValue: "authenticated_user",
+          input: false,
+        },
+      },
+    },
     emailAndPassword: {
       enabled: true,
       requireEmailVerification:

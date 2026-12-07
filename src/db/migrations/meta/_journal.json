@@ -15,6 +15,20 @@
       "when": 1796595484045,
       "tag": "0001_lowly_hiroim",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796648269836,
+      "tag": "0002_young_sleepwalker",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796648456933,
+      "tag": "0003_strong_betty_ross",
+      "breakpoints": true
     }
   ]
 }
