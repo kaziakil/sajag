@@ -80,7 +80,7 @@ export function VerdictCard({ result, onReset }: VerdictCardProps) {
   const [submittingFeedback, setSubmittingFeedback] = useState(false);
 
   useEffect(() => {
-    headingRef.current?.focus();
+    headingRef.current?.focus({ preventScroll: true });
   }, [result.analysisId]);
 
   const style = VERDICT_STYLES[result.verdict];

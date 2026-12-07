@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ClipboardPaste,
   Eraser,
@@ -9,6 +9,7 @@ import {
   Loader2,
   AlertCircle,
   MessageSquareText,
+  RotateCcw,
 } from "lucide-react";
 import { AnalysisLoadingState } from "@/components/check/AnalysisLoadingState";
 import { VerdictCard } from "@/components/results/verdict-card";
@@ -25,13 +26,23 @@ import {
   SYNTHETIC_MESSAGE_SAMPLES,
   SYNTHETIC_URL_SAMPLES,
 } from "@/lib/mock-data/synthetic-samples";
-import { hasLikelySensitiveSecret } from "@/lib/security/pii-redactor";
+import {
+  hasLikelySensitiveSecret,
+  redactSensitiveTokens,
+} from "@/lib/security/pii-redactor";
 import { cn } from "@/lib/utils/cn";
 import type { VerdictAssessment } from "@/server/verdict/types";
 import type { MockAnalysisResult } from "@/types/prototype";
 
-export function CheckerWorkspace() {
+interface CheckerWorkspaceProps {
+  onResultChange?: (hasResult: boolean) => void;
+}
+
+export function CheckerWorkspace({
+  onResultChange,
+}: CheckerWorkspaceProps = {}) {
   const { locale, t } = useLocale();
+  const isBn = locale === "bn";
   const [mode, setMode] = useState<"message" | "url">("message");
   const [messageText, setMessageText] = useState("");
   const [urlText, setUrlText] = useState("");
@@ -42,8 +53,15 @@ export function CheckerWorkspace() {
   const [slowLoading, setSlowLoading] = useState(false);
   const [networkError, setNetworkError] = useState<string | null>(null);
   const [result, setResult] = useState<MockAnalysisResult | null>(null);
+  const [showFullSubmitted, setShowFullSubmitted] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
+
+  const hasVisibleResult = Boolean(result && !loading);
+
+  useEffect(() => {
+    onResultChange?.(hasVisibleResult);
+  }, [hasVisibleResult, onResultChange]);
 
   const activeText = mode === "message" ? messageText : urlText;
   const hasPiiHint =
@@ -220,6 +238,7 @@ export function CheckerWorkspace() {
     setSuggestSwitchToMessage(false);
     setNetworkError(null);
     setResult(null);
+    setShowFullSubmitted(false);
   }
 
   function handleTabKeyDown(e: React.KeyboardEvent<HTMLButtonElement>) {
@@ -227,6 +246,137 @@ export function CheckerWorkspace() {
       e.preventDefault();
       switchMode(mode === "message" ? "url" : "message");
     }
+  }
+
+  if (result && !loading) {
+    const redactedMessage =
+      result.mode === "message"
+        ? redactSensitiveTokens(messageText.trim()).redactedText
+        : "";
+    const isLongMessage = redactedMessage.length > 160;
+    const displayedSubmitted =
+      result.mode === "url"
+        ? (result.defangedUrl ?? urlText.trim())
+        : isLongMessage && !showFullSubmitted
+          ? `${redactedMessage.slice(0, 160)}…`
+          : redactedMessage;
+
+    return (
+      <div className="space-y-5">
+        {/* State B: Dedicated Full-Width Analysis Header */}
+        <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-5 lg:flex-row lg:items-center">
+          <div className="space-y-1">
+            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              {isBn ? "যাচাইয়ের ফলাফল" : "Analysis Complete"}
+            </h1>
+            <p className="text-sm text-slate-200 sm:text-base">
+              {isBn
+                ? "শনাক্তকৃত লক্ষণ, কারণ এবং পরবর্তী নিরাপদ পদক্ষেপ নিচে দেখানো হয়েছে।"
+                : "Review the verdict, supporting signals, and practical next steps below."}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              role="tablist"
+              aria-label={isBn ? "যাচাইয়ের ধরন" : "Check mode"}
+              className="inline-grid grid-cols-2 gap-1 rounded-lg border border-white/15 bg-white/10 p-1"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="checker-tab-message"
+                aria-selected={mode === "message"}
+                onClick={() => switchMode("message")}
+                onKeyDown={handleTabKeyDown}
+                className={cn(
+                  "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-colors sm:text-sm",
+                  mode === "message"
+                    ? "bg-surface text-primary shadow-xs"
+                    : "text-slate-200 hover:text-white",
+                )}
+              >
+                <MessageSquareText
+                  className="h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{t.checker.tabMessage}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="checker-tab-url"
+                aria-selected={mode === "url"}
+                onClick={() => switchMode("url")}
+                onKeyDown={handleTabKeyDown}
+                className={cn(
+                  "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-semibold transition-colors sm:text-sm",
+                  mode === "url"
+                    ? "bg-surface text-primary shadow-xs"
+                    : "text-slate-200 hover:text-white",
+                )}
+              >
+                <Link2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{t.checker.tabUrl}</span>
+              </button>
+            </div>
+
+            <Button
+              type="button"
+              variant="secondary"
+              size="default"
+              onClick={handleClear}
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              {t.verdict.checkAnotherBtn}
+            </Button>
+          </div>
+        </div>
+
+        {/* Compact Redacted Submitted Content Context */}
+        <div className="rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3.5 sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-200">
+              <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {result.mode === "url"
+                ? isBn
+                  ? "জমা দেওয়া লিংক (নিরাপদ ফরম্যাট)"
+                  : "Submitted Link (Defanged)"
+                : isBn
+                  ? "জমা দেওয়া বার্তা (সংবেদনশীল তথ্য গোপন করা হয়েছে)"
+                  : "Submitted Message (Secrets Redacted)"}
+            </span>
+            {result.mode === "message" && isLongMessage && (
+              <button
+                type="button"
+                aria-expanded={showFullSubmitted}
+                onClick={() => setShowFullSubmitted((prev) => !prev)}
+                className="text-xs font-medium text-teal-200 underline underline-offset-4 hover:text-white"
+              >
+                {showFullSubmitted
+                  ? isBn
+                    ? "সংক্ষিপ্ত দেখুন"
+                    : "Show less"
+                  : isBn
+                    ? "পুরো লেখা দেখুন"
+                    : "Show full text"}
+              </button>
+            )}
+          </div>
+          <p
+            className={cn(
+              "mt-2 break-words text-sm leading-relaxed text-slate-100",
+              result.mode === "url" && "font-mono text-xs sm:text-sm",
+            )}
+          >
+            {displayedSubmitted}
+          </p>
+        </div>
+
+        {/* Full-Width Verdict Card */}
+        <VerdictCard result={result} onReset={handleClear} />
+      </div>
+    );
   }
 
   return (

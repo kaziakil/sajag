@@ -35,63 +35,76 @@ import type { VerdictType } from "@/types/prototype";
 
 export function HeroSection() {
   const { t } = useLocale();
+  const [hasResult, setHasResult] = useState(false);
 
   return (
     <section className="sajag-editorial-navy border-b border-white/10 text-white">
-      <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:py-14">
-        {/* Left editorial & product-storytelling column */}
-        <div className="space-y-5 lg:col-span-6 lg:pt-1">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-teal-200">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{t.hero.badge}</span>
-          </div>
+      <div
+        className={cn(
+          "mx-auto max-w-6xl px-4 sm:px-6",
+          hasResult
+            ? "py-8 sm:py-10"
+            : "grid items-start gap-8 py-10 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:py-14",
+        )}
+      >
+        {/* Left editorial & product-storytelling column (State A only) */}
+        {!hasResult && (
+          <div className="space-y-5 lg:col-span-6 lg:pt-1">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-teal-200">
+              <ShieldCheck
+                className="h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{t.hero.badge}</span>
+            </div>
 
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.6rem] lg:leading-[1.18]">
-            {t.hero.headline}
-          </h1>
+            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.6rem] lg:leading-[1.18]">
+              {t.hero.headline}
+            </h1>
 
-          <p className="max-w-xl text-base leading-relaxed text-slate-200">
-            {t.hero.subheadline}
-          </p>
+            <p className="max-w-xl text-base leading-relaxed text-slate-200">
+              {t.hero.subheadline}
+            </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button variant="secondary" size="lg" asChild>
-              <Link href="/check/message">
-                <MessageSquareText className="h-4 w-4" aria-hidden="true" />
-                {t.hero.primaryCta}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button variant="secondary" size="lg" asChild>
+                <Link href="/check/message">
+                  <MessageSquareText className="h-4 w-4" aria-hidden="true" />
+                  {t.hero.primaryCta}
+                </Link>
+              </Button>
+
+              <Button
+                variant="outline"
+                size="lg"
+                asChild
+                className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+              >
+                <Link href="/learn">
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  {t.hero.learnCta}
+                </Link>
+              </Button>
+            </div>
+
+            <div className="pt-0.5">
+              <Link
+                href="/check/url"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-200 underline decoration-teal-200/40 underline-offset-4 transition-colors hover:text-white"
+              >
+                <Link2 className="h-4 w-4" aria-hidden="true" />
+                {t.hero.secondaryCta}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
-            </Button>
+            </div>
 
-            <Button
-              variant="outline"
-              size="lg"
-              asChild
-              className="border-white/25 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-            >
-              <Link href="/learn">
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                {t.hero.learnCta}
-              </Link>
-            </Button>
+            <VerificationPipelineVisual />
           </div>
+        )}
 
-          <div className="pt-0.5">
-            <Link
-              href="/check/url"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-200 underline decoration-teal-200/40 underline-offset-4 transition-colors hover:text-white"
-            >
-              <Link2 className="h-4 w-4" aria-hidden="true" />
-              {t.hero.secondaryCta}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <VerificationPipelineVisual />
-        </div>
-
-        {/* Right Signature Checker Workbench */}
-        <div className="lg:col-span-6">
-          <CheckerWorkspace />
+        {/* Signature Checker Workbench (State A: right 6 cols; State B: full width) */}
+        <div className={hasResult ? "w-full" : "lg:col-span-6"}>
+          <CheckerWorkspace onResultChange={setHasResult} />
         </div>
       </div>
     </section>
