@@ -92,8 +92,8 @@ export default function IntelligenceDirectoryPage() {
               <Card key={al.id} className="border-amber-300 bg-amber-50/40">
                 <CardContent className="space-y-2 p-4">
                   <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                    <span className="font-semibold uppercase text-amber-900">
-                      {al.verificationStatus}
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-900">
+                      {isBn ? "যাচাইকৃত সতর্কতা" : "Verified Alert"}
                     </span>
                     <span>{al.publishedAt.slice(0, 10)}</span>
                   </div>
@@ -167,47 +167,68 @@ export default function IntelligenceDirectoryPage() {
           </Alert>
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
-            {items.map((item) => (
-              <Card
-                key={item.id}
-                className="hover:border-primary/50 transition-colors"
-              >
-                <CardContent className="space-y-2 p-4">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-900">
-                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      {isBn ? "যাচাইকৃত" : "Verified"}
-                    </span>
-                    <span className="font-mono text-muted-foreground">
-                      {item.indicatorType}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-bold text-foreground">
-                    <Link
-                      href={`/intelligence/${item.id}`}
-                      className="hover:underline"
-                    >
-                      {isBn ? item.titleBn : item.titleEn}
-                    </Link>
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    {isBn ? item.summaryBn : item.summaryEn}
-                  </p>
-                  <div className="flex items-center justify-between pt-1 text-xs text-muted-foreground">
-                    <span>
-                      {isBn ? "সর্বশেষ যাচাই: " : "Verified: "}
-                      {item.lastVerifiedAt.slice(0, 10)}
-                    </span>
-                    <Link
-                      href={`/intelligence/${item.id}`}
-                      className="font-semibold text-foreground underline"
-                    >
-                      {isBn ? "বিস্তারিত দেখুন" : "View details"}
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+            {items.map((item) => {
+              const typeLabel =
+                item.indicatorType === "domain"
+                  ? isBn
+                    ? "ডোমেইন"
+                    : "Domain"
+                  : item.indicatorType === "pattern"
+                    ? isBn
+                      ? "প্রতারণার ধরন"
+                      : "Pattern"
+                    : item.indicatorType === "impersonation_advisory"
+                      ? isBn
+                        ? "ছদ্মবেশ সতর্কতা"
+                        : "Impersonation Advisory"
+                      : item.indicatorType;
+
+              return (
+                <Card
+                  key={item.id}
+                  interactive
+                  className="hover:border-secondary/50"
+                >
+                  <CardContent className="space-y-2.5 p-5">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-900">
+                        <ShieldCheck
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
+                        {isBn ? "যাচাইকৃত" : "Verified"}
+                      </span>
+                      <span className="rounded-md bg-surface-muted px-2 py-0.5 text-xs font-medium text-text-secondary">
+                        {typeLabel}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-bold text-foreground">
+                      <Link
+                        href={`/intelligence/${item.id}`}
+                        className="hover:underline"
+                      >
+                        {isBn ? item.titleBn : item.titleEn}
+                      </Link>
+                    </h3>
+                    <p className="text-xs text-muted-foreground">
+                      {isBn ? item.summaryBn : item.summaryEn}
+                    </p>
+                    <div className="flex items-center justify-between pt-1 text-xs text-muted-foreground">
+                      <span>
+                        {isBn ? "সর্বশেষ যাচাই: " : "Verified: "}
+                        {item.lastVerifiedAt.slice(0, 10)}
+                      </span>
+                      <Link
+                        href={`/intelligence/${item.id}`}
+                        className="font-semibold text-foreground underline"
+                      >
+                        {isBn ? "বিস্তারিত দেখুন" : "View details"}
+                      </Link>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         )}
       </section>

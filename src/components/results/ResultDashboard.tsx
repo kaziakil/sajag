@@ -28,11 +28,20 @@ export function ResultDashboard({ assessment, locale }: ResultDashboardProps) {
     });
   }, [assessment.inputType, assessment.verdict]);
 
+  const verdictBorderClass =
+    assessment.verdict === "likely_scam"
+      ? "border-l-4 border-l-[#DC2626]"
+      : assessment.verdict === "suspicious"
+        ? "border-l-4 border-l-[#D97706]"
+        : assessment.verdict === "no_red_flags_found"
+          ? "border-l-4 border-l-[#0F766E]"
+          : "border-l-4 border-l-[#64748B]";
+
   return (
     <Card
       aria-live="polite"
       data-testid="verdict-result-card"
-      className="border-2 border-border"
+      className={`border border-border shadow-md ${verdictBorderClass}`}
     >
       <CardHeader>
         <VerdictSummary assessment={assessment} locale={locale} />

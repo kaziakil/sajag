@@ -88,9 +88,14 @@ export function VerdictSummary({ assessment, locale }: VerdictSummaryProps) {
           <VerdictIcon verdict={assessment.verdict} />
           <span>{isBn ? meta.badgeBn : meta.badgeEn}</span>
         </span>
-        <span className="font-mono text-xs text-muted-foreground">
-          {assessment.inputType.toUpperCase()} · {assessment.analysisStatus} ·{" "}
-          {assessment.assessmentPolicyVersion}
+        <span className="rounded-md bg-surface-muted px-2.5 py-1 text-xs font-medium text-text-secondary">
+          {isBn
+            ? assessment.inputType === "message"
+              ? "মেসেজ বিশ্লেষণ"
+              : "লিংক বিশ্লেষণ"
+            : assessment.inputType === "message"
+              ? "Message Analysis"
+              : "URL Analysis"}
         </span>
       </div>
 

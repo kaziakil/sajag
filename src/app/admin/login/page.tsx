@@ -69,10 +69,12 @@ function StaffLoginForm() {
   }
 
   return (
-    <Card className="border-border">
-      <CardContent className="space-y-5 pt-6">
-        <div className="flex items-center gap-2.5 text-primary">
-          <Shield className="h-6 w-6" aria-hidden="true" />
+    <Card className="border-t-4 border-t-primary border-border shadow-md">
+      <CardContent className="space-y-5 pt-6 sm:pt-6">
+        <div className="flex items-center gap-3 text-primary">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <Shield className="h-6 w-6" aria-hidden="true" />
+          </span>
           <div>
             <h1 className="text-xl font-bold sm:text-2xl">
               {locale === "bn"

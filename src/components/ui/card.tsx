@@ -36,6 +36,9 @@ export function CardContent({
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("p-5 pt-0 sm:p-6 sm:pt-0", className)} {...props} />
+    <div
+      className={cn("p-5 sm:p-6 [&:not(:first-child)]:pt-0", className)}
+      {...props}
+    />
   );
 }

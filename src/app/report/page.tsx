@@ -178,7 +178,7 @@ function ReportFormContent() {
         </p>
       </header>
 
-      <Card>
+      <Card className="border-t-4 border-t-secondary border-border shadow-md">
         <CardContent className="p-5 sm:p-6">
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {analysisRefId && (
