@@ -28,8 +28,16 @@ async function handleAuthRequest(req: NextRequest, method: "GET" | "POST") {
     }
   }
 
-  const handler = toNextJsHandler(getAuth());
-  return method === "GET" ? handler.GET(req) : handler.POST(req);
+  try {
+    const handler = toNextJsHandler(getAuth());
+    return await (method === "GET" ? handler.GET(req) : handler.POST(req));
+  } catch {
+    return apiError(
+      "SERVICE_UNAVAILABLE",
+      "Authentication service is temporarily unavailable.",
+      503,
+    );
+  }
 }
 
 export async function GET(req: NextRequest) {

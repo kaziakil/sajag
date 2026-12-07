@@ -12,9 +12,14 @@ export async function getAdminSessionContext(): Promise<ServerSessionContext | n
     return null;
   }
 
-  const session = await getAuth().api.getSession({
-    headers: await headers(),
-  });
+  let session;
+  try {
+    session = await getAuth().api.getSession({
+      headers: await headers(),
+    });
+  } catch {
+    return null;
+  }
 
   if (!session?.user) {
     return null;

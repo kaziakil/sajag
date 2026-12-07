@@ -13,6 +13,7 @@ import {
   MessageSquareText,
 } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
+import { AnalysisLoadingState } from "@/components/check/AnalysisLoadingState";
 import { VerdictResultCard } from "@/components/check/VerdictResultCard";
 import type { VerdictAssessment } from "@/server/verdict/types";
 import { Button } from "@/components/ui/button";
@@ -278,6 +279,8 @@ export function UrlCheckerForm() {
               )}
             </div>
           </form>
+
+          {submitting && <AnalysisLoadingState mode="url" locale={locale} />}
 
           <div className="border-t border-border-muted pt-3 text-xs text-text-secondary">
             <Link

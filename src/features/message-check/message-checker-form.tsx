@@ -12,6 +12,7 @@ import {
   Lock,
 } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
+import { AnalysisLoadingState } from "@/components/check/AnalysisLoadingState";
 import { VerdictResultCard } from "@/components/check/VerdictResultCard";
 import type { VerdictAssessment } from "@/server/verdict/types";
 import { Button } from "@/components/ui/button";
@@ -239,6 +240,10 @@ export function MessageCheckerForm() {
               )}
             </div>
           </form>
+
+          {submitting && (
+            <AnalysisLoadingState mode="message" locale={locale} />
+          )}
         </CardContent>
       </Card>
 

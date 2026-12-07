@@ -13,6 +13,11 @@ import {
   MessageSquareText,
   ShieldAlert,
 } from "lucide-react";
+import {
+  FadeInSection,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/motion/primitives";
 import { SajagLogoMark } from "@/components/layout/sajag-logo";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -25,14 +30,24 @@ export function HeroSection() {
   const { t } = useLocale();
 
   return (
-    <section className="rounded-2xl border border-border-muted bg-surface p-6 shadow-xs sm:p-10">
-      <div className="mx-auto max-w-3xl space-y-5 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-muted px-3.5 py-1 text-xs font-semibold text-primary">
-          <SajagLogoMark className="h-4 w-4 text-primary" />
+    <section className="sajag-hero-surface relative overflow-hidden rounded-2xl border border-border-muted p-6 shadow-sm sm:p-10 lg:p-12">
+      {/* Subtle ambient security glow (desktop only for mobile battery/perf) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 -top-20 hidden h-64 w-64 rounded-full bg-secondary/10 blur-3xl sm:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-16 hidden h-64 w-64 rounded-full bg-primary/10 blur-3xl sm:block"
+      />
+
+      <div className="relative mx-auto max-w-3xl space-y-5 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-secondary/25 bg-surface/90 px-4 py-1.5 text-xs font-semibold text-primary shadow-xs backdrop-blur-xs">
+          <SajagLogoMark className="h-4 w-4 text-secondary" />
           <span>{t.hero.badge}</span>
         </div>
 
-        <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl lg:text-[2.65rem] lg:leading-[1.2]">
           {t.hero.headline}
         </h1>
 
@@ -41,7 +56,7 @@ export function HeroSection() {
         </p>
 
         <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
-          <Button size="lg" asChild>
+          <Button size="lg" asChild className="shadow-sm">
             <Link href="/check/message">
               <MessageSquareText className="h-5 w-5" aria-hidden="true" />
               {t.hero.primaryCta}
@@ -77,15 +92,14 @@ export function QuickCheckSection() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Card className="border-border">
+        <Card interactive className="border-border/80">
           <CardContent className="flex h-full flex-col justify-between gap-4 pt-6">
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <MessageSquareText
-                  className="h-6 w-6 text-primary"
-                  aria-hidden="true"
-                />
-                <Badge>{t.quickCheck.statusTag}</Badge>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <MessageSquareText className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <Badge variant="clear">{t.quickCheck.statusTag}</Badge>
               </div>
               <h3 className="text-lg font-semibold text-foreground">
                 {t.quickCheck.msgTitle}
@@ -103,12 +117,14 @@ export function QuickCheckSection() {
           </CardContent>
         </Card>
 
-        <Card className="border-border">
+        <Card interactive className="border-border/80">
           <CardContent className="flex h-full flex-col justify-between gap-4 pt-6">
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Link2 className="h-6 w-6 text-secondary" aria-hidden="true" />
-                <Badge>{t.quickCheck.statusTag}</Badge>
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+                  <Link2 className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <Badge variant="clear">{t.quickCheck.statusTag}</Badge>
               </div>
               <h3 className="text-lg font-semibold text-foreground">
                 {t.quickCheck.urlTitle}
@@ -145,21 +161,23 @@ export function HowItWorksSection() {
       >
         {t.howItWorks.heading}
       </h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {t.howItWorks.steps.map((step) => (
-          <Card key={step.num}>
-            <CardContent className="space-y-2 pt-5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
-                {step.num}
-              </span>
-              <h3 className="text-base font-semibold text-foreground">
-                {step.title}
-              </h3>
-              <p className="text-sm text-text-secondary">{step.desc}</p>
-            </CardContent>
-          </Card>
+          <StaggerItem key={step.num}>
+            <Card interactive className="h-full">
+              <CardContent className="space-y-2.5 pt-5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-br from-primary to-secondary text-sm font-bold text-white shadow-xs">
+                  {step.num}
+                </span>
+                <h3 className="text-base font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-text-secondary">{step.desc}</p>
+              </CardContent>
+            </Card>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
     </section>
   );
 }
@@ -243,18 +261,20 @@ export function CommonScamsSection() {
         </Button>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <StaggerGrid className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {t.commonScams.items.map((scam) => (
-          <Card key={scam.title}>
-            <CardContent className="space-y-1.5 pt-5">
-              <h3 className="text-base font-semibold text-foreground">
-                {scam.title}
-              </h3>
-              <p className="text-sm text-text-secondary">{scam.desc}</p>
-            </CardContent>
-          </Card>
+          <StaggerItem key={scam.title}>
+            <Card interactive className="h-full">
+              <CardContent className="space-y-1.5 pt-5">
+                <h3 className="text-base font-semibold text-foreground">
+                  {scam.title}
+                </h3>
+                <p className="text-sm text-text-secondary">{scam.desc}</p>
+              </CardContent>
+            </Card>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
     </section>
   );
 }
@@ -312,26 +332,30 @@ export function FinalCTASection() {
   const { t } = useLocale();
 
   return (
-    <section className="rounded-2xl border border-border bg-primary p-6 text-center text-primary-foreground sm:p-8">
-      <div className="mx-auto max-w-2xl space-y-3">
-        <h2 className="text-xl font-bold sm:text-2xl">{t.finalCta.heading}</h2>
-        <p className="text-sm text-primary-foreground/90 sm:text-base">
-          {t.finalCta.body}
-        </p>
-        <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
-          <Button variant="secondary" size="lg" asChild>
-            <Link href="/check/message">{t.finalCta.primary}</Link>
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            asChild
-            className="border-white/30 bg-transparent text-white hover:bg-white/10"
-          >
-            <Link href="/learn">{t.finalCta.secondary}</Link>
-          </Button>
+    <FadeInSection>
+      <section className="rounded-2xl border border-primary/20 bg-linear-to-br from-[#0F2942] via-[#133654] to-[#0F766E] p-6 text-center text-primary-foreground shadow-sm sm:p-8">
+        <div className="mx-auto max-w-2xl space-y-3">
+          <h2 className="text-xl font-bold sm:text-2xl">
+            {t.finalCta.heading}
+          </h2>
+          <p className="text-sm text-primary-foreground/90 sm:text-base">
+            {t.finalCta.body}
+          </p>
+          <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+            <Button variant="secondary" size="lg" asChild>
+              <Link href="/check/message">{t.finalCta.primary}</Link>
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              asChild
+              className="border-white/30 bg-transparent text-white hover:bg-white/10"
+            >
+              <Link href="/learn">{t.finalCta.secondary}</Link>
+            </Button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </FadeInSection>
   );
 }

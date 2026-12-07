@@ -92,6 +92,34 @@
   }
 }
 
+@keyframes sajagScan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.sajag-hero-surface {
+  background:
+    radial-gradient(
+      900px circle at 15% -10%,
+      rgba(15, 118, 110, 0.14),
+      transparent 55%
+    ),
+    radial-gradient(
+      700px circle at 90% 10%,
+      rgba(15, 41, 66, 0.1),
+      transparent 50%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.sajag-scan-bar {
+  animation: sajagScan 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
