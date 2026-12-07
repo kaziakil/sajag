@@ -1,15 +1,40 @@
+import { cva, type VariantProps } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils/cn";
 
-export interface CardProps extends HTMLAttributes<HTMLDivElement> {
+const cardVariants = cva(
+  "rounded-xl border text-foreground transition-all duration-200",
+  {
+    variants: {
+      variant: {
+        default: "border-border-muted bg-surface shadow-xs",
+        elevated:
+          "border-border bg-[var(--surface-elevated)] shadow-[var(--shadow-elevated)]",
+        muted: "border-border-muted bg-surface-muted",
+        inset: "border-border bg-surface-muted/70",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
+);
+
+export interface CardProps
+  extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
   interactive?: boolean;
 }
 
-export function Card({ className, interactive = false, ...props }: CardProps) {
+export function Card({
+  className,
+  variant,
+  interactive = false,
+  ...props
+}: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-xl border border-border-muted bg-surface text-foreground shadow-xs transition-all duration-200",
+        cardVariants({ variant }),
         interactive &&
           "hover:-translate-y-0.5 hover:border-secondary/40 hover:shadow-md",
         className,

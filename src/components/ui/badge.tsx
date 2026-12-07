@@ -10,10 +10,13 @@ const badgeVariants = cva(
         default: "border-border bg-surface-muted text-foreground",
         primary: "border-primary bg-primary text-primary-foreground",
         secondary: "border-secondary bg-secondary text-secondary-foreground",
-        scam: "border-[#DC2626] bg-[#FEF2F2] text-[#991B1B]",
-        suspicious: "border-[#D97706] bg-[#FFFBEB] text-[#92400E]",
-        clear: "border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]",
-        unknown: "border-[#64748B] border-dashed bg-[#F1F5F9] text-[#334155]",
+        scam: "border-[var(--verdict-scam-border)] bg-[var(--verdict-scam-bg)] text-[var(--verdict-scam-text)]",
+        suspicious:
+          "border-[var(--verdict-suspicious-border)] bg-[var(--verdict-suspicious-bg)] text-[var(--verdict-suspicious-text)]",
+        clear:
+          "border-[var(--verdict-clear-border)] bg-[var(--verdict-clear-bg)] text-[var(--verdict-clear-text)]",
+        unknown:
+          "border-dashed border-[var(--verdict-unknown-border)] bg-[var(--verdict-unknown-bg)] text-[var(--verdict-unknown-text)]",
       },
     },
     defaultVariants: {
