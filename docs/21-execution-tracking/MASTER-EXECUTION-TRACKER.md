@@ -2,7 +2,7 @@
 ## Project Execution, Development Progress, Quality Assurance & Owner Oversight
 
 - **Project:** SAJAG (সজাগ)
-- **Version:** `1.0` | **Release Candidate:** `v1.0.0-rc.1` (`main` @ `23426c4`)
+- **Version:** `1.0` | **Release Candidate:** `v1.0.0-rc.1` (Execution Directives 001–010)
 - **Last Reconciled:** `2026-12-07`
 - **Canonical Governance Cross-References:** `docs/01-governance/PROJECT_STATUS.md`, `docs/01-governance/WORK_PACKAGE_REGISTER.md`, `docs/76-final-release/FINAL-PROJECT-COMPLETION-REPORT.md`
 
@@ -12,7 +12,7 @@
 | Measure | Status | Evidence |
 | :--- | :--- | :--- |
 | **Roadmap Execution (Prompts 01–85)** | **85 / 85 Prompts Executed** | All deliverables across `docs/01-governance/` through `docs/76-final-release/` committed to `main` |
-| **Product & Launch Readiness** | **`Conditionally ready`** *(Not publicly launched)* | `121/121` web tests, `5/5` Android tests, `0` prod vulns, `22/22` static pages; **Blocked** on `DEC-012`, `EX-01`, `EX-04`, `EX-05`, Stage B field pilot & Owner `Gate G4` |
+| **Product & Launch Readiness** | **`Conditionally ready (Stage A Blocked)`** *(Not publicly launched)* | `153/153` web tests, `5/5` Android tests, `18/18` Playwright E2E (`0` a11y violations), `0` prod vulns, `22/22` static pages; **Blocked** on `DEC-012` (`DATABASE_URL`, `UPSTASH_*`, `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `SENTRY_DSN`, `VERCEL_TOKEN`), `EX-01`, `EX-04`, `EX-05`, Stage B field pilot & Owner `Gate G4` |
 
 ## 2. Stage-Level Roadmap Reconciliation (85-Prompt Sequence)
 *(Reconciled against actual repository artifacts `docs/01-*` through `docs/76-*`; see `PROMPT-EXECUTION-LOG.md` for per-prompt mapping.)*
