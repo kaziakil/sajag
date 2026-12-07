@@ -10,14 +10,16 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 sm:py-10">
+    <div>
       <HeroSection />
-      <QuickCheckSection />
-      <HowItWorksSection />
-      <VerdictExplanationSection />
-      <CommonScamsSection />
-      <ReportAndPrivacySections />
-      <FinalCTASection />
+      <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6 sm:py-12">
+        <QuickCheckSection />
+        <HowItWorksSection />
+        <VerdictExplanationSection />
+        <CommonScamsSection />
+        <ReportAndPrivacySections />
+        <FinalCTASection />
+      </div>
     </div>
   );
 }

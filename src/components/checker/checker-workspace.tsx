@@ -8,6 +8,7 @@ import {
   Loader2,
   AlertCircle,
 } from "lucide-react";
+import { AnalysisLoadingState } from "@/components/check/AnalysisLoadingState";
 import { VerdictCard } from "@/components/results/verdict-card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -210,7 +211,7 @@ export function CheckerWorkspace() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-border shadow-sm">
+      <Card className="border-t-4 border-t-secondary border-border shadow-md">
         <CardContent className="p-4 pt-4 sm:p-6 sm:pt-6">
           {/* Mode Switcher */}
           <div
@@ -406,6 +407,8 @@ export function CheckerWorkspace() {
               </Button>
             </div>
           </form>
+
+          {loading && <AnalysisLoadingState mode={mode} locale={locale} />}
 
           {/* Synthetic Sample Chips */}
           <div className="mt-4 border-t border-border-muted pt-3.5">

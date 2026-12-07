@@ -126,8 +126,8 @@ export function UrlCheckerForm() {
 
   return (
     <div className="space-y-5">
-      <Card className="border-border shadow-xs">
-        <CardContent className="space-y-4 pt-6">
+      <Card className="border-t-4 border-t-secondary border-border shadow-md">
+        <CardContent className="space-y-4 pt-6 sm:pt-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="url-checker-input">{t.checker.urlLabel}</Label>

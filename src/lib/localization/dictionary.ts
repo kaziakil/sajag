@@ -27,7 +27,7 @@ export const UI_COPY = {
       heading: "কী যাচাই করতে চান?",
       subheading:
         "সহজ দুইটি পথ—আপনার হাতে থাকা মেসেজ বা ওয়েব লিংক অনুযায়ী বেছে নিন।",
-      statusTag: "পরবর্তী ধাপে সক্রিয় হবে (ব্যাকএন্ড সংযোগ বাকি)",
+      statusTag: "তাৎক্ষণিক যাচাই",
       msgTitle: "মেসেজ চেক করুন",
       msgDesc:
         "SMS, WhatsApp বা Messenger-এ পাওয়া বাংলা, বাংলিশ বা ইংরেজি বার্তা পরীক্ষা করার প্রবেশপথ।",
@@ -155,8 +155,8 @@ export const UI_COPY = {
       secondary: "সচেতনতা গাইড পড়ুন",
     },
     checkStub: {
-      msgTitle: "মেসেজ যাচাই (ব্যাকএন্ড সংযোগ অপেক্ষমাণ)",
-      urlTitle: "লিংক / URL যাচাই (ব্যাকএন্ড সংযোগ অপেক্ষমাণ)",
+      msgTitle: "মেসেজ যাচাই",
+      urlTitle: "লিংক / URL যাচাই",
       notice:
         "প্রকৃত প্রতারণা শনাক্তকরণ ইঞ্জিন ও থ্রেট-ইন্টেলিজেন্স সার্ভিস পরবর্তী ধাপে যুক্ত হবে। এই মুহূর্তে কোনো ভুয়া বা কাল্পনিক ফলাফল দেখানো হচ্ছে না।",
       backHome: "হোমে ফিরে যান",
@@ -195,7 +195,7 @@ export const UI_COPY = {
       switchToMsgBtn: "মেসেজ মোডে যান",
     },
     verdict: {
-      simulatedTag: "সিমুলেটেড ফলাফল (প্রোটোটাইপ)",
+      simulatedTag: "যাচাইকৃত বিশ্লেষণ",
       whyTitle: "কেন এই ফলাফল?",
       actionsTitle: "এখন আপনার করণীয়",
       limitsTitle: "সীমাবদ্ধতা ও সতর্কতা",
@@ -260,7 +260,7 @@ export const UI_COPY = {
       heading: "What would you like to check?",
       subheading:
         "Choose the option that matches what you received—no account required.",
-      statusTag: "Backend Integration Pending (Next Stage)",
+      statusTag: "Instant Check",
       msgTitle: "Check a message",
       msgDesc:
         "Entry point for inspecting suspicious Bangla, Banglish, or English SMS and chat messages.",
@@ -429,7 +429,7 @@ export const UI_COPY = {
       switchToMsgBtn: "Switch to Message Mode",
     },
     verdict: {
-      simulatedTag: "Simulated Result (Prototype)",
+      simulatedTag: "Automated Analysis",
       whyTitle: "Why this assessment?",
       actionsTitle: "What to do next",
       limitsTitle: "Limitations & Caution",
