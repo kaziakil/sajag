@@ -3,6 +3,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { parseServerEnv } from "@/config/env";
 import { AppError } from "@/server/errors/app-error";
+import { recordPrivacySafeImpactEvent } from "@/server/impact/metrics";
 import { logEvent } from "@/server/logging/logger";
 import { sendSafeNotificationEmail } from "@/server/notifications/service";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
@@ -93,6 +94,13 @@ export async function submitScamReport(params: {
     redactedCount: sanitised.redactedCount,
     hasUrl: Boolean(sanitised.extractedUrl),
     duplicateDetected: Boolean(duplicateOfId),
+  });
+
+  recordPrivacySafeImpactEvent({
+    event: "report_submitted",
+    channel: "web",
+    language: "unknown",
+    timestamp: new Date().toISOString(),
   });
 
   return {

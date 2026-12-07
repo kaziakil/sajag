@@ -5,6 +5,7 @@ import type { AggregatedDetectionOutput } from "@/server/detection/types";
 import { AppError } from "@/server/errors/app-error";
 import { runUnifiedDetectionFusion } from "@/server/fusion/engine";
 import type { UnifiedDetectionResult } from "@/server/fusion/types";
+import { recordPrivacySafeImpactEvent } from "@/server/impact/metrics";
 import { logEvent } from "@/server/logging/logger";
 import { preprocessMessage } from "@/server/preprocessing/pipeline";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
@@ -159,6 +160,22 @@ export async function orchestrateAnalysis(
       inputType: payload.inputType,
     });
   }
+
+  recordPrivacySafeImpactEvent({
+    event: "check_completed",
+    channel: "web",
+    language:
+      detectedLang === "bangla"
+        ? "bn"
+        : detectedLang === "english"
+          ? "en"
+          : detectedLang === "banglish" || detectedLang === "mixed"
+            ? detectedLang
+            : "unknown",
+    inputType: payload.inputType,
+    verdict: assessment.verdict,
+    timestamp: new Date().toISOString(),
+  });
 
   return {
     analysisId,

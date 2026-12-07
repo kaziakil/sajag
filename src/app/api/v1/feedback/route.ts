@@ -4,6 +4,7 @@ import { parseServerEnv } from "@/config/env";
 import { redactSensitiveTokens } from "@/lib/security/pii-redactor";
 import { apiError, apiSuccess } from "@/lib/validation/api";
 import { toSafeErrorResponse } from "@/server/errors/app-error";
+import { recordPrivacySafeImpactEvent } from "@/server/impact/metrics";
 import { checkRateLimit } from "@/server/rate-limit/limiter";
 import { saveUserFeedback } from "@/server/repositories/analysis";
 
@@ -70,6 +71,15 @@ export async function POST(req: NextRequest) {
       helpful: parsed.data.helpful,
       category: parsed.data.category,
       redactedNote,
+    });
+
+    recordPrivacySafeImpactEvent({
+      event: "feedback_submitted",
+      channel: "web",
+      language: "unknown",
+      decisionOutcome: parsed.data.decisionOutcome,
+      helpful: parsed.data.helpful,
+      timestamp: new Date().toISOString(),
     });
 
     return apiSuccess({ recorded: true }, 201);
