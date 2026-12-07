@@ -4,15 +4,20 @@ import { useRef, useState } from "react";
 import {
   ClipboardPaste,
   Eraser,
+  Link2,
   Lock,
   Loader2,
   AlertCircle,
+  MessageSquareText,
 } from "lucide-react";
 import { AnalysisLoadingState } from "@/components/check/AnalysisLoadingState";
 import { VerdictCard } from "@/components/results/verdict-card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { submitMessageCheck } from "@/features/message-check/service";
 import { submitUrlCheck } from "@/features/url-check/service";
 import { useLocale } from "@/lib/localization/context";
@@ -211,7 +216,7 @@ export function CheckerWorkspace() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-t-2 border-t-secondary border-border shadow-xs">
+      <Card variant="elevated" className="border-t-4 border-t-secondary">
         <CardContent className="p-4 pt-4 sm:p-6 sm:pt-6">
           {/* Mode Switcher */}
           <div
@@ -229,13 +234,17 @@ export function CheckerWorkspace() {
                 setSuggestSwitchToMessage(false);
               }}
               className={cn(
-                "min-h-11 rounded-md px-3 text-sm font-semibold transition-colors",
+                "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-all duration-150",
                 mode === "message"
                   ? "bg-surface text-primary shadow-xs"
                   : "text-text-secondary hover:text-foreground",
               )}
             >
-              {t.checker.tabMessage}
+              <MessageSquareText
+                className="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{t.checker.tabMessage}</span>
             </button>
             <button
               type="button"
@@ -247,31 +256,29 @@ export function CheckerWorkspace() {
                 setSuggestSwitchToMessage(false);
               }}
               className={cn(
-                "min-h-11 rounded-md px-3 text-sm font-semibold transition-colors",
+                "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-all duration-150",
                 mode === "url"
                   ? "bg-surface text-primary shadow-xs"
                   : "text-text-secondary hover:text-foreground",
               )}
             >
-              {t.checker.tabUrl}
+              <Link2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t.checker.tabUrl}</span>
             </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
-              <label
-                htmlFor="checker-input"
-                className="mb-1.5 block text-sm font-semibold text-foreground"
-              >
+              <Label htmlFor="checker-input" className="mb-1.5 block">
                 {mode === "message"
                   ? t.checker.messageLabel
                   : t.checker.urlLabel}
-              </label>
+              </Label>
 
               {mode === "message" ? (
-                <textarea
+                <Textarea
                   id="checker-input"
-                  rows={5}
+                  rows={4}
                   value={messageText}
                   onChange={(e) => {
                     setMessageText(e.target.value);
@@ -282,10 +289,9 @@ export function CheckerWorkspace() {
                   aria-describedby={
                     validationError ? "checker-error" : "checker-privacy"
                   }
-                  className="w-full rounded-lg border border-border bg-surface p-3.5 text-base text-foreground placeholder:text-muted-foreground"
                 />
               ) : (
-                <input
+                <Input
                   id="checker-input"
                   type="text"
                   value={urlText}
@@ -298,7 +304,7 @@ export function CheckerWorkspace() {
                   aria-describedby={
                     validationError ? "checker-error" : "checker-privacy"
                   }
-                  className="h-12 w-full rounded-lg border border-border bg-surface px-3.5 font-mono text-sm text-foreground placeholder:font-sans placeholder:text-muted-foreground"
+                  className="h-12 font-mono text-sm placeholder:font-sans"
                 />
               )}
 
@@ -388,6 +394,7 @@ export function CheckerWorkspace() {
             <div className="pt-1">
               <Button
                 type="submit"
+                variant="secondary"
                 size="lg"
                 disabled={loading}
                 aria-busy={loading}
