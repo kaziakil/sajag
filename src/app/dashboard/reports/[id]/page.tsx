@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { Card, CardContent } from "@/components/ui/card";
+import { DashboardReportDetailView } from "@/components/dashboard/DashboardViews";
 import { requireDashboardPageSession } from "@/server/dashboard/page-guard";
 import {
   getOrInitProfile,
@@ -22,30 +21,10 @@ export default async function DashboardReportDetailPage({
   return (
     <DashboardShell
       title="Report Status Detail"
+      titleBn="রিপোর্টের অবস্থার বিবরণ"
       displayName={profile.displayName}
     >
-      <Card>
-        <CardContent className="space-y-2 p-4 text-sm">
-          <p>
-            <strong>Reference:</strong> {report.reportId}
-          </p>
-          <p>
-            <strong>Category:</strong> {report.category}
-          </p>
-          <p>
-            <strong>Status:</strong> {report.status}
-          </p>
-          <p>
-            <strong>Redacted Summary:</strong> {report.redactedSummary}
-          </p>
-          <Link
-            href="/dashboard/reports"
-            className="text-xs font-semibold underline"
-          >
-            Back to My Reports
-          </Link>
-        </CardContent>
-      </Card>
+      <DashboardReportDetailView report={report} />
     </DashboardShell>
   );
 }

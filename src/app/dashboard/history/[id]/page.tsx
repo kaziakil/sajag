@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { Card, CardContent } from "@/components/ui/card";
+import { DashboardHistoryDetailView } from "@/components/dashboard/DashboardViews";
 import { requireDashboardPageSession } from "@/server/dashboard/page-guard";
 import {
   getOrInitProfile,
@@ -22,27 +21,10 @@ export default async function DashboardHistoryDetailPage({
   return (
     <DashboardShell
       title="Historical Check Detail"
+      titleBn="যাচাইয়ের বিস্তারিত তথ্য"
       displayName={profile.displayName}
     >
-      <Card>
-        <CardContent className="space-y-2 p-4 text-sm">
-          <p>
-            <strong>Verdict:</strong> {item.verdict}
-          </p>
-          <p>
-            <strong>Policy Version:</strong> {item.policyVersion}
-          </p>
-          <p>
-            <strong>Summary:</strong> {item.summaryEn}
-          </p>
-          <Link
-            href="/dashboard/history"
-            className="text-xs font-semibold underline"
-          >
-            Back to Check History
-          </Link>
-        </CardContent>
-      </Card>
+      <DashboardHistoryDetailView item={item} />
     </DashboardShell>
   );
 }

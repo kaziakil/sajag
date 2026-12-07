@@ -1,7 +1,8 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
 import { Alert } from "@/components/ui/alert";
+import { Card, CardContent } from "@/components/ui/card";
+import { useLocale } from "@/lib/localization/context";
 import type { AdminNotification } from "@/server/admin/notifications";
 
 interface AdminOverviewProps {
@@ -25,13 +26,27 @@ export function AdminQueueClient({
   metrics,
   notifications,
 }: AdminOverviewProps) {
+  const { locale } = useLocale();
+  const isBn = locale === "bn";
+
   return (
     <div className="space-y-6">
       {!metrics.storageConfigured && (
         <Alert variant="warning" role="status">
           <p className="text-xs">
-            Live PostgreSQL report queue storage is unconfigured (`DEC-012`).
-            Report queue counts are shown as unavailable rather than zero.
+            {isBn ? (
+              <>
+                লাইভ PostgreSQL রিপোর্ট কিউ স্টোরেজ এখনো কনফিগার করা হয়নি (
+                <code>DEC-012</code>)। তাই রিপোর্ট সংখ্যা শূন্য না দেখিয়ে
+                &ldquo;অনুপলব্ধ&rdquo; হিসেবে দেখানো হচ্ছে।
+              </>
+            ) : (
+              <>
+                Live PostgreSQL report queue storage is unconfigured (
+                <code>DEC-012</code>). Report queue counts are shown as
+                unavailable rather than zero.
+              </>
+            )}
           </p>
         </Alert>
       )}
@@ -40,17 +55,18 @@ export function AdminQueueClient({
         <Card>
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground">
-              Reports Awaiting Review
+              {isBn ? "পর্যালোচনার অপেক্ষায় রিপোর্ট" : "Reports Awaiting Review"}
             </p>
             <p className="text-2xl font-bold text-foreground">
-              {metrics.reportsAwaitingReview ?? "Unavailable"}
+              {metrics.reportsAwaitingReview ??
+                (isBn ? "অনুপলব্ধ" : "Unavailable")}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground">
-              Verified Published Indicators
+              {isBn ? "যাচাইকৃত ও প্রকাশিত সূচক" : "Verified Published Indicators"}
             </p>
             <p className="text-2xl font-bold text-foreground">
               {metrics.verifiedPublishedIndicators}
@@ -59,7 +75,9 @@ export function AdminQueueClient({
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Pending Corrections</p>
+            <p className="text-xs text-muted-foreground">
+              {isBn ? "অমীমাংসিত সংশোধন অনুরোধ" : "Pending Corrections"}
+            </p>
             <p className="text-2xl font-bold text-foreground">
               {metrics.pendingCorrections}
             </p>
@@ -70,20 +88,32 @@ export function AdminQueueClient({
       <Card>
         <CardContent className="space-y-2 p-4">
           <h2 className="text-sm font-semibold text-foreground">
-            Operational Notifications ({notifications.length})
+            {isBn
+              ? `অপারেশনাল নোটিফিকেশন (${notifications.length})`
+              : `Operational Notifications (${notifications.length})`}
           </h2>
-          <ul className="space-y-1.5 text-xs text-muted-foreground">
-            {notifications.map((n) => (
-              <li key={n.id} className="rounded border border-border p-2">
-                <span className="font-semibold uppercase text-foreground">
-                  [{n.category}]
-                </span>{" "}
-                {n.title}
-              </li>
-            ))}
-          </ul>
+          {notifications.length === 0 ? (
+            <p className="text-xs text-muted-foreground">
+              {isBn
+                ? "কোনো অপারেশনাল নোটিফিকেশন নেই।"
+                : "No operational notifications."}
+            </p>
+          ) : (
+            <ul className="space-y-1.5 text-xs text-muted-foreground">
+              {notifications.map((n) => (
+                <li key={n.id} className="rounded border border-border p-2">
+                  <span className="font-semibold uppercase text-foreground">
+                    [{n.category}]
+                  </span>{" "}
+                  {n.title}
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="pt-2 font-mono text-[11px] text-muted-foreground">
-            Signed in: {staffId} · Role: {role}
+            {isBn
+              ? `সাইন-ইন আইডি: ${staffId} · ভূমিকা: ${role}`
+              : `Signed in: ${staffId} · Role: ${role}`}
           </p>
         </CardContent>
       </Card>

@@ -1,5 +1,5 @@
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { Card, CardContent } from "@/components/ui/card";
+import { DashboardSettingsView } from "@/components/dashboard/DashboardViews";
 import { requireDashboardPageSession } from "@/server/dashboard/page-guard";
 import { getOrInitProfile } from "@/server/dashboard/service";
 
@@ -12,27 +12,13 @@ export default async function DashboardSettingsPage() {
   return (
     <DashboardShell
       title="Profile & Security Settings"
+      titleBn="প্রোফাইল ও নিরাপত্তা সেটিংস"
       displayName={profile.displayName}
     >
-      <Card>
-        <CardContent className="space-y-2 p-4 text-sm">
-          <p>
-            <strong>Display Name:</strong> {profile.displayName}
-          </p>
-          <p>
-            <strong>Email:</strong> {profile.email}
-          </p>
-          <p>
-            <strong>Preferred Language:</strong> {profile.preferredLanguage}
-          </p>
-          <p>
-            <strong>Timezone:</strong> {profile.timezone}
-          </p>
-          <p>
-            <strong>MFA Enabled:</strong> {session.mfaVerified ? "Yes" : "No"}
-          </p>
-        </CardContent>
-      </Card>
+      <DashboardSettingsView
+        profile={profile}
+        mfaVerified={session.mfaVerified}
+      />
     </DashboardShell>
   );
 }

@@ -14,6 +14,7 @@ export default async function AdminProtectedPage() {
   return (
     <AdminShell
       title="Operations Overview"
+      titleBn="একনজরে কার্যক্রম"
       role={session.role}
       roleLabel={session.role}
     >

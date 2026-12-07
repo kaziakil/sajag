@@ -1,5 +1,5 @@
+import { AdminReportsView } from "@/components/admin/AdminSubpageViews";
 import { AdminShell } from "@/components/layout/admin-shell";
-import { Card, CardContent } from "@/components/ui/card";
 import { listModerationQueue } from "@/server/admin/operations";
 import { requireAdminPageSession } from "@/server/admin/page-guard";
 
@@ -15,16 +15,11 @@ export default async function AdminReportsPage() {
   return (
     <AdminShell
       title="Report Moderation Queue"
+      titleBn="রিপোর্ট পর্যালোচনা কিউ"
       role={session.role}
       roleLabel={session.role}
     >
-      <Card>
-        <CardContent className="p-4 text-sm text-muted-foreground">
-          {queue.total === 0
-            ? "No reports currently in the moderation queue."
-            : `Showing ${queue.items.length} of ${queue.total} reports.`}
-        </CardContent>
-      </Card>
+      <AdminReportsView total={queue.total} shownCount={queue.items.length} />
     </AdminShell>
   );
 }

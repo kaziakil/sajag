@@ -1,5 +1,5 @@
+import { AdminSystemHealthView } from "@/components/admin/AdminSubpageViews";
 import { AdminShell } from "@/components/layout/admin-shell";
-import { Card, CardContent } from "@/components/ui/card";
 import { getPlatformHealthStatus } from "@/server/admin/operations";
 import { requireAdminPageSession } from "@/server/admin/page-guard";
 
@@ -15,18 +15,11 @@ export default async function AdminSystemHealthPage() {
   return (
     <AdminShell
       title="Platform Operations & System Health"
+      titleBn="প্ল্যাটফর্ম কার্যক্রম ও সিস্টেম হেলথ"
       role={session.role}
       roleLabel={session.role}
     >
-      <Card>
-        <CardContent className="space-y-2 p-4 font-mono text-xs">
-          <p>API Status: {health.apiStatus}</p>
-          <p>Database Configured: {String(health.databaseConfigured)}</p>
-          <p>Redis Configured: {String(health.redisConfigured)}</p>
-          <p>Auth Configured: {String(health.authConfigured)}</p>
-          <p>Sentry Configured: {String(health.sentryConfigured)}</p>
-        </CardContent>
-      </Card>
+      <AdminSystemHealthView health={health} />
     </AdminShell>
   );
 }

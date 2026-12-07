@@ -73,6 +73,7 @@ const pool = new pg.Pool({ connectionString: dbUrl });
 
 try {
   const backupCodesOut = {};
+  const totpSecretsOut = {};
 
   for (const acct of accounts) {
     // Reset existing local test account cleanly so ephemeral password & MFA codes are always fresh
@@ -128,6 +129,15 @@ try {
       if (Array.isArray(enableData.backupCodes) && enableData.backupCodes[0]) {
         backupCodesOut[acct.email] = enableData.backupCodes[0];
       }
+      if (typeof enableData.totpURI === "string") {
+        try {
+          const uri = new URL(enableData.totpURI);
+          const secret = uri.searchParams.get("secret");
+          if (secret) totpSecretsOut[acct.email] = secret;
+        } catch {
+          // Ignore malformed URI
+        }
+      }
     }
 
     await pool.query(
@@ -149,7 +159,9 @@ try {
     );
   }
   if (process.env.SAJAG_SEED_JSON === "1") {
-    console.log(`SEED_JSON:${JSON.stringify({ backupCodes: backupCodesOut })}`);
+    console.log(
+      `SEED_JSON:${JSON.stringify({ backupCodes: backupCodesOut, totpSecrets: totpSecretsOut })}`,
+    );
   } else if (!process.env.SAJAG_SEED_PASSWORD) {
     console.log(`Ephemeral session password: ${password}`);
   }

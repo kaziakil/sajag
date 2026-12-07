@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { Card, CardContent } from "@/components/ui/card";
+import { DashboardPrivacyView } from "@/components/dashboard/DashboardViews";
 import { requireDashboardPageSession } from "@/server/dashboard/page-guard";
 import {
   getOrInitProfile,
@@ -19,23 +18,10 @@ export default async function DashboardPrivacyPage() {
   return (
     <DashboardShell
       title="Privacy & Consent Controls"
+      titleBn="গোপনীয়তা ও সম্মতি নিয়ন্ত্রণ"
       displayName={profile.displayName}
     >
-      <Card>
-        <CardContent className="space-y-2 p-4 text-sm">
-          <p>
-            <strong>Optional Research Contribution Consent:</strong>{" "}
-            {consent.researchContribution ? "Granted" : "Not granted"}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Core message and URL checking never require optional research
-            consent and never retain raw OTPs, PINs, or NIDs.
-          </p>
-          <Link href="/privacy" className="text-xs font-semibold underline">
-            Read Full Privacy Policy
-          </Link>
-        </CardContent>
-      </Card>
+      <DashboardPrivacyView consent={consent} />
     </DashboardShell>
   );
 }
