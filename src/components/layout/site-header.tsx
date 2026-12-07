@@ -66,7 +66,7 @@ export function SiteHeader() {
         {t.skipToMain}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-border-muted/80 bg-surface/90 shadow-2xs backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border-muted bg-surface/95 backdrop-blur-xs">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link
             href="/"

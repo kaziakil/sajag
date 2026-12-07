@@ -211,7 +211,7 @@ export function CheckerWorkspace() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-t-4 border-t-secondary border-border shadow-md">
+      <Card className="border-t-2 border-t-secondary border-border shadow-xs">
         <CardContent className="p-4 pt-4 sm:p-6 sm:pt-6">
           {/* Mode Switcher */}
           <div

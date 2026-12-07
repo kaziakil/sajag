@@ -17,11 +17,10 @@ import {
   Lock,
   MessageSquareText,
   ShieldAlert,
+  ShieldCheck,
   Smartphone,
 } from "lucide-react";
 import { CheckerWorkspace } from "@/components/checker/checker-workspace";
-import { SecurityVisualNetwork } from "@/components/home/SecurityVisualNetwork";
-import { SajagLogoMark } from "@/components/layout/sajag-logo";
 import {
   FadeInSection,
   StaggerGrid,
@@ -30,139 +29,78 @@ import {
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { useLocale } from "@/lib/localization/context";
 import type { VerdictType } from "@/types/prototype";
 
 export function HeroSection() {
   const { locale, t } = useLocale();
 
-  const trustPills =
+  const trustPoints =
     locale === "bn"
       ? [
-          "বাংলা, বাংলিশ ও ইংরেজি",
-          "পিন/ওটিপি বাদ দিয়ে বিশ্লেষণ",
-          "৪-ধাপের স্পষ্ট ফলাফল",
+          "বাংলা, বাংলিশ ও ইংরেজি মেসেজ এবং ওয়েব লিংক যাচাই",
+          "বিশ্লেষণের আগেই ব্যক্তিগত পিন ও ওটিপি স্বয়ংক্রিয়ভাবে গোপন করা হয়",
+          "কোনো অ্যাকাউন্ট বা লগইন ছাড়াই ৪-ধাপের স্পষ্ট ফলাফল",
         ]
       : [
-          "Bangla, Banglish & English",
-          "PII-Scrubbed Analysis",
-          "4-Tier Clear Verdicts",
+          "Checks Bangla, Banglish & English messages and web links",
+          "Personal PINs & OTPs are automatically redacted before analysis",
+          "Clear 4-tier verdict with reasons—no account required",
         ];
 
   return (
-    <section className="sajag-navy-hero sajag-grid-pattern relative overflow-hidden border-b border-white/10 text-white">
-      {/* Controlled desktop-only ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-0 hidden h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 hidden h-80 w-80 rounded-full bg-teal-500/15 blur-3xl lg:block"
-      />
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:py-20">
-        <div className="space-y-6 text-center lg:col-span-7 lg:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-white/10 px-4 py-1.5 text-xs font-semibold text-cyan-200 backdrop-blur-xs">
-            <SajagLogoMark className="h-4 w-4 text-cyan-300" />
+    <section className="border-b border-border-muted bg-background">
+      <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:py-14">
+        {/* Left editorial column */}
+        <div className="space-y-5 lg:col-span-5 lg:pt-2">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-secondary">
+            <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{t.hero.badge}</span>
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.18]">
+          <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl lg:text-[2.5rem] lg:leading-[1.16]">
             {t.hero.headline}
           </h1>
 
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg lg:mx-0">
+          <p className="max-w-xl text-base leading-relaxed text-text-secondary">
             {t.hero.subheadline}
           </p>
 
-          <div className="flex flex-col justify-center gap-3 pt-1 sm:flex-row lg:justify-start">
-            <Button
-              size="lg"
-              variant="secondary"
-              asChild
-              className="bg-[#0F766E] text-white shadow-lg shadow-teal-950/30 hover:bg-[#115E59]"
-            >
-              <Link href="/check/message">
-                <MessageSquareText className="h-5 w-5" aria-hidden="true" />
-                {t.hero.primaryCta}
-              </Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              asChild
-              className="border-white/25 bg-white/10 text-white hover:border-cyan-300/50 hover:bg-white/15"
-            >
-              <Link href="/check/url">
-                <Link2 className="h-5 w-5" aria-hidden="true" />
-                {t.hero.secondaryCta}
-              </Link>
-            </Button>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 text-xs font-medium text-slate-300 lg:justify-start">
-            {trustPills.map((pill) => (
-              <span key={pill} className="inline-flex items-center gap-1.5">
+          <ul className="space-y-2.5 border-t border-border-muted pt-4 text-sm text-text-secondary">
+            {trustPoints.map((point) => (
+              <li key={point} className="flex items-start gap-2.5">
                 <CheckCircle2
-                  className="h-3.5 w-3.5 text-teal-400"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
                   aria-hidden="true"
                 />
-                {pill}
-              </span>
+                <span>{point}</span>
+              </li>
             ))}
+          </ul>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-primary">
+            <Link
+              href="/check/message"
+              className="inline-flex items-center gap-1.5 underline decoration-border underline-offset-4 hover:text-secondary"
+            >
+              <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
+              {t.hero.primaryCta}
+            </Link>
+            <Link
+              href="/check/url"
+              className="inline-flex items-center gap-1.5 underline decoration-border underline-offset-4 hover:text-secondary"
+            >
+              <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+              {t.hero.secondaryCta}
+            </Link>
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <SecurityVisualNetwork locale={locale} />
+        {/* Right product workbench */}
+        <div className="lg:col-span-7">
+          <CheckerWorkspace />
         </div>
       </div>
-    </section>
-  );
-}
-
-export function QuickCheckSection() {
-  const { t } = useLocale();
-
-  return (
-    <section
-      id="quick-check"
-      aria-labelledby="quick-check-heading"
-      className="space-y-6"
-    >
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div className="space-y-1">
-          <h2
-            id="quick-check-heading"
-            className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-          >
-            {t.quickCheck.heading}
-          </h2>
-          <p className="text-sm text-text-secondary sm:text-base">
-            {t.quickCheck.subheading}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" asChild>
-            <Link href="/check/message">
-              {t.quickCheck.msgCta}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button variant="outline" size="sm" asChild>
-            <Link href="/check/url">
-              {t.quickCheck.urlCta}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
-      </div>
-
-      {/* Real live quick-check workbench */}
-      <CheckerWorkspace />
     </section>
   );
 }
@@ -174,39 +112,30 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="space-y-5"
+      className="border-b border-border-muted bg-surface-muted/70 py-12 sm:py-14"
     >
-      <div>
+      <div className="mx-auto max-w-6xl space-y-7 px-4 sm:px-6">
         <h2
           id="how-it-works-heading"
-          className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+          className="text-2xl font-bold tracking-tight text-primary sm:text-3xl"
         >
           {t.howItWorks.heading}
         </h2>
-      </div>
 
-      <div className="relative">
-        {/* Desktop visual pipeline connector */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-10 right-10 top-9 hidden h-0.5 bg-linear-to-r from-primary/20 via-secondary/40 to-primary/20 lg:block"
-        />
-        <StaggerGrid className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {t.howItWorks.steps.map((step) => (
             <StaggerItem key={step.num}>
-              <Card interactive className="h-full border-border/80 bg-surface">
-                <CardContent className="space-y-3 pt-6">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-primary to-secondary text-sm font-bold text-white shadow-xs">
-                    {step.num}
-                  </span>
-                  <h3 className="text-base font-semibold text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-text-secondary">
-                    {step.desc}
-                  </p>
-                </CardContent>
-              </Card>
+              <div className="space-y-2.5 border-t-2 border-primary/20 pt-4">
+                <span className="inline-block font-mono text-xs font-semibold text-secondary">
+                  0{step.num}
+                </span>
+                <h3 className="text-base font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-text-secondary">
+                  {step.desc}
+                </p>
+              </div>
             </StaggerItem>
           ))}
         </StaggerGrid>
@@ -235,7 +164,7 @@ const VERDICT_META: Record<
   },
   no_red_flags_found: {
     variant: "clear",
-    borderClass: "border-l-4 border-l-[#0F766E]",
+    borderClass: "border-l-4 border-l-[#0D6E66]",
     Icon: Info,
   },
   cant_tell: {
@@ -249,34 +178,40 @@ export function VerdictExplanationSection() {
   const { t } = useLocale();
 
   return (
-    <section aria-labelledby="verdicts-heading" className="space-y-5">
-      <div className="space-y-1">
-        <h2
-          id="verdicts-heading"
-          className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-        >
-          {t.verdictsExplain.heading}
-        </h2>
-        <p className="text-sm text-text-secondary sm:text-base">
-          {t.verdictsExplain.subheading}
-        </p>
-      </div>
-
-      <Alert variant="warning" role="note">
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-        <div className="space-y-0.5">
-          <p className="font-semibold">{t.verdictsExplain.disclaimerTitle}</p>
-          <p>{t.verdictsExplain.disclaimerBody}</p>
+    <section aria-labelledby="verdicts-heading" className="py-12 sm:py-14">
+      <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
+        <div className="space-y-1.5">
+          <h2
+            id="verdicts-heading"
+            className="text-2xl font-bold tracking-tight text-primary sm:text-3xl"
+          >
+            {t.verdictsExplain.heading}
+          </h2>
+          <p className="text-sm text-text-secondary sm:text-base">
+            {t.verdictsExplain.subheading}
+          </p>
         </div>
-      </Alert>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {t.verdictsExplain.items.map((item) => {
-          const meta = VERDICT_META[item.key];
-          const Icon = meta.Icon;
-          return (
-            <Card key={item.key} interactive className={meta.borderClass}>
-              <CardContent className="space-y-2.5 pt-5">
+        <Alert variant="warning" role="note">
+          <AlertTriangle
+            className="mt-0.5 h-5 w-5 shrink-0"
+            aria-hidden="true"
+          />
+          <div className="space-y-0.5">
+            <p className="font-semibold">{t.verdictsExplain.disclaimerTitle}</p>
+            <p>{t.verdictsExplain.disclaimerBody}</p>
+          </div>
+        </Alert>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          {t.verdictsExplain.items.map((item) => {
+            const meta = VERDICT_META[item.key];
+            const Icon = meta.Icon;
+            return (
+              <div
+                key={item.key}
+                className={`space-y-2 rounded-lg border border-border-muted bg-surface p-5 ${meta.borderClass}`}
+              >
                 <Badge variant={meta.variant}>
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{item.label}</span>
@@ -284,10 +219,10 @@ export function VerdictExplanationSection() {
                 <p className="text-sm leading-relaxed text-text-secondary">
                   {item.desc}
                 </p>
-              </CardContent>
-            </Card>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -299,49 +234,54 @@ export function CommonScamsSection() {
   const { t } = useLocale();
 
   return (
-    <section aria-labelledby="common-scams-heading" className="space-y-5">
-      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-        <div className="space-y-1">
-          <h2
-            id="common-scams-heading"
-            className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-          >
-            {t.commonScams.heading}
-          </h2>
-          <p className="text-sm text-text-secondary">
-            {t.commonScams.subheading}
-          </p>
+    <section
+      aria-labelledby="common-scams-heading"
+      className="border-y border-border-muted bg-surface py-12 sm:py-14"
+    >
+      <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="space-y-1.5">
+            <h2
+              id="common-scams-heading"
+              className="text-2xl font-bold tracking-tight text-primary sm:text-3xl"
+            >
+              {t.commonScams.heading}
+            </h2>
+            <p className="text-sm text-text-secondary">
+              {t.commonScams.subheading}
+            </p>
+          </div>
+          <Button variant="outline" size="sm" asChild className="self-start">
+            <Link href="/learn">
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              {t.commonScams.cta}
+            </Link>
+          </Button>
         </div>
-        <Button variant="outline" size="sm" asChild className="self-start">
-          <Link href="/learn">
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
-            {t.commonScams.cta}
-          </Link>
-        </Button>
-      </div>
 
-      <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {t.commonScams.items.map((scam, idx) => {
-          const Icon = SCAM_ICONS[idx % SCAM_ICONS.length] ?? ShieldAlert;
-          return (
-            <StaggerItem key={scam.title}>
-              <Card interactive className="h-full">
-                <CardContent className="space-y-2.5 pt-5">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary/8 text-primary">
+        <StaggerGrid className="grid gap-x-10 gap-y-0 md:grid-cols-2">
+          {t.commonScams.items.map((scam, idx) => {
+            const Icon = SCAM_ICONS[idx % SCAM_ICONS.length] ?? Smartphone;
+            return (
+              <StaggerItem key={scam.title}>
+                <div className="flex items-start gap-3.5 border-b border-border-muted py-4">
+                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-surface-muted text-primary">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <h3 className="text-base font-semibold text-foreground">
-                    {scam.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-text-secondary">
-                    {scam.desc}
-                  </p>
-                </CardContent>
-              </Card>
-            </StaggerItem>
-          );
-        })}
-      </StaggerGrid>
+                  <div className="space-y-1">
+                    <h3 className="text-base font-semibold text-foreground">
+                      {scam.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-text-secondary">
+                      {scam.desc}
+                    </p>
+                  </div>
+                </div>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGrid>
+      </div>
     </section>
   );
 }
@@ -350,15 +290,13 @@ export function ReportAndPrivacySections() {
   const { t } = useLocale();
 
   return (
-    <section className="grid gap-6 md:grid-cols-2">
-      <Card interactive className="border-border">
-        <CardContent className="flex h-full flex-col justify-between gap-5 pt-6">
+    <section className="py-12 sm:py-14">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-2 md:gap-12">
+        <div className="flex flex-col justify-between gap-5">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5 font-bold text-primary">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
-                <Flag className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <h2 className="text-lg">{t.reportCallout.heading}</h2>
+              <Flag className="h-5 w-5 text-secondary" aria-hidden="true" />
+              <h2 className="text-xl">{t.reportCallout.heading}</h2>
             </div>
             <p className="text-sm text-text-secondary">
               {t.reportCallout.body}
@@ -370,19 +308,18 @@ export function ReportAndPrivacySections() {
             </ul>
           </div>
           <Button variant="secondary" asChild className="self-start">
-            <Link href="/report">{t.reportCallout.cta}</Link>
+            <Link href="/report">
+              {t.reportCallout.cta}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </Button>
-        </CardContent>
-      </Card>
+        </div>
 
-      <Card interactive className="border-primary/15 bg-surface-muted/80">
-        <CardContent className="flex h-full flex-col justify-between gap-5 pt-6">
+        <div className="flex flex-col justify-between gap-5 border-t border-border-muted pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-0">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5 font-bold text-primary">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Lock className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <h2 className="text-lg">{t.privacyTrust.heading}</h2>
+              <Lock className="h-5 w-5 text-primary" aria-hidden="true" />
+              <h2 className="text-xl">{t.privacyTrust.heading}</h2>
             </div>
             <ul className="list-disc space-y-1.5 pl-5 text-sm text-text-secondary">
               {t.privacyTrust.bullets.map((b, i) => (
@@ -393,8 +330,8 @@ export function ReportAndPrivacySections() {
           <Button variant="outline" asChild className="self-start">
             <Link href="/privacy">{t.privacyTrust.cta}</Link>
           </Button>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </section>
   );
 }
@@ -404,20 +341,22 @@ export function FinalCTASection() {
 
   return (
     <FadeInSection>
-      <section className="sajag-navy-hero sajag-grid-pattern relative overflow-hidden rounded-2xl border border-white/10 p-8 text-center text-white shadow-lg sm:p-10">
-        <div className="relative mx-auto max-w-2xl space-y-4">
-          <h2 className="text-2xl font-bold sm:text-3xl">
-            {t.finalCta.heading}
-          </h2>
-          <p className="text-sm text-slate-200 sm:text-base">
-            {t.finalCta.body}
-          </p>
-          <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
+      <section className="sajag-editorial-navy border-t border-white/10 py-12 text-white sm:py-14">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              {t.finalCta.heading}
+            </h2>
+            <p className="text-sm text-slate-200 sm:text-base">
+              {t.finalCta.body}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
             <Button
               variant="secondary"
               size="lg"
               asChild
-              className="bg-[#0F766E] text-white hover:bg-[#115E59]"
+              className="bg-[#0D6E66] text-white hover:bg-[#0A5952]"
             >
               <Link href="/check/message">{t.finalCta.primary}</Link>
             </Button>
@@ -425,7 +364,7 @@ export function FinalCTASection() {
               variant="outline"
               size="lg"
               asChild
-              className="border-white/30 bg-white/10 text-white hover:bg-white/15"
+              className="border-white/30 bg-transparent text-white hover:bg-white/10"
             >
               <Link href="/learn">{t.finalCta.secondary}</Link>
             </Button>

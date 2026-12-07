@@ -8,7 +8,7 @@ export function SiteFooter() {
   const { t } = useLocale();
 
   return (
-    <footer className="border-t border-border bg-surface-muted/60 py-12 text-sm text-muted-foreground">
+    <footer className="border-t border-border-muted bg-surface-muted py-12 text-sm text-muted-foreground">
       <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Summary */}
