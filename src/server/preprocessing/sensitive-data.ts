@@ -65,9 +65,19 @@ export function detectAndRedactSensitiveInfo(
     },
   );
 
-  // 4. NID (10, 13, 17 digits)
+  // 4. Payment card numbers (13-19 digits grouped with spaces or hyphens)
   redacted = redacted.replace(
-    /\b([0-9০-৯]{17}|[0-9০-৯]{13}|[0-9০-৯]{10})\b/g,
+    /(?<![0-9০-৯])(?:[0-9০-৯]{4}[-\s]){3}[0-9০-৯]{1,7}(?![0-9০-৯])/g,
+    () => {
+      redactedCount += 1;
+      categories.add("card");
+      return "[REDACTED_CARD]";
+    },
+  );
+
+  // 5. NID (10, 13, 17 digits in Bangla or English without \b failure on Unicode)
+  redacted = redacted.replace(
+    /(?<![0-9০-৯])([0-9০-৯]{17}|[0-9০-৯]{13}|[0-9০-৯]{10})(?![0-9০-৯])/g,
     (match) => {
       const ascii = toAsciiDigitsForMatching(match);
       // Do not treat 11-digit BD mobile numbers starting with 01 as NID
@@ -78,12 +88,15 @@ export function detectAndRedactSensitiveInfo(
     },
   );
 
-  // 5. Bangladeshi mobile numbers (01[3-9]XXXXXXXX or +8801[3-9]XXXXXXXX)
-  redacted = redacted.replace(/(?:\+?88\s?)?01[3-9][0-9]{8}\b/g, () => {
-    redactedCount += 1;
-    categories.add("phone");
-    return "[REDACTED_PHONE]";
-  });
+  // 6. Bangladeshi mobile numbers (English or Bengali digits: 01[3-9]XXXXXXXX / ০১[৩-৯][০-৯]{8})
+  redacted = redacted.replace(
+    /(?<![0-9০-৯])(?:\+?(?:88|৮৮)\s?)?(?:01[3-9][0-9]{8}|০১[৩-৯][০-৯]{8})(?![0-9০-৯])/g,
+    () => {
+      redactedCount += 1;
+      categories.add("phone");
+      return "[REDACTED_PHONE]";
+    },
+  );
 
   // 6. Email addresses
   redacted = redacted.replace(

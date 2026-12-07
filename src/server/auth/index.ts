@@ -50,6 +50,11 @@ function createBetterAuth() {
       expiresIn: 60 * 60 * 8, // 8-hour staff session
       updateAge: 60 * 60,
     },
+    rateLimit: {
+      enabled: true,
+      window: 60,
+      max: 10,
+    },
     advanced: {
       useSecureCookies: env.NODE_ENV === "production",
       defaultCookieAttributes: {

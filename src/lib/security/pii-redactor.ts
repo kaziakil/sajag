@@ -12,8 +12,11 @@ export function hasLikelySensitiveSecret(text: string): boolean {
   const lower = text.toLowerCase();
   const hasSecretKeyword =
     /(?:pin|otp|nid|পিন|ওটিপি|পাসওয়ার্ড|password|passcode)/i.test(lower) &&
-    /\b\d{4,17}\b/.test(text);
-  const hasExplicitNid = /\b(?:\d{10}|\d{13}|\d{17})\b/.test(text);
+    /[0-9০-৯]{4,17}/.test(text);
+  const hasExplicitNid =
+    /(?<![0-9০-৯])(?:[0-9০-৯]{10}|[0-9০-৯]{13}|[0-9০-৯]{17})(?![0-9০-৯])/.test(
+      text,
+    );
   return hasSecretKeyword || hasExplicitNid;
 }
 
@@ -33,14 +36,17 @@ export function redactSensitiveTokens(text: string): RedactionResult {
   let count = 0;
   const categories = new Set<"pin_otp" | "nid" | "card_or_account">();
 
-  redacted = redacted.replace(/\b(\d{17}|\d{13}|\d{10})\b/g, () => {
-    count += 1;
-    categories.add("nid");
-    return "[NID_REDACTED]";
-  });
+  redacted = redacted.replace(
+    /(?<![0-9০-৯])([0-9০-৯]{17}|[0-9০-৯]{13}|[0-9০-৯]{10})(?![0-9০-৯])/g,
+    () => {
+      count += 1;
+      categories.add("nid");
+      return "[NID_REDACTED]";
+    },
+  );
 
   redacted = redacted.replace(
-    /((?:pin|otp|পিন|ওটিপি|password|পাসওয়ার্ড)\s*[:=\-]?\s*)(\d{4,8})/gi,
+    /((?:pin|otp|পিন|ওটিপি|password|পাসওয়ার্ড)\s*[:=\-]?\s*)([0-9০-৯]{4,8})/gi,
     (_m, prefix: string) => {
       count += 1;
       categories.add("pin_otp");

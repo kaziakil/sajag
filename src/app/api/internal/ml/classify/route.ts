@@ -4,10 +4,27 @@ import { getAdminSessionContext } from "@/server/admin/session";
 import { getActiveProductionModel } from "@/server/ml/registry";
 import { classifyWithMlService } from "@/server/ml/service";
 import { mlClassificationRequestSchema } from "@/server/ml/types";
+import { checkRateLimit } from "@/server/rate-limit/limiter";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
+  const contentType = req.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    return apiError(
+      "UNSUPPORTED_MEDIA_TYPE",
+      "Content-Type must be application/json.",
+      415,
+    );
+  }
+
+  const clientIp =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const rl = await checkRateLimit("admin", clientIp);
+  if (!rl.allowed) {
+    return apiError("RATE_LIMITED", "Too many requests.", 429);
+  }
+
   const internalToken = process.env.ML_INFERENCE_TOKEN;
   const authHeader = req.headers.get("authorization");
   const hasInternalToken =

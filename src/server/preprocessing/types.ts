@@ -4,7 +4,7 @@ export type LanguageCategory =
   "bangla" | "english" | "banglish" | "mixed" | "uncertain";
 
 export type SensitiveCategory =
-  "otp" | "pin" | "password" | "nid" | "email" | "phone";
+  "otp" | "pin" | "password" | "nid" | "email" | "phone" | "card";
 
 export interface ScriptDistribution {
   bengaliChars: number;
