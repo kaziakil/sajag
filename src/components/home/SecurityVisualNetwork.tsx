@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, ShieldCheck, Sparkles, Terminal } from "lucide-react";
+import { Lock, ShieldCheck, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 
 export function SecurityVisualNetwork({ locale }: { locale: "bn" | "en" }) {
@@ -9,7 +9,7 @@ export function SecurityVisualNetwork({ locale }: { locale: "bn" | "en" }) {
       ? [
           {
             id: "01",
-            label: "PII ও গোপন নম্বর সুরক্ষা",
+            label: "গোপন নম্বর সুরক্ষা",
             sub: "পিন / ওটিপি / এনআইডি বাদ দেওয়া হয়",
           },
           {
@@ -26,7 +26,7 @@ export function SecurityVisualNetwork({ locale }: { locale: "bn" | "en" }) {
       : [
           {
             id: "01",
-            label: "Automatic PII Scrubbing",
+            label: "Sensitive Data Protection",
             sub: "OTP, PIN & NID digits redacted",
           },
           {
@@ -48,9 +48,9 @@ export function SecurityVisualNetwork({ locale }: { locale: "bn" | "en" }) {
     >
       {/* Top status bar */}
       <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3 text-xs text-slate-300">
-        <span className="inline-flex items-center gap-1.5 font-mono text-cyan-300">
-          <Terminal className="h-3.5 w-3.5" />
-          SAJAG // SIGNAL ENGINE
+        <span className="inline-flex items-center gap-1.5 font-medium text-cyan-300">
+          <ShieldCheck className="h-3.5 w-3.5" />
+          {locale === "bn" ? "SAJAG নিরাপত্তা যাচাই" : "SAJAG Safety Check"}
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/15 px-2.5 py-0.5 text-[11px] font-medium text-teal-300">
           <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />

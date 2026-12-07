@@ -26,15 +26,15 @@ export const UI_COPY = {
     quickCheck: {
       heading: "কী যাচাই করতে চান?",
       subheading:
-        "সহজ দুইটি পথ—আপনার হাতে থাকা মেসেজ বা ওয়েব লিংক অনুযায়ী বেছে নিন।",
+        "আপনার পাওয়া মেসেজ বা লিংক অনুযায়ী বেছে নিন—কোনো অ্যাকাউন্ট ছাড়াই যাচাই করা যাবে।",
       statusTag: "তাৎক্ষণিক যাচাই",
       msgTitle: "মেসেজ চেক করুন",
       msgDesc:
-        "SMS, WhatsApp বা Messenger-এ পাওয়া বাংলা, বাংলিশ বা ইংরেজি বার্তা পরীক্ষা করার প্রবেশপথ।",
+        "SMS, WhatsApp বা Messenger-এ পাওয়া বাংলা, বাংলিশ বা ইংরেজি মেসেজ যাচাই করুন।",
       msgCta: "মেসেজ চেকারে যান",
       urlTitle: "লিংক / URL চেক করুন",
       urlDesc:
-        "অচেনা ওয়েবসাইট বা সংক্ষিপ্ত লিংকে ক্লিক করার আগে ঝুঁকির লক্ষণ দেখার প্রবেশপথ।",
+        "অচেনা ওয়েবসাইট বা সংক্ষিপ্ত লিংকে ক্লিক করার আগে ঝুঁকির লক্ষণ দেখে নিন।",
       urlCta: "লিংক চেকারে যান",
     },
     howItWorks: {
@@ -48,7 +48,7 @@ export const UI_COPY = {
         {
           num: "২",
           title: "লক্ষণ ও তথ্য মিলিয়ে দেখা",
-          desc: "SAJAG পরিচিত প্রতারণার কৌশল ও থ্রেট-ইন্টেলিজেন্স লক্ষণ পরীক্ষা করে।",
+          desc: "সজাগ পরিচিত প্রতারণার ধরন ও যাচাইকৃত সতর্কতার সাথে মেসেজ বা লিংক মিলিয়ে দেখে।",
         },
         {
           num: "৩",
@@ -63,7 +63,8 @@ export const UI_COPY = {
       ],
     },
     verdictsExplain: {
-      heading: "SAJAG-এর চারটি ফলাফল বুঝুন",
+      heading: "SAJAG-এর ফলাফলগুলোর অর্থ বুঝুন",
+      subheading: "কোন ফলাফলের মানে কী এবং এরপর আপনার কী করা উচিত তা জানুন।",
       disclaimerTitle:
         "গুরুত্বপূর্ণ: 'কোনো ঝুঁকির চিহ্ন পাওয়া যায়নি' মানে 'নিরাপদ' নয়।",
       disclaimerBody:
@@ -94,7 +95,7 @@ export const UI_COPY = {
     commonScams: {
       heading: "বাংলাদেশে প্রচলিত প্রতারণার ধরন",
       subheading:
-        "কোনো বৈধ প্রতিষ্ঠানকে প্রতারক হিসেবে দেখানো নয়—বরং ছদ্মবেশী কৌশলগুলো চিনতে শিখুন।",
+        "বৈধ প্রতিষ্ঠানের নাম ভাঙিয়ে প্রতারকরা কীভাবে ফাঁদ পাতে তা আগেভাগেই চিনতে শিখুন।",
       cta: "সচেতনতা কেন্দ্র দেখুন",
       items: [
         {
@@ -263,11 +264,11 @@ export const UI_COPY = {
       statusTag: "Instant Check",
       msgTitle: "Check a message",
       msgDesc:
-        "Entry point for inspecting suspicious Bangla, Banglish, or English SMS and chat messages.",
+        "Check suspicious Bangla, Banglish, or English SMS and chat messages.",
       msgCta: "Go to message check",
       urlTitle: "Check a link",
       urlDesc:
-        "Entry point for checking unfamiliar web addresses or shortened links before tapping.",
+        "Inspect unfamiliar web addresses or shortened links before tapping.",
       urlCta: "Go to link check",
     },
     howItWorks: {
@@ -296,7 +297,8 @@ export const UI_COPY = {
       ],
     },
     verdictsExplain: {
-      heading: "Understanding SAJAG Verdicts",
+      heading: "Understanding SAJAG's Results",
+      subheading: "Learn what each result means and what you should do next.",
       disclaimerTitle: '"No red flags found" does not mean "safe."',
       disclaimerBody:
         "Scammers create new scripts daily. Absence of known warning signs is never a guarantee of legitimacy.",
@@ -326,7 +328,7 @@ export const UI_COPY = {
     commonScams: {
       heading: "Common Scam Patterns in Bangladesh",
       subheading:
-        "Educational guides on impersonation tactics—never portraying legitimate providers as fraudulent.",
+        "Learn how scammers impersonate trusted services so you can spot the warning signs early.",
       cta: "Visit Awareness Centre",
       items: [
         {

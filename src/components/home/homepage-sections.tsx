@@ -124,7 +124,7 @@ export function HeroSection() {
 }
 
 export function QuickCheckSection() {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
 
   return (
     <section
@@ -134,9 +134,6 @@ export function QuickCheckSection() {
     >
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div className="space-y-1">
-          <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
-            {locale === "bn" ? "তাৎক্ষণিক বিশ্লেষণ" : "Live Scam Verification"}
-          </span>
           <h2
             id="quick-check-heading"
             className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
@@ -171,7 +168,7 @@ export function QuickCheckSection() {
 }
 
 export function HowItWorksSection() {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
 
   return (
     <section
@@ -179,10 +176,7 @@ export function HowItWorksSection() {
       aria-labelledby="how-it-works-heading"
       className="space-y-5"
     >
-      <div className="space-y-1">
-        <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
-          {locale === "bn" ? "কাজের প্রক্রিয়া" : "Verification Flow"}
-        </span>
+      <div>
         <h2
           id="how-it-works-heading"
           className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
@@ -252,20 +246,20 @@ const VERDICT_META: Record<
 };
 
 export function VerdictExplanationSection() {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
 
   return (
     <section aria-labelledby="verdicts-heading" className="space-y-5">
       <div className="space-y-1">
-        <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
-          {locale === "bn" ? "ফলাফলের অর্থ" : "Verdict System"}
-        </span>
         <h2
           id="verdicts-heading"
           className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
         >
           {t.verdictsExplain.heading}
         </h2>
+        <p className="text-sm text-text-secondary sm:text-base">
+          {t.verdictsExplain.subheading}
+        </p>
       </div>
 
       <Alert variant="warning" role="note">
@@ -302,15 +296,12 @@ export function VerdictExplanationSection() {
 const SCAM_ICONS = [Smartphone, KeyRound, Briefcase, Gift, Link2, Landmark];
 
 export function CommonScamsSection() {
-  const { locale, t } = useLocale();
+  const { t } = useLocale();
 
   return (
     <section aria-labelledby="common-scams-heading" className="space-y-5">
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div className="space-y-1">
-          <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-secondary">
-            {locale === "bn" ? "বাংলাদেশ প্রেক্ষাপট" : "Threat Landscape"}
-          </span>
           <h2
             id="common-scams-heading"
             className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
